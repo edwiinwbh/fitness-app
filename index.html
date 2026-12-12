@@ -313,7 +313,7 @@ const uid = ()=> Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let draft = {id:uid(), date:today(), groups:[], items:[]};
 const fields = ['date','bw','fatigue','sleep','warm','peak','duration','pain','notes'];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-exercisesBase.push(...customItems); const exerciseMap = new Map(exercisesBase.map(x=>[x.name,x])); try{const d=JSON.parse(localStorage.getItem(draftKey)||'null');if(d&&Array.isArray(d.items)&&Array.isArray(d.groups))draft=d}catch(e){}; $('customGroup').innerHTML=groups.map(g=>`<option>${g}</option>`).join('');
+const builtinNames=new Set(exercisesBase.map(x=>x.name));exercisesBase.push(...customItems.filter(x=>!builtinNames.has(x.name))); const exerciseMap = new Map(exercisesBase.map(x=>[x.name,x])); try{const d=JSON.parse(localStorage.getItem(draftKey)||'null');if(d&&Array.isArray(d.items)&&Array.isArray(d.groups))draft=d}catch(e){}; $('customGroup').innerHTML=groups.map(g=>`<option>${g}</option>`).join('');
 for(let i=1;i<=10;i++) $('fatigue').add(new Option(i,i));
 
 
