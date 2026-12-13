@@ -47,5 +47,6 @@ $('bodyExport').onclick=async()=>{try{read();const rs=(await tx('readonly',o=>o.
 $('bodyImportButton').onclick=()=>$('bodyImport').click();$('bodyImport').onchange=async e=>{try{const f=e.target.files?.[0];if(!f)return;const j=JSON.parse(await f.text());if(j.type!=='fitness-body-backup'||j.version!==1||!Array.isArray(j.records)||!j.records.every(valid))throw Error('invalid');const old=await tx('readonly',o=>o.getAll()),ids=new Set(old.map(r=>r.id)),rs=j.records.filter(r=>!ids.has(r.id));await tx('readwrite',o=>{for(const r of rs)o.put(r)});await refresh();status('导入 '+rs.length+' 条，已有记录保留。')}catch(e){status('导入失败：请选择体态模块导出的有效备份。')}finally{e.target.value=''}};
 $('bodyFields').innerHTML=fields.map(([k,n])=>'<div><label for="bodyM-'+k+'">'+n+'</label><input id="bodyM-'+k+'" type="number" step=".1" min="5" max="300" inputmode="decimal"></div>').join('');
 draft=fresh();load();for(const id of ['bodyDate','bodyWeight','bodyNotes',...fields.map(([k])=>'bodyM-'+k)])$(id).addEventListener('input',()=>{read();tag()});
+window.fitnessBodySummaries=async()=>{const rows=(await tx('readonly',o=>o.getAll())||[]).filter(valid);return rows.map(r=>({date:r.date,weight:r.weight,measures:{...r.measures},savedAt:r.savedAt}))};
 window.fitnessBodyOpen=async()=>{if(ready)return;try{await refresh();ready=true;status('本地私人档案已就绪。')}catch(e){status('本地数据库暂不可用，无法保存。')}};
 })();
