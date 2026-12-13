@@ -119,6 +119,8 @@ body{background:var(--bg);color:var(--text)}
 /* V5.8: neutral, texture-free body silhouette; only active areas are visible */
 .muscleMap.calmMuscles{background:#17222e;border-color:#354353;padding:12px 10px 10px}.calmMuscles .anatomyHeading{padding-bottom:4px}.calmMuscles .anatomyFigure svg{max-height:250px;filter:drop-shadow(0 3px 8px #0a101633)}.calmMuscles .anatomyFigure figcaption{font-size:12px;margin:6px 0 4px;color:#c1ccd7}.calmMuscles .anatomyNote{margin-top:8px}.calmMuscles .anatomyCredit{font-size:9px;color:#8d9dae}
 @media(min-width:550px){.calmMuscles .anatomyFigure svg{max-height:300px}}
+
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.tabs button{min-width:0;padding:8px 3px;font-size:12px;line-height:1.2}.bodyHeading{margin:20px 0 8px}.bodyViews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.bodyView{border:1px solid var(--line);border-radius:11px;padding:6px;background:var(--soft);min-width:0}.bodyView.selected{border-color:var(--accent)}.bodyThumb{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;background:#202b39;border-radius:8px;overflow:hidden;color:var(--muted);font-size:12px}.bodyThumb img{width:100%;height:100%;object-fit:contain}.bodyView button{width:100%;min-height:34px;padding:4px 2px;font-size:11px;margin-top:5px}.bodyAnalysis{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--soft);margin:14px 0}.bodyAnalysis button{font-size:12px;min-height:36px}.bodyStage{position:relative;max-width:340px;margin:10px auto;touch-action:manipulation}.bodyStage img{display:block;width:100%;height:auto;border-radius:10px}.bodyStage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.bodyPoint{fill:#88ecd7;stroke:#101922;stroke-width:1.5;vector-effect:non-scaling-stroke}.bodyLine{stroke:#6fe7d0;stroke-width:2;vector-effect:non-scaling-stroke}.bodyRef{stroke:#fff;opacity:.55;stroke-width:1;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}.bodyMetricGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.bodyMetric{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}.bodyMetric strong{display:block;font-size:20px;color:var(--accent);margin:4px 0}.bodyMetric small{font-size:11px;display:block}.bodyPair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.bodyPair figure{margin:0;min-width:0}.bodyPair figcaption{font-size:11px;color:var(--muted);margin:5px 0;text-align:center}.bodyChange,.bodyHistoryRow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:10px 0}.bodyHistoryRow button{font-size:12px;min-height:34px;padding:5px 8px}#bodyCompareTabs{margin-top:10px}#bodyCompareTabs button{flex:1;font-size:12px;min-height:35px}
 </style>
 </head>
 <body>
@@ -126,13 +128,13 @@ body{background:var(--bg);color:var(--text)}
   <header>
     <div class="pill">TRAINING LOG / 私人训练</div>
     <h1>我的增肌训练</h1>
-    <p class="muted">V5.8 · 简洁肌群教学 / 连续视频 / 动作库</p>
+    <p class="muted">V5.9 · 体态检测 / 增肌进度 / 训练记录</p>
   </header>
 
   <nav class="tabs">
     <button id="tabLog" class="on">训练记录</button>
     <button id="tabSummary">汇报卡</button>
-    <button id="tabHistory">历史 / 日历</button><button id="tabProgress">进步</button>
+    <button id="tabHistory">历史 / 日历</button><button id="tabProgress">进步</button><button id="tabBody">体态</button>
   </nav>
 
   <section id="logPage"><div class="row spread" style="margin:8px 0"><small id="draftStatus">新训练</small><button id="newTop">新建训练</button><button id="jumpItems">查看已选 (0)</button></div><div id="dailyNotice" class="dailyNotice" role="status"></div><div id="draftShelfTop" class="draftShelf"></div>
@@ -230,7 +232,14 @@ body{background:var(--bg);color:var(--text)}
       <p class="muted" id="storeStatus"></p>
     </div>
   </section>
-<section id="progressPage" class="hidden"><div class="panel"><h2>力量趋势</h2><label>选择动作（同一重量口径分开统计）</label><select id="progressPick"></select><div id="progressView"></div><p class="muted">仅展示已知实际记录。重量变化不是肌肉增长，辅助重量降低代表难度增加；不同器械不可直接比较。</p></div><div class="panel"><h2>近7天记录</h2><div id="weekly"></div></div></section></main><dialog id="guideDialog" class="guideDialog" aria-labelledby="guideName"><div class="guideHeader"><div><small>动作教学 / EXERCISE GUIDE</small><h2 id="guideName"></h2></div><button id="guideClose" type="button" aria-label="关闭教学">关闭 ×</button></div><div id="guideContent" class="guideContent"></div></dialog>
+<section id="progressPage" class="hidden"><div class="panel"><h2>力量趋势</h2><label>选择动作（同一重量口径分开统计）</label><select id="progressPick"></select><div id="progressView"></div><p class="muted">仅展示已知实际记录。重量变化不是肌肉增长，辅助重量降低代表难度增加；不同器械不可直接比较。</p></div><div class="panel"><h2>近7天记录</h2><div id="weekly"></div></div></section><section id="bodyPage" class="hidden">
+<div class="panel"><div class="sectionTitle"><h2>体态与增肌进度</h2><span class="badge">私人档案</span></div><p class="muted">照片姿态观察＋身体围度记录。自动识别首次需联网下载 MediaPipe 模型和运行组件，计算在设备浏览器进行，不需要上传照片。二维结果不用于医疗诊断或体脂估算。</p><div class="row"><button id="bodyNew" class="primary">新建测评</button><button id="bodyExport">导出体态备份</button><button id="bodyImportButton">导入备份</button><input id="bodyImport" type="file" accept=".json,application/json" class="hidden"></div><p id="bodyStatus" class="muted" role="status"></p></div>
+<div class="panel"><div class="sectionTitle"><h2>本次测评</h2><span class="badge" id="bodyTag">未保存</span></div><div class="grid"><div><label>测评日期</label><input id="bodyDate" type="date"></div><div><label>空腹体重 kg</label><input id="bodyWeight" type="number" min="20" max="350" step=".1" inputmode="decimal"></div></div>
+<h3 class="bodyHeading">正、侧、背面照片</h3><p class="muted">穿贴身运动衣裤，镜头保持水平，固定距离、光线、镜头高度；全身入镜，自然站立，不刻意挺胸收腹，侧面固定同一方向。建议每2–4周记录。</p><div id="bodyViews" class="bodyViews"></div>
+<div class="bodyAnalysis"><div class="row spread"><strong>姿态关键点</strong><button class="primary" id="bodyAuto">自动识别</button></div><p id="bodyDetectStatus" class="muted" role="status">选择照片后可自动识别或手动标点。</p><div id="bodyPhoto"></div><div id="bodyMetrics"></div></div>
+<h3 class="bodyHeading">身体围度（cm）</h3><p class="muted">软尺测量，固定位置与状态，不勒紧。照片不能准确换算围度或体脂。</p><div id="bodyFields" class="grid"></div><label class="bodyHeading">自我观察 / 备注</label><textarea id="bodyNotes" rows="3"></textarea><button id="bodySave" class="primary full">保存体态测评</button><p id="bodySaveStatus" class="muted" role="status"></p></div>
+<div class="panel"><h2>体型对比</h2><div class="grid"><div><label>基准测评</label><select id="bodyCompareA"></select></div><div><label>对照测评</label><select id="bodyCompareB"></select></div></div><div id="bodyCompareTabs" class="row"></div><div id="bodyCompare"></div></div>
+<div class="panel"><div class="sectionTitle"><h2>体态历史</h2><span id="bodyCount" class="badge">0条</span></div><div id="bodyHistory"></div><p class="muted">照片和围度保存在独立本地数据库。清除网站数据可能丢失；体态备份与训练备份分别导出。备份含私人照片，请妥善保管。</p></div></section></main><dialog id="guideDialog" class="guideDialog" aria-labelledby="guideName"><div class="guideHeader"><div><small>动作教学 / EXERCISE GUIDE</small><h2 id="guideName"></h2></div><button id="guideClose" type="button" aria-label="关闭教学">关闭 ×</button></div><div id="guideContent" class="guideContent"></div></dialog>
 
 <script>
 (()=>{
@@ -507,12 +516,12 @@ function persist(){
   $('storeStatus').textContent = available ? '本地存储可用；建议仍定期备份。' : '当前环境不支持保存到本地，请导出备份。';
 }
 function show(page){
-  ['log','summary','history','progress'].forEach(p=>{
+  ['log','summary','history','progress','body'].forEach(p=>{
     $(p+'Page').classList.toggle('hidden', p!==page);
     $('tab'+p[0].toUpperCase()+p.slice(1)).classList.toggle('on', p===page);
   });
   if(page==='summary') renderReport();
-  if(page==='history') renderHistory(); if(page==='progress')renderProgress();
+  if(page==='history') renderHistory(); if(page==='progress')renderProgress(); if(page==='body')window.fitnessBodyOpen?.();
   window.scrollTo(0,0);
 }
 function readFields(){ fields.forEach(f=>draft[f]=$(f).value); }
@@ -712,7 +721,7 @@ $('save').onclick=()=>{
   show('summary');
 };
 $('edit').onclick=()=>show('log');
-$('new').onclick=()=>fresh();$('newTop').onclick=()=>fresh();$('jumpItems').onclick=()=>openItems();$('tabProgress').onclick=()=>show('progress');fields.forEach(f=>$(f).addEventListener('input',()=>{stash();if(f==='date'){renderItems();renderActionGrid()}}));
+$('new').onclick=()=>fresh();$('newTop').onclick=()=>fresh();$('jumpItems').onclick=()=>openItems();$('tabProgress').onclick=()=>show('progress');$('tabBody').onclick=()=>show('body');fields.forEach(f=>$(f).addEventListener('input',()=>{stash();if(f==='date'){renderItems();renderActionGrid()}}));
 $('copy').onclick=async()=>{
   const txt = reportText(draft);
   try{ await navigator.clipboard.writeText(txt); $('copyStatus').textContent='已复制，可直接粘贴到聊天。'; }
@@ -752,6 +761,7 @@ initWarm();initPanels();persist();loadFields();rolloverOnBoot();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkDayChange()});window.addEventListener('pageshow',checkDayChange);window.addEventListener('focus',checkDayChange);
 })();
 </script>
+<script src="./body.js"></script>
 <script>
 if('serviceWorker' in navigator && window.isSecureContext){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('离线缓存注册失败',e)));
