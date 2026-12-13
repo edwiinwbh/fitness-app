@@ -138,6 +138,9 @@ body{background:var(--bg);color:var(--text)}
 .monthlyTools{margin:8px 0 15px}.monthlyTools button{font-size:12px;min-height:36px;padding:6px 10px}.monthlyTools strong{font-size:15px}.monthStatGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.monthStat{border:1px solid #3a4b59;border-radius:11px;padding:11px;background:#192733}.monthStat small{display:block;color:#aebeca;font-size:12px}.monthStat strong{display:block;color:#a7e4d4;font-size:22px;font-variant-numeric:tabular-nums;margin-top:5px}.monthSection{margin:18px 0 8px;font-size:15px}.monthDataRow{display:grid;grid-template-columns:minmax(70px,1fr) minmax(85px,1.3fr) minmax(62px,.7fr);align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #35434f;font-size:12px}.monthDataRow small{color:#a9b9c7;font-size:11px}.monthDataRow strong{text-align:right;font-variant-numeric:tabular-nums}.monthDataRow span{overflow-wrap:anywhere}.goalFields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.goalCard{border:1px solid #3c4d5b;border-radius:10px;padding:9px;min-width:0;background:#192733}.goalCard label{font-size:12px}.goalCard input{margin-top:5px}.goalCard .goalCurrent{font-size:11px;line-height:1.5;color:#b7c5d0;margin-top:6px}.goalCard .goalDifference{font-size:12px;color:#a7d7cb;margin-top:5px}.goalCard small{display:block}.monthEmpty{color:#aab8c5;font-size:12px;padding:8px 0}#goalsPanel textarea{margin-bottom:10px}#monthReportCopy{margin-top:12px}
 
 .dateWeekday{display:block;color:#9db8cb;font-size:12px;margin-top:5px;min-height:16px}.calendar button.planned:not(.logged){border:1px solid #7099cc;background:#22364a;color:#d0e4ff}.calendar button.planned small{color:#a9c9f0}.history .row button{font-size:12px;padding:5px 8px;min-height:35px}.history .row{flex-wrap:wrap;justify-content:flex-end}
+
+/* V6.6 calendar: weekday printed in every date cell */
+.calendar button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-height:68px;padding:5px 2px}.calendarDay{font-size:15px;line-height:1.15;font-weight:650;font-variant-numeric:tabular-nums}.calendarWeekday{font-size:11px;line-height:1.25;white-space:nowrap;color:#b6c6d5}.calendar .calendarGroup{font-size:10px;line-height:1.3;overflow-wrap:anywhere;width:100%;margin:1px 0 0}.calendar .logged .calendarWeekday{color:#b5e8d8}.calendar .planned .calendarWeekday{color:#c0d8f5}
 </style>
 </head>
 <body>
@@ -145,7 +148,7 @@ body{background:var(--bg);color:var(--text)}
   <header>
     <div class="pill">TRAINING LOG / 私人训练</div>
     <h1>我的增肌训练</h1>
-    <p class="muted">V6.5 · 记录纠错 / 星期显示 / 日历导出</p>
+    <p class="muted">V6.6 · 日历星期 / 记录纠错 / 日历导出</p>
   </header>
 
   <nav class="tabs">
@@ -840,7 +843,7 @@ $('import').onchange=async e=>{
   e.target.value='';
 };
 let month=new Date();month.setDate(1);
-function renderCalendar(){let y=month.getFullYear(),m=month.getMonth(),n=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay();$('monthTitle').textContent=y+'年'+(m+1)+'月';let html=['日','一','二','三','四','五','六'].map(w=>`<small style="text-align:center">${w}</small>`).join('')+'<span></span>'.repeat(first);for(let d=1;d<=n;d++){const date=[y,String(m+1).padStart(2,'0'),String(d).padStart(2,'0')].join('-'),rs=records.filter(r=>r.date===date),ps=activePlans().filter(p=>p.snapshot.date===date);html+=`<button data-day="${date}" class="${rs.some(r=>r.items.length)?'logged':ps.length?'planned':rs.length?'partial':''}">${d}<small>${esc(rs.length?rs.flatMap(r=>r.groups).filter((v,i,a)=>a.indexOf(v)===i).join('·'):ps.length?'拟 '+ps.flatMap(p=>p.snapshot.groups).filter((v,i,a)=>a.indexOf(v)===i).join('·'):'')}</small></button>`}$('calendar').innerHTML=html;$('calendar').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const r=records.find(r=>r.date===b.dataset.day);if(r){openHistoryRecord(r)}else{const p=activePlans().find(p=>p.snapshot.date===b.dataset.day);if(p)editSavedPlan(p.id);else fresh(b.dataset.day)}})}
+function renderCalendar(){let y=month.getFullYear(),m=month.getMonth(),n=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay();$('monthTitle').textContent=y+'年'+(m+1)+'月';let html=['日','一','二','三','四','五','六'].map(w=>`<small style="text-align:center">周${w}</small>`).join('')+'<span></span>'.repeat(first);for(let d=1;d<=n;d++){const date=[y,String(m+1).padStart(2,'0'),String(d).padStart(2,'0')].join('-'),rs=records.filter(r=>r.date===date),ps=activePlans().filter(p=>p.snapshot.date===date);html+=`<button data-day="${date}" class="${rs.some(r=>r.items.length)?'logged':ps.length?'planned':rs.length?'partial':''}" aria-label="${esc(dateWithWeek(date))}"><span class="calendarDay">${d}</span><span class="calendarWeekday">${weekday(date)}</span><small class="calendarGroup">${esc(rs.length?rs.flatMap(r=>r.groups).filter((v,i,a)=>a.indexOf(v)===i).join('·'):ps.length?'拟 '+ps.flatMap(p=>p.snapshot.groups).filter((v,i,a)=>a.indexOf(v)===i).join('·'):'')}</small></button>`}$('calendar').innerHTML=html;$('calendar').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const r=records.find(r=>r.date===b.dataset.day);if(r){openHistoryRecord(r)}else{const p=activePlans().find(p=>p.snapshot.date===b.dataset.day);if(p)editSavedPlan(p.id);else fresh(b.dataset.day)}})}
 $('prevMonth').onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar()};
 
 const goalKey=saveKey+'-personal-goals-v64';
