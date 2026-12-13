@@ -16,7 +16,7 @@ function read(){draft.date=$('bodyDate').value;draft.weight=$('bodyWeight').valu
 function load(){ $('bodyDate').value=draft.date;$('bodyWeight').value=draft.weight;$('bodyNotes').value=draft.notes;for(const [k] of fields)$('bodyM-'+k).value=draft.measures[k]||'';renderViews();renderPhoto();tag()}
 function hasData(){return Boolean(draft.weight||draft.notes.trim()||Object.keys(draft.photos).length||Object.values(draft.measures).some(Boolean))}
 function dirty(){const o=history.find(r=>r.id===draft.id);return o?JSON.stringify(o)!==JSON.stringify(draft):hasData()}
-function tag(){$('bodyTag').textContent=history.some(r=>r.id===draft.id)&&!dirty()?'已保存':'未保存'}
+function tag(){const date=$('bodyDate').value,d=new Date(date+'T12:00:00');$('bodyDateWeekday').textContent=Number.isFinite(d.getTime())?'周'+'日一二三四五六'[d.getDay()]:'';$('bodyTag').textContent=history.some(r=>r.id===draft.id)&&!dirty()?'已保存':'未保存'}
 function discard(){read();return !dirty()||confirm('当前测评尚未保存，确定放弃修改？')}
 function photo(p,alt){return p?'<img src="'+esc(p.data)+'" alt="'+esc(alt)+'">':'<span>未拍摄</span>'}
 async function compress(file){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const scale=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return {data:c.toDataURL('image/jpeg',.82),width:c.width,height:c.height,points:{},method:''}}finally{URL.revokeObjectURL(url)}}
