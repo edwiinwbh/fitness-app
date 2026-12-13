@@ -124,6 +124,9 @@ body{background:var(--bg);color:var(--text)}
 
 /* V6.0 rolling workout plan */
 .cyclePanel{border:1px solid #3f6b64;background:linear-gradient(145deg,#182e30,#18232e);margin-bottom:12px}.cyclePanel h2{font-size:19px;margin:4px 0}.cycleKicker{font-size:11px;letter-spacing:1.1px;color:#8ed9c6}.cycleSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}.cycleStep{padding:8px 3px;text-align:center;border:1px solid #344653;border-radius:9px;color:#bdc7d0;font-size:11px;min-width:0}.cycleStep strong{display:block;font-size:11px;margin-bottom:3px}.cycleStep.current{border-color:#8bd5c1;color:#b8ffeb;background:#28463f}.cycleStep.done{color:#94b6ae;background:#20352f}.cyclePlanList{margin:8px 0}.cyclePlanList summary{font-size:13px;color:#d7e5e3;padding:8px 0}.cyclePlanRow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #38474e;font-size:13px}.cyclePlanRow small{flex-shrink:0;font-size:12px;color:#b9d3d0}.cycleHint{border-radius:8px;background:#203831;padding:8px 10px;font-size:12px;color:#a5e5d3;margin:8px 0}.cyclePanel .muted{font-size:12px}.cyclePanel .primary{width:100%;margin-top:5px}.cycleTarget{color:#a6e2cb;background:#20372f;padding:6px 9px;border-radius:8px;font-size:12px;margin:5px 0 8px}
+
+/* V6.1 muscle-only goals */
+.cycleMuscle{margin:10px 0}.cycleMuscleHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:5px;color:#d5e4e4}.cycleMuscleHead strong{font-size:14px}.cycleMuscleHead span{font-size:12px;font-variant-numeric:tabular-nums}.cycleLights{display:flex;gap:3px;min-height:11px}.cycleLight{flex:1;min-width:0;height:13px;border:1px solid #4c5b67;background:transparent;border-radius:3px}.cycleLight.lit{background:#54c6a5;border-color:#54c6a5}.cycleReached{color:#8cf0c9!important;font-weight:700}.cycleTotal{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #42574f;padding-top:9px;margin-top:12px;color:#bacdcb;font-size:12px}.cycleTotal strong{font-size:15px;font-variant-numeric:tabular-nums}.cycleInline{padding:10px;margin:10px 0;background:#203431;border:1px solid #486c61;border-radius:10px}.cycleInline .cycleLight{height:9px}.cycleInline .cycleMuscle{margin:7px 0}.cycleReview{border:1px solid #486c61;background:#203431;border-radius:10px;padding:10px;margin-bottom:16px}.cycleReview>strong{font-size:13px;color:#bce8d6}
 </style>
 </head>
 <body>
@@ -131,7 +134,7 @@ body{background:var(--bg);color:var(--text)}
   <header>
     <div class="pill">TRAINING LOG / 私人训练</div>
     <h1>我的增肌训练</h1>
-    <p class="muted">V6.0 · 循环训练计划 / 体态检测 / 训练记录</p>
+    <p class="muted">V6.1 · 肌群组数目标 / 循环训练 / 体态</p>
   </header>
 
   <nav class="tabs">
@@ -185,7 +188,7 @@ body{background:var(--bg);color:var(--text)}
     </div>
 
     <div class="panel">
-      <h2 id="itemsHeading">已选训练动作</h2>
+      <h2 id="itemsHeading">已选训练动作</h2><div id="cycleInline" class="cycleInline"></div>
       <p class="muted">按你实际训练的顺序自由编排。可以跳到任意动作记录；调整顺序不会清空已经输入的数据。未做的动作请删除，避免计入训练。</p><div id="entryCheck" class="entryCheck" role="status"></div><div id="sequenceTools" class="sequenceTools"></div>
       <div id="exercises"></div>
     </div>
@@ -514,25 +517,36 @@ function svgData(type){
   return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
 
-const cyclePlans=[{"title":"胸部主练","desc":"胸12组 · 二头4组 · 腹3组","main":"胸","groups":["胸","二头","腹肌"],"actions":[["史密斯卧推",3,"8–12"],["上斜哑铃卧推",3,"8–12"],["器械推胸",3,"10–12"],["器械夹胸",3,"12–15"],["哑铃二头肌弯举",2,"10–12"],["锤式弯举",2,"10–15"],["卷腹",3,"12–20"]]},{"title":"背部主练","desc":"背12组 · 三头4组 · 腹3组","main":"背","groups":["背","三头","腹肌"],"actions":[["辅助引体向上",3,"8–10"],["龙门架平划船",3,"10–12"],["胸托划船",3,"10–12"],["直臂下拉",3,"12–15"],["绳索三头肌下压",2,"10–15"],["绳索过顶臂屈伸",2,"10–15"],["坐姿抬腿",3,"12–15"]]},{"title":"臀腿综合","desc":"臀腿18组 · 前后侧均衡","main":"臀腿","groups":["臀腿"],"actions":[["史密斯深蹲",3,"8–12"],["坐姿蹬腿",3,"10–15"],["罗马尼亚硬拉",3,"8–12"],["坐姿腿弯举",3,"10–15"],["腿屈伸",2,"12–15"],["髋外展器械",2,"12–20"],["提踵",2,"12–20"]]},{"title":"肩部主练＋上肢强化","desc":"肩8组 · 胸4组 · 背4组 · 二头2组 · 三头2组 · 腹3组","main":"肩","groups":["肩","胸","背","二头","三头","腹肌"],"actions":[["哑铃肩推",2,"8–12"],["龙门架侧平举",3,"12–20"],["器械反飞鸟",3,"12–20"],["上斜哑铃卧推",2,"8–12"],["器械夹胸",2,"12–15"],["高位下拉",2,"10–12"],["龙门架平划船",2,"10–12"],["牧师凳弯举",2,"10–15"],["绳索过顶臂屈伸",2,"10–15"],["绳索卷腹",3,"12–15"]]}];
+
+const cyclePlans=[{"title":"胸部主练","main":"胸","targets":[["胸",12],["二头",4],["腹肌",3]]},{"title":"背部主练","main":"背","targets":[["背",12],["三头",4],["腹肌",3]]},{"title":"臀腿综合","main":"臀腿","targets":[["臀腿",18]]},{"title":"肩部主练＋上肢强化","main":"肩","targets":[["肩",8],["胸",4],["背",4],["二头",2],["三头",2],["腹肌",3]]}];
 function validCycle(p){return !!p&&p.version===1&&Number.isSafeInteger(p.seq)&&p.seq>=0&&p.seq<1000000&&p.step===p.seq%cyclePlans.length}
 function cycleCursor(rs){let next=0;for(const r of rs){const p=r.cyclePlan;if(r.source==='实际记录'&&Array.isArray(r.items)&&r.items.length&&validCycle(p)&&p.advance===true)next=Math.max(next,p.seq+1)}return next}
 function cycleNext(){return cycleCursor(records)}
-function planSets(p){return p.actions.reduce((n,a)=>n+a[1],0)}
-function cycleTarget(x){if(!validCycle(draft.cyclePlan))return '';const a=cyclePlans[draft.cyclePlan.step].actions.find(a=>a[0]===x.name);return a?'<div class="cycleTarget">计划 '+a[1]+'组 × '+esc(a[2])+'次 · 实际数据请如实填写</div>':''}
-function cycleCard(seq,summary=false){const step=seq%4,p=cyclePlans[step],attached=validCycle(draft.cyclePlan)&&draft.cyclePlan.seq===seq&&!records.some(r=>r.id===draft.id),last=records.filter(r=>validCycle(r.cyclePlan)&&r.cyclePlan.advance===true&&r.source==='实际记录').sort((a,b)=>b.cyclePlan.seq-a.cyclePlan.seq)[0];const steps=cyclePlans.map((z,i)=>'<div class="cycleStep '+(i===step?'current':i<step?'done':'')+'"><strong>DAY '+(i+1)+'</strong>'+['胸','背','臀腿','肩强化'][i]+'</div>').join('');const rows=p.actions.map(([n,k,v])=>{const old=previous(n);return '<div class="cyclePlanRow"><span>'+esc(n)+(old?'<small style="display:block">上次：'+esc(weightText(old))+'</small>':'')+'</span><small>'+k+'组 × '+esc(v)+'</small></div>'}).join('');return '<div class="cycleKicker">NEXT WORKOUT · 第 '+(Math.floor(seq/4)+1)+' 轮</div><h2>DAY '+(step+1)+' · '+esc(p.title)+'</h2><p class="muted">'+esc(p.desc)+' · 计划 '+planSets(p)+'组</p><div class="cycleSteps">'+steps+'</div>'+(last?'<p class="muted">上次完成：'+esc(last.date)+' · DAY '+(last.cyclePlan.step+1)+'</p>':'<p class="muted">新循环从胸部主练开始，既往历史不自动推断进度。</p>')+'<details class="cyclePlanList"><summary>查看拟训练动作与建议组数</summary>'+rows+'</details><button type="button" class="primary" data-cycle-start>'+ (attached?'继续本次计划训练':'开始本次计划训练')+'</button><p class="muted">休息、出差或没有训练时，下一练不变。实际保存并确认完成后才推进。建议保留1–3次余力，疲劳较大可减量。</p>'}
-function renderCycle(){const seq=cycleNext();for(const [id,summary] of [['cycleHome',false],['cycleSummary',true]]){const e=$(id);if(!e)continue;e.innerHTML=cycleCard(seq,summary);e.querySelector('[data-cycle-start]').onclick=()=>startCycle(seq)}}
-function startCycle(expected){if(expected!==cycleNext()){renderCycle();return}readFields();const p=cyclePlans[expected%4],attached=validCycle(draft.cyclePlan)&&draft.cyclePlan.seq===expected&&!records.some(r=>r.id===draft.id);if(attached){show('log');openItems();return}
- if(needsArchive(draft)&&!confirm('当前未保存训练会安全归档，是否开启拟训练计划？'))return;
- const next=blankDraft(today());next.cyclePlan={version:1,seq:expected,step:expected%4,advance:false};next.groups=p.groups.slice();next.items=p.actions.map(([name])=>{const base=exerciseMap.get(name),prior=lastRecordItem(name);return {name,group:base.group,thumb:prior?.thumb||base.thumb,mode:prior?.mode??base.mode??'其他',weight:'',sets:'',reps:'',feel:'未填'}});
- if(switchDraft(next,{read:false,message:'已载入拟训练动作。建议组数与实际成绩分开，请填写真实数据。'})){renderCycle();openItems()}
+function planSets(p){return p.targets.reduce((n,a)=>n+a[1],0)}
+function cycleActual(items){const count=Object.create(null);for(const x of items||[]){const g=x.group||exerciseMap.get(x.name)?.group;if(!groups.includes(g)||g==='有氧')continue;const n=isDetailed(x)?x.setDetails.filter(s=>rowMissing(x,s).length===0).length:missingFields(x).length===0?itemSetCount(x):0;count[g]=(count[g]||0)+n}return count}
+function cycleTotals(p,actual){return {target:planSets(p),covered:p.targets.reduce((n,[g,t])=>n+Math.min(actual[g]||0,t),0),all:p.targets.every(([g,t])=>(actual[g]||0)>=t)}}
+function cycleLights(p,actual){return p.targets.map(([g,t])=>{const n=actual[g]||0;return '<div class="cycleMuscle"><div class="cycleMuscleHead"><strong>'+esc(g)+'</strong><span class="'+(n>=t?'cycleReached':'')+'">'+n+' / '+t+'组'+(n>=t?' · 已达标':'')+'</span></div><div class="cycleLights" role="img" aria-label="'+esc(g)+' '+n+' / '+t+'组">'+Array.from({length:t},(_,i)=>'<span class="cycleLight '+(i<n?'lit':'')+'"></span>').join('')+'</div></div>'}).join('')}
+function cycleProgress(p,items){const actual=cycleActual(items),t=cycleTotals(p,actual),extra=Object.entries(actual).filter(([g,n])=>n>0&&!p.targets.some(([k])=>k===g));return '<div class="cycleProgress">'+cycleLights(p,actual)+'<div class="cycleTotal '+(t.all?'cycleReached':'')+'"><span>'+(t.all?'所有计划肌群已达标':'计划组数完成进度')+'</span><strong>'+t.covered+' / '+t.target+'组</strong></div>'+(extra.length?'<p class="muted">计划外：'+extra.map(([g,n])=>esc(g)+n+'组').join(' · ')+'（不抵扣其他肌群目标）</p>':'')+'</div>'}
+function cycleTarget(x){return ''}
+function canUseDraft(seq){return draft.date===today()&&(!validCycle(draft.cyclePlan)||draft.cyclePlan.seq===seq)&&!records.some(r=>r.id===draft.id)}
+function cycleCard(seq,summary=false){const p=cyclePlans[seq%4],attached=validCycle(draft.cyclePlan)&&draft.cyclePlan.seq===seq,editing=canUseDraft(seq),items=editing?draft.items:[],steps=cyclePlans.map((z,i)=>'<div class="cycleStep '+(i===seq%4?'current':i<seq%4?'done':'')+'"><strong>DAY '+(i+1)+'</strong>'+['胸','背','臀腿','肩强化'][i]+'</div>').join('');
+const completed=summary&&validCycle(draft.cyclePlan)&&records.some(r=>r.id===draft.id)?'<div class="cycleReview"><strong>本次训练 · DAY '+(draft.cyclePlan.step+1)+'</strong>'+cycleProgress(cyclePlans[draft.cyclePlan.step],draft.items)+'</div>':'';
+return completed+'<div class="cycleKicker">NEXT WORKOUT · 第 '+(Math.floor(seq/4)+1)+' 轮</div><h2>DAY '+(seq%4+1)+' · '+esc(p.title)+'</h2><div class="cycleSteps">'+steps+'</div>'+cycleProgress(p,items)+'<button type="button" class="primary" data-cycle-start>'+(editing&&(attached||draft.items.length)?'继续选动作':'开始训练 · 自选动作')+'</button><p class="muted">每格代表1组实际完成的正式训练。按动作归类统计，热身不计；空格未完成，绿色已完成。休息不推进；达标不是强制要求。</p>'}
+function renderCycleProgress(){const seq=cycleNext(),p=cyclePlans[seq%4],el=$('cycleHome');if(el){const old=el.querySelector('.cycleProgress');if(old){const div=document.createElement('div');div.innerHTML=cycleProgress(p,canUseDraft(seq)?draft.items:[]);old.replaceWith(div.firstElementChild)}}const inline=$('cycleInline');if(inline){inline.innerHTML=canUseDraft(seq)?'<div class="cycleKicker">DAY '+(seq%4+1)+' · 当前目标</div>'+cycleProgress(p,draft.items):validCycle(draft.cyclePlan)?'<div class="cycleKicker">DAY '+(draft.cyclePlan.step+1)+' · 本次记录</div>'+cycleProgress(cyclePlans[draft.cyclePlan.step],draft.items):'';inline.classList.toggle('hidden',!inline.innerHTML)}}
+function renderCycle(){const seq=cycleNext();for(const [id,summary] of [['cycleHome',false],['cycleSummary',true]]){const e=$(id);if(!e)continue;e.innerHTML=cycleCard(seq,summary);e.querySelector('[data-cycle-start]').onclick=()=>startCycle(seq)}renderCycleProgress()}
+function attachCurrentCycle(){if(!validCycle(draft.cyclePlan)&&canUseDraft(cycleNext()))draft.cyclePlan={version:1,seq:cycleNext(),step:cycleNext()%4,advance:false}}
+function startCycle(expected){if(expected!==cycleNext()){renderCycle();return}readFields();if(canUseDraft(expected)){attachCurrentCycle();stash();show('log');$('libraryGroup').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(needsArchive(draft)&&!confirm('当前未保存训练会安全归档，是否开启下一次训练？'))return;
+ const next=blankDraft(today());next.cyclePlan={version:1,seq:expected,step:expected%4,advance:false};
+ if(switchDraft(next,{read:false,message:'已开启本次训练，动作库自由选择；填写实际组数后亮绿灯。'})){$('libraryGroup').scrollIntoView({behavior:'smooth',block:'center'})}
 }
 function chooseCycleCompletion(copy,prior,seq){if(!validCycle(copy.cyclePlan))return;const p=copy.cyclePlan;
  if(prior?.cyclePlan?.advance===true&&validCycle(prior.cyclePlan)){copy.cyclePlan={...prior.cyclePlan};return}
  p.advance=false;if(p.seq!==seq||copy.date>today())return;
- const plan=cyclePlans[p.step],mainSets=copy.items.filter(x=>(x.group||exerciseMap.get(x.name)?.group)===plan.main).reduce((a,x)=>a+itemSetCount(x),0);
- if(mainSets<=0){alert('本次已记录其他动作，但未完成计划主练肌群，保存后仍保留当前训练日。');return}
- const actual=totalSets(copy),target=planSets(plan);p.advance=confirm('本次 '+plan.title+'：实际 '+actual+' / 计划 '+target+' 组。\\n\\n确认：本次训练结束，推进 DAY '+((p.step+1)%4+1)+'。\\n取消：仍保存实际记录，但保留当前训练日。'.replace(/\\n/g,'\n'));
+ const plan=cyclePlans[p.step],actual=cycleActual(copy.items),t=cycleTotals(plan,actual);
+ if(!(actual[plan.main]>0)){alert('已记录其他动作，但未完成计划主练肌群，下一练保持不变。');return}
+ const detail=plan.targets.map(([g,n])=>g+' '+(actual[g]||0)+'/'+n+'组').join(' · ');
+ p.advance=confirm(plan.title+'：'+detail+'\n'+(t.all?'各肌群均已达标。':'部分肌群尚未达标，可以按实际状态结束，不必凑组。')+'\n\n确认：保存并推进下一练。\n取消：保存实际成绩，保持当前训练日。');
 }
 
 function persist(){
@@ -575,10 +589,10 @@ function advice(p){if(!p)return '先建立实际重量基准';if(p.feel==='轻�
 function priorHTML(x){const p=previous(x.name);if(!p)return '<div class="prior">上次：暂无实际记录</div>';const detail=isDetailed(p)||isDetailed(x);return '<div class="prior">上次 '+esc(p.date)+'：'+esc(isDetailed(p)?itemRepsText(p):weightText(p)+' · '+(p.sets||'—')+'组 × '+(p.reps||'—'))+' · '+esc(p.feel||'未填')+'<br>'+(detail?'<button class="quick useAll">沿用上次重量和组次</button>':'<button class="quick usePrior">沿用上次重量</button> <button class="quick useAll">沿用上次组次</button>')+'<div class="delta"></div><small>参考：'+esc(advice(p))+'</small></div>'}
 
 function updateDelta(el,x){const p=previous(x.name),d=el.querySelector('.delta');if(!d||!p)return;if(isDetailed(x)||isDetailed(p)){d.textContent='逐组记录：请对照上次各组重量与次数；不以单一重量计算增减。';return;} if(p.mode!==x.mode||p.mode==='其他'||x.weight===''||p.weight===''||x.weight==null||p.weight==null||!Number.isFinite(+x.weight)||!Number.isFinite(+p.weight)){d.textContent='口径不同或重量未填，不比较';return}const diff=+(+x.weight-+p.weight).toFixed(2);d.textContent=diff===0?'本次重量与上次一致':`本次较上次 ${diff>0?'+':''}${diff}kg${x.mode==='辅助重量'?'（辅助越少，难度越高）':''}`;}
-function stash(){try{readFields();localStorage.setItem(draftKey,JSON.stringify(draft));refreshDraftStatus()}catch(e){$('draftStatus').textContent='草稿仅在当前页面'}}
+function stash(){try{readFields();localStorage.setItem(draftKey,JSON.stringify(draft));refreshDraftStatus()}catch(e){$('draftStatus').textContent='草稿仅在当前页面'}renderCycleProgress()}
 
 function addExercise(name){
-  if(!name.trim()) return; if(draft.items.some(x=>x.name===name)){ openItems();return;}
+  if(!name.trim()) return; if(draft.items.some(x=>x.name===name)){ openItems();return;} attachCurrentCycle();
   const base = exerciseMap.get(name);
   const prev = lastRecordItem(name);
   draft.items.push({
@@ -738,7 +752,7 @@ $('save').onclick=()=>{
   readFields();
   if(!draft.date || !draft.items.length){show('log');$('status').textContent='请填写日期并至少添加一个动作。';if(!draft.date)$('date').focus();else $('itemsHeading').scrollIntoView({behavior:'smooth'});return;}
   const badIndex=draft.items.findIndex(x=>missingFields(x).length);if(badIndex>=0){const bad=missingFields(draft.items[badIndex]);$('status').textContent='请补填 '+draft.items[badIndex].name+'：'+bad.map(k=>missingLabels[k]).join('、');focusMissing(badIndex,bad[0]);return;}
-  draft.items.forEach(syncDetail);const copy = JSON.parse(JSON.stringify(draft));copy.source='实际记录';const cycleBefore=cycleNext(),priorRecord=records.find(r=>r.id===draft.id),beforeRecords=records;chooseCycleCompletion(copy,priorRecord,cycleBefore);
+  attachCurrentCycle();draft.items.forEach(syncDetail);const copy = JSON.parse(JSON.stringify(draft));copy.source='实际记录';const cycleBefore=cycleNext(),priorRecord=records.find(r=>r.id===draft.id),beforeRecords=records;chooseCycleCompletion(copy,priorRecord,cycleBefore);
   records=records.filter(r=>!(r.id!==draft.id&&r.date===draft.date&&r.source==='日历补录'&&!r.items.length));const idx = records.findIndex(r=>r.id===draft.id);
   if(idx<0) records.push(copy); else records[idx] = copy;
   persist();if(validCycle(copy.cyclePlan)){if(available){draft.cyclePlan={...copy.cyclePlan}}else{records=beforeRecords;show('log');$('status').textContent='本地保存失败，计划未推进。请保留当前草稿并导出备份。';return}}stash();clearSavedArchive();
