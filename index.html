@@ -698,12 +698,12 @@ function toggleFavorite(name){const next=new Set(favorites);if(next.has(name))ne
 function effectTags(x){
  const n=x.name,g=x.group;
  if(g==='背'){if(/硬拉|挺身/.test(n))return ['下背稳定','后链力量'];if(/划船|反握上拉/.test(n))return /单臂|窄距/.test(n)?['背厚','背宽']:['背厚','中上背'];if(/下拉|引体|上拉|下压/.test(n))return ['背宽','背阔肌'];if(/耸肩/.test(n))return ['上背厚度','斜方肌'];}
- if(g==='胸')return /上斜|低位/.test(n)?['上胸','胸部厚度']:/下斜|双杠|高位/.test(n)?['下胸侧重','胸部厚度']:['胸部整体','胸部厚度'];
- if(g==='肩')return /侧平举/.test(n)?['肩宽','中束']:/反向|反飞|面拉|后束/.test(n)?['肩部立体感','后束']:/前平举/.test(n)?['前束','肩部围度']:['肩部围度','前束'];
- if(/臀|腿/.test(g)){if(/外展/.test(n))return ['臀部侧面','臀中肌'];if(/内收/.test(n))return ['大腿内侧'];if(/臀推|臀桥|后踢/.test(n))return ['臀部饱满度','臀大肌'];if(/硬拉|腿弯举/.test(n))return ['大腿后侧','后链力量'];if(/提踵/.test(n))return ['小腿围度'];if(/腿屈伸/.test(n))return ['大腿前侧'];return ['臀腿围度','下肢力量'];}
+ if(g==='胸')return /上斜俯卧撑/.test(n)?['下胸侧重','胸部厚度']:/下斜俯卧撑/.test(n)?['上胸','胸部厚度']:/上斜|低位/.test(n)?['上胸','胸部厚度']:/下斜|双杠|高位/.test(n)?['下胸侧重','胸部厚度']:['胸部整体','胸部厚度'];
+ if(g==='肩')return /耸肩/.test(n)?['上背厚度','斜方肌']:/直立划船/.test(n)?['肩宽','中束']:/侧平举/.test(n)?['肩宽','中束']:/反向|反飞|面拉|后束/.test(n)?['肩部立体感','后束']:/前平举/.test(n)?['前束','肩部围度']:['肩部围度','前束'];
+ if(/臀|腿/.test(g)){if(/外展/.test(n))return ['臀部侧面','臀中肌'];if(/内收/.test(n))return ['大腿内侧'];if(/臀推|臀桥|后踢/.test(n))return ['臀部饱满度','臀大肌'];if(/硬拉|腿弯举/.test(n))return ['大腿后侧','后链力量'];if(/提踵/.test(n))return ['小腿围度'];if(/腿屈伸/.test(n))return ['大腿前侧'];return /深蹲|腿举|蹬腿|前蹲/.test(n)?['大腿前侧','臀腿围度']:['臀腿围度','下肢力量'];}
  if(/二头/.test(g))return /锤式|反握/.test(n)?['手臂厚度','肱肌']:['二头肌围度'];
- if(/三头/.test(g))return /颈后|过头|仰卧/.test(n)?['手臂围度','三头长头侧重']:['手臂围度','三头肌'];
- if(/腹|核心/.test(g))return /旋转|侧|伐木/.test(n)?['腹斜肌','核心稳定']:/平板|死虫|鸟狗|抗旋/.test(n)?['核心稳定']:['腹直肌','腹部力量'];
+ if(/三头/.test(g))return /颈后|过头|过顶|仰卧/.test(n)?['手臂围度','三头长头侧重']:['手臂围度','三头肌'];
+ if(/腹|核心/.test(g))return /抗旋/.test(n)?['核心稳定']:/旋转|转体|侧|伐木/.test(n)?['腹斜肌','核心稳定']:/平板|死虫|鸟狗|抗旋/.test(n)?['核心稳定']:['腹直肌','腹部力量'];
  return g==='有氧'?['心肺耐力']:[photoMeta[n]?.primary||g+'训练'];
 }
 function renderActionGrid(){
@@ -758,7 +758,7 @@ function reportWarning(r,state){if(state.formal||state.calendar)return '';const 
 function renderItems(){
   const wrap = $('exercises'); $('jumpItems').textContent=`已选 (${draft.items.length})`;sequenceRender();refreshEntryCheck();
   if(!draft.items.length){ wrap.innerHTML = '<p class="muted">从动作库自由选择动作，再填写重量、组数和次数。</p>'; return; }
-  wrap.innerHTML = draft.items.map((x,i)=>`<div class="exercise" data-index="${i}"><div class="exerciseHeader"><div class="exerciseThumb">${mainPhoto(x)}</div><div class="exerciseTitle"><h3>${i+1}. ${esc(x.name)}</h3><small>${esc(x.group || exerciseMap.get(x.name)?.group || '未分类')}</small><span class="entryState"></span></div><button class="danger remove" aria-label="删除${esc(x.name)}">删除</button></div>${orderControls(i)}${cycleTarget(x)}${teaching(photoMeta[x.name],x.name)}${priorHTML(x)}${detailEditor(x)}<div class="row">${feels.map(f=>`<button class="chip ${x.feel===f?'on':''}" data-feel="${f}">${f}</button>`).join('')}</div></div>`).join('');
+  wrap.innerHTML = draft.items.map((x,i)=>`<div class="exercise" data-index="${i}"><div class="exerciseHeader"><div class="exerciseThumb">${mainPhoto(x)}</div><div class="exerciseTitle"><h3>${i+1}. ${esc(x.name)}</h3><small>${esc(x.group || exerciseMap.get(x.name)?.group || '未分类')}</small><div class="effectTags">${effectTags(exerciseMap.get(x.name)||x).map(t=>'<span>'+esc(t)+'</span>').join('')}</div><span class="entryState"></span></div><button class="danger remove" aria-label="删除${esc(x.name)}">删除</button></div>${orderControls(i)}${cycleTarget(x)}${teaching(photoMeta[x.name],x.name)}${priorHTML(x)}${detailEditor(x)}<div class="row">${feels.map(f=>`<button class="chip ${x.feel===f?'on':''}" data-feel="${f}">${f}</button>`).join('')}</div></div>`).join('');
   document.querySelectorAll('.exercise').forEach(el=>{
     const i = +el.dataset.index;
     el.querySelector('.orderUp').onclick=()=>moveExercise(i,i-1);el.querySelector('.orderDown').onclick=()=>moveExercise(i,i+1);el.querySelector('.orderPosition').onchange=e=>moveExercise(i,Number(e.target.value));
