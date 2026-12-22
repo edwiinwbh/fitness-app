@@ -158,7 +158,7 @@ body{background:var(--bg);color:var(--text)}
   <header>
     <div class="pill">TRAINING LOG / 私人训练</div>
     <h1>我的增肌训练</h1>
-    <p class="muted">V6.20 · 自动个人纪录</p>
+    <p class="muted">V6.21 · 一键保存训练</p>
   </header>
 
   <nav class="tabs">
@@ -224,7 +224,7 @@ body{background:var(--bg);color:var(--text)}
       <div style="margin-top:10px"><label for="notes">发力部位 / 饮酒 / 其他感受</label><textarea id="notes" rows="3" placeholder="例如：上胸明显发力，最后一组还能做2次；昨晚睡得少"></textarea></div>
     </div>
 
-    <div class="planSaveBox"><button id="planSave" type="button" class="full planSaveButton">拟保存训练计划</button><p class="muted" id="planSaveHint">提前选动作、设定组次，留到下次实际训练。不计入历史，不推进循环。</p><button id="planStartBottom" type="button" class="primary full hidden">保存计划并开始实际训练</button></div><button id="save" class="primary full">保存训练并生成汇报卡</button>
+    <div class="planSaveBox"><button id="planSave" type="button" class="full planSaveButton">拟保存训练计划</button><p class="muted" id="planSaveHint">提前选动作、设定组次，留到下次实际训练。不计入历史，不推进循环。</p><button id="planStartBottom" type="button" class="primary full hidden">保存计划并开始实际训练</button></div><details id="cycleSaveOption" class="hidden" style="margin:8px 0"><summary class="muted">保存选项</summary><label style="display:flex;align-items:center;gap:8px;padding:8px 0"><input type="checkbox" id="keepCycleDay" style="width:18px;height:18px;flex-shrink:0">保存成绩，保留当前训练日</label></details><button id="save" class="primary full">保存训练并生成汇报卡</button>
     <p id="status" class="muted" role="status"></p>
   </section>
 
@@ -570,7 +570,7 @@ function cycleCard(seq,summary=false){const editor=summary?null:editingPlanSeq()
  const steps=cyclePlans.map((z,i)=>'<div class="cycleStep '+(i===shown%4?'current':!planning&&i<seq%4?'done':'')+'"><strong>DAY '+(i+1)+'</strong>'+['胸','背','臀腿','肩强化'][i]+'</div>').join('');
  const completed=summary&&!draft.planMode&&validCycle(draft.cyclePlan)&&records.some(r=>r.id===draft.id)?'<div class="cycleReview"><strong>本次训练 · DAY '+(draft.cyclePlan.step+1)+'</strong>'+cycleProgress(cyclePlans[draft.cyclePlan.step],draft.items,{plannedItems:draftPlanRefs(draft)})+'</div>':'';
  return completed+'<div class="cycleKicker">'+(planning?'正在提前规划':'NEXT WORKOUT · 下一次实际训练')+' · 第 '+(Math.floor(shown/4)+1)+' 轮</div><h2>DAY '+(shown%4+1)+' · '+esc(p.title)+'</h2><div class="cycleSteps">'+steps+'</div>'+(planning?'<p class="planQueueHint">下一次实际训练仍为 '+esc(cycleDayLabel(seq))+'。拟保存不会推进实际训练。</p>':'')+'<div class="cycleLive">'+(planning?cycleProgress(p,[],{planning:true,plannedItems:draft.items}):cycleViewHTML(seq))+'</div><button type="button" class="primary" data-cycle-start>'+(planning?'继续选择本次拟训练动作':planForCycle(seq)?'开始下一次实际训练':editing&&(attached||draft.items.length)?'继续实际训练':'开始实际训练 · 自选动作')+'</button><p class="muted">蓝色为拟安排，绿色为实际完成。休息不推进实际训练；达标不是强制要求。</p>'}
-function renderCycleProgress(){const seq=cycleNext(),editor=editingPlanSeq(),el=$('cycleHome');if(el){const live=el.querySelector('.cycleLive');if(live)live.innerHTML=editor===null?cycleViewHTML(seq):cycleProgress(cyclePlans[editor%4],[],{planning:true,plannedItems:draft.items})}const inline=$('cycleInline');if(inline){const own=validCycle(draft.cyclePlan)?draft.cyclePlan.seq:canUseDraft(seq)?seq:null;inline.innerHTML=own===null?'':'<div class="cycleKicker">DAY '+(own%4+1)+' · '+(draft.planMode?'拟训练目标':'本次训练目标')+'</div>'+cycleProgress(cyclePlans[own%4],draft.planMode?[]:draft.items,{planning:draft.planMode===true,plannedItems:draft.planMode?draft.items:draftPlanRefs(draft)});inline.classList.toggle('hidden',!inline.innerHTML)}}
+function renderCycleProgress(){const seq=cycleNext(),editor=editingPlanSeq(),el=$('cycleHome');if(el){const live=el.querySelector('.cycleLive');if(live)live.innerHTML=editor===null?cycleViewHTML(seq):cycleProgress(cyclePlans[editor%4],[],{planning:true,plannedItems:draft.items})}const inline=$('cycleInline');if(inline){const own=validCycle(draft.cyclePlan)?draft.cyclePlan.seq:canUseDraft(seq)?seq:null;inline.innerHTML=own===null?'':'<div class="cycleKicker">DAY '+(own%4+1)+' · '+(draft.planMode?'拟训练目标':'本次训练目标')+'</div>'+cycleProgress(cyclePlans[own%4],draft.planMode?[]:draft.items,{planning:draft.planMode===true,plannedItems:draft.planMode?draft.items:draftPlanRefs(draft)});inline.classList.toggle('hidden',!inline.innerHTML)}renderCycleSaveOption()}
 function renderCycle(){const seq=cycleNext();for(const [id,summary] of [['cycleHome',false],['cycleSummary',true]]){const e=$(id);if(!e)continue;e.innerHTML=cycleCard(seq,summary);e.querySelector('[data-cycle-start]').onclick=()=>{if(!summary&&editingPlanSeq()!==null)openLibrary();else startCycle(seq)}}renderCycleProgress()}
 function attachCurrentCycle(){if(!validCycle(draft.cyclePlan)&&canUseDraft(cycleNext()))draft.cyclePlan={version:1,seq:cycleNext(),step:cycleNext()%4,advance:false}}
 function startCycle(expected){if(expected!==cycleNext()){renderCycle();return}const saved=planForCycle(expected);if(saved){beginSavedPlan(saved.id);return}if(draft.planMode&&needsArchive(draft)){alert('当前拟计划有未保存修改，请先拟保存。');return}readFields();if(canUseDraft(expected)){attachCurrentCycle();stash();show('log');openLibrary();return}
@@ -578,13 +578,24 @@ function startCycle(expected){if(expected!==cycleNext()){renderCycle();return}co
  const next=blankDraft(today());next.cyclePlan={version:1,seq:expected,step:expected%4,advance:false};
  if(switchDraft(next,{read:false,message:'已开启本次训练，动作库自由选择；填写实际组数后亮绿灯。'})){openLibrary()}
 }
-function chooseCycleCompletion(copy,prior,seq){if(!validCycle(copy.cyclePlan))return;const p=copy.cyclePlan;
- if(prior?.cyclePlan?.advance===true&&validCycle(prior.cyclePlan)){copy.cyclePlan={...prior.cyclePlan};return}
- p.advance=false;if(p.seq!==seq||copy.date>today())return;
- const plan=cyclePlans[p.step],actual=cycleActual(copy.items),t=cycleTotals(plan,actual);
- if(!(actual[plan.main]>0)){alert('已记录其他动作，但未完成计划主练肌群，下一练保持不变。');return}
- const detail=plan.targets.map(([g,n])=>g+' '+(actual[g]||0)+'/'+n+'组').join(' · ');
- p.advance=confirm(plan.title+'：'+detail+'\n'+(t.all?'各肌群均已达标。':'部分肌群尚未达标，可以按实际状态结束，不必凑组。')+'\n\n确认：保存并推进下一练。\n取消：保存实际成绩，保持当前训练日。');
+// Saving is the confirmation of actual completion; never prompt a second time for the cycle.
+function chooseCycleCompletion(copy,prior,seq){
+ const stay=copy.keepCycleDay===true;delete copy.keepCycleDay;
+ if(!validCycle(copy.cyclePlan))return '';
+ const p=copy.cyclePlan;
+ // Editing an existing formal record must not change its original cycle advancement.
+ if(prior&&validCycle(prior.cyclePlan)){copy.cyclePlan={...prior.cyclePlan};return ''}
+ p.advance=false;if(p.seq!==seq||copy.date>today())return '';
+ const plan=cyclePlans[p.step],actual=cycleActual(copy.items);
+ if(!(actual[plan.main]>0))return '已保存训练；本次未记录计划主练部位，下一练保持不变。';
+ if(stay)return '已保存训练；已保留当前训练日。';
+ p.advance=true;return '已保存训练，下一练已更新。';
+}
+function renderCycleSaveOption(){
+ const wrap=$('cycleSaveOption'),check=$('keepCycleDay');if(!wrap||!check)return;
+ const seq=cycleNext(),p=validCycle(draft.cyclePlan)?draft.cyclePlan:canUseDraft(seq)?{seq,step:seq%4}:null;
+ const showOption=!draft.planMode&&!records.some(r=>r.id===draft.id)&&draft.date<=today()&&p?.seq===seq&&(cycleActual(draft.items)[cyclePlans[p.step].main]||0)>0;
+ wrap.classList.toggle('hidden',!showOption);check.checked=draft.keepCycleDay===true;
 }
 
 
@@ -684,7 +695,7 @@ function show(page){
   window.scrollTo(0,0);
 }
 function readFields(){ fields.forEach(f=>draft[f]=$(f).value); }
-function loadFields(){ fields.forEach(f=>$(f).value=draft[f]??''); renderGroups(); renderLibraryFilters(); renderActionGrid(); renderItems(); renderWarm(); renderPlanMode(); prRefresh(); }
+function loadFields(){ const opt=$('cycleSaveOption');if(opt)opt.open=false;fields.forEach(f=>$(f).value=draft[f]??''); renderGroups(); renderLibraryFilters(); renderActionGrid(); renderItems(); renderWarm(); renderPlanMode(); prRefresh(); renderCycleSaveOption(); }
 function renderGroups(){
   $('groups').innerHTML = groups.map(g=>`<button class="chip ${draft.groups.includes(g)?'on':''}" data-group="${g}">${g}</button>`).join('');
   $('groups').querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -778,12 +789,12 @@ function usePreviousEntry(x,p){if(!p)return false;if(isDetailed(x)||isDetailed(p
 
 const missingLabels={weight:'实际重量',sets:'实际组数',reps:'次数 / 秒数'};
 function quickChoices(key,values,current){return '<div class="quickChoices" aria-label="'+missingLabels[key]+'快捷选择">'+values.map(v=>'<button type="button" class="entryQuick '+(String(v)===String(current??'')?'picked':'')+'" data-quick="'+key+'" data-value="'+esc(v)+'" aria-pressed="'+(String(v)===String(current??''))+'">'+esc(v)+(key==='sets'?'组':'次')+'</button>').join('')+'</div>'}
-function refreshEntryCheck(){if(draft.planMode){$('entryCheck').className='entryCheck';$('entryCheck').innerHTML='<strong>拟训练规划 · '+draft.items.length+'个动作</strong><small>拟重量、组数、次数均可选填。完成后点拟保存，不计入实际成绩。</small>';return}const rows=draft.items.map((x,i)=>({x,i,missing:missingFields(x)}));const bad=rows.filter(r=>r.missing.length);const box=$('entryCheck');if(!draft.items.length){box.innerHTML='';box.className='entryCheck';return;}box.className='entryCheck '+(bad.length?'needsEntry':'allEntry');box.innerHTML=bad.length?'<strong>尚有 '+bad.length+' 个动作需要补填</strong><small>已填完整 '+(rows.length-bad.length)+' / '+rows.length+' 个动作；点击定位漏填项。</small><button type="button" id="firstMissing" class="entryLocate">补填第一个漏填动作</button>':'<strong>'+rows.length+' 个动作必填项已齐全</strong><small>确认实际完成情况后，再保存为正式记录。</small>';if(bad.length)$('firstMissing').onclick=()=>focusMissing(bad[0].i,bad[0].missing[0]);$('sequenceTools').querySelectorAll('[data-jump]').forEach(b=>{const i=Number(b.dataset.jump),isMissing=rows[i]?.missing.length>0;b.classList.toggle('seqIncomplete',isMissing);b.title=isMissing?'待补：'+rows[i].missing.map(k=>missingLabels[k]).join('、'):'必填项已齐全';b.setAttribute('aria-label',draft.items[i].name+'，'+b.title)})}
+function refreshEntryCheck(){if(draft.planMode){$('entryCheck').className='entryCheck';$('entryCheck').innerHTML='<strong>拟训练规划 · '+draft.items.length+'个动作</strong><small>拟重量、组数、次数均可选填。完成后点拟保存，不计入实际成绩。</small>';return}const rows=draft.items.map((x,i)=>({x,i,missing:missingFields(x)}));const bad=rows.filter(r=>r.missing.length);const box=$('entryCheck');if(!draft.items.length){box.innerHTML='';box.className='entryCheck';return;}box.className='entryCheck '+(bad.length?'needsEntry':'allEntry');box.innerHTML=bad.length?'<strong>尚有 '+bad.length+' 个动作需要补填</strong><small>已填完整 '+(rows.length-bad.length)+' / '+rows.length+' 个动作；点击定位漏填项。</small><button type="button" id="firstMissing" class="entryLocate">补填第一个漏填动作</button>':'<strong>'+rows.length+' 个动作已录入，可直接保存</strong>';if(bad.length)$('firstMissing').onclick=()=>focusMissing(bad[0].i,bad[0].missing[0]);$('sequenceTools').querySelectorAll('[data-jump]').forEach(b=>{const i=Number(b.dataset.jump),isMissing=rows[i]?.missing.length>0;b.classList.toggle('seqIncomplete',isMissing);b.title=isMissing?'待补：'+rows[i].missing.map(k=>missingLabels[k]).join('、'):'必填项已齐全';b.setAttribute('aria-label',draft.items[i].name+'，'+b.title)})}
 function refreshEntry(el,x){refreshDetail(el,x);const bad=missingFields(x);el.querySelectorAll('[data-k]').forEach(inp=>{const k=inp.dataset.k,invalid=bad.includes(k);inp.classList.toggle('entryInvalid',invalid);inp.setAttribute('aria-invalid',String(invalid));const label=el.querySelector('[data-required="'+k+'"]');if(label){label.textContent=invalid?' · 待补填':'';label.hidden=!invalid}});el.querySelectorAll('[data-quick]').forEach(b=>{const active=String(x[b.dataset.quick]??'')===b.dataset.value;b.classList.toggle('picked',active);b.setAttribute('aria-pressed',String(active))});const mark=el.querySelector('.entryState');if(mark){mark.textContent=bad.length?'待补填 '+bad.length+' 项':'必填项齐全';mark.className='entryState '+(bad.length?'entryWarn':'entryOK')}}
 function focusMissing(i,k){if($('logPage').classList.contains('hidden'))show('log');itemTarget(i);const el=$('exercises').querySelector('[data-index="'+i+'"]');if(el){const inp=el.querySelector('[data-set-field="'+k+'"].entryInvalid')||el.querySelector('[data-k="'+k+'"]')||el.querySelector('.setAdd');if(inp){inp.focus({preventScroll:true});}}}
 function comparable(r){return JSON.stringify({id:r.id,fields:fields.map(k=>String(r[k]??'')),groups:r.groups,items:r.items.map(x=>[x.name,x.group??'',x.thumb??'',isDetailed(x)?null:String(x.weight??''),x.mode,isDetailed(x)?null:String(x.sets??''),isDetailed(x)?null:String(x.reps??''),x.feel??'未填',x.prDevice??'',x.prQuality??'',x.prRir??'',x.prSide??'',x.prReviewedNoPain===true,isDetailed(x)?x.setDetails.map(s=>[entryValue(s.weight),entryValue(s.reps),s.prQuality??'',s.prRir??'',s.prSide??'',s.prReviewedNoPain===true]):null]),warmups:warmEntries(r),planMode:r.planMode===true,plannedId:r.plannedId||'',cyclePlan:validCycle(r.cyclePlan)?{version:1,seq:r.cyclePlan.seq,step:r.cyclePlan.step,advance:r.cyclePlan.advance===true}:null})}
-function reportState(r){if(r.planMode)return {bad:[],formal:false,calendar:false,ready:false,label:'拟训练计划 · 尚未实际完成'};const bad=r.items.map((x,i)=>({i,name:x.name,missing:missingFields(x)})).filter(x=>x.missing.length);const saved=records.find(x=>x.id===r.id);const same=!!saved&&comparable(saved)===comparable(r);const calendar=same&&!r.items.length;const formal=same&&r.items.length>0&&bad.length===0&&available&&!!r.date;return {bad,formal,calendar,ready:!!r.date&&r.items.length>0&&!bad.length,label:calendar?'日历记录 · 无详细动作':formal?'已保存 · 正式训练记录':bad.length?'未完成草稿 · 有漏填项':'未保存草稿 · 待确认保存'}}
-function reportWarning(r,state){if(state.formal||state.calendar)return '';const missing=state.bad.map(b=>b.name+'：'+b.missing.map(k=>missingLabels[k]).join('、'));return '<div class="draftWarning"><strong>'+esc(state.label)+'</strong><p>'+(missing.length?'以下动作尚未填写完整：'+esc(missing.join('；')):!r.date?'请补填日期。':!r.items.length?'请添加实际完成的动作。':'当前数据仅为草稿，请确认并保存后再作为正式汇报。')+'</p><small>组数仅合计已填写的有效数值，不会自动猜测。</small></div>'}
+function reportState(r){if(r.planMode)return {bad:[],formal:false,calendar:false,ready:false,label:'拟训练计划 · 尚未实际完成'};const bad=r.items.map((x,i)=>({i,name:x.name,missing:missingFields(x)})).filter(x=>x.missing.length);const saved=records.find(x=>x.id===r.id);const same=!!saved&&comparable(saved)===comparable(r);const calendar=same&&!r.items.length;const formal=same&&r.items.length>0&&bad.length===0&&available&&!!r.date;return {bad,formal,calendar,ready:!!r.date&&r.items.length>0&&!bad.length,label:calendar?'日历记录 · 无详细动作':formal?'已保存 · 正式训练记录':bad.length?'未完成草稿 · 有漏填项':'未保存草稿'}}
+function reportWarning(r,state){if(state.formal||state.calendar)return '';const missing=state.bad.map(b=>b.name+'：'+b.missing.map(k=>missingLabels[k]).join('、'));return '<div class="draftWarning"><strong>'+esc(state.label)+'</strong><p>'+(missing.length?'以下动作尚未填写完整：'+esc(missing.join('；')):!r.date?'请补填日期。':!r.items.length?'请添加实际完成的动作。':'当前为草稿，点击保存即可生成正式汇报。')+'</p><small>组数仅合计已填写的有效数值，不会自动猜测。</small></div>'}
 
 function renderItems(){
   const wrap = $('exercises'); $('jumpItems').textContent=`已选 (${draft.items.length})`;sequenceRender();refreshEntryCheck();
@@ -892,13 +903,15 @@ $('save').onclick=()=>{
   if(!draft.date || !draft.items.length){show('log');$('status').textContent='请填写日期并至少添加一个动作。';if(!draft.date)$('date').focus();else $('itemsHeading').scrollIntoView({behavior:'smooth'});return;}
   const split=splitUnused(draft.items);if(!split.keep.length){$('status').textContent='还没有实际训练数据，请先记录完成情况。';show('log');openItems();return}const badIndex=draft.items.findIndex(x=>hasActualInput(x)&&missingFields(x).length);if(badIndex>=0){const bad=missingFields(draft.items[badIndex]);$('status').textContent='请补填 '+draft.items[badIndex].name+'：'+bad.map(k=>missingLabels[k]).join('、');focusMissing(badIndex,bad[0]);return;}
   if(split.unused.length&&!confirm('以下动作没有填写任何实际数据，将不计入本次训练：\n'+split.unused.map(x=>x.name).join('、')+'\n\n确认排除这些未做动作并继续保存？'))return;
-  attachCurrentCycle();const copy = cloneDraft(draft);copy.items=cloneDraft(split.keep);copy.items.forEach(syncDetail);copy.groups=[...new Set(copy.items.map(x=>x.group||exerciseMap.get(x.name)?.group).filter(g=>groups.includes(g)))];copy.source='实际记录';const cycleBefore=cycleNext(),priorRecord=records.find(r=>r.id===draft.id),beforeRecords=records;chooseCycleCompletion(copy,priorRecord,cycleBefore);
+  attachCurrentCycle();const copy = cloneDraft(draft);copy.items=cloneDraft(split.keep);copy.items.forEach(syncDetail);copy.groups=[...new Set(copy.items.map(x=>x.group||exerciseMap.get(x.name)?.group).filter(g=>groups.includes(g)))];copy.source='实际记录';const cycleBefore=cycleNext(),priorRecord=records.find(r=>r.id===draft.id),beforeRecords=records;const cycleMessage=chooseCycleCompletion(copy,priorRecord,cycleBefore);
   records=records.filter(r=>!(r.id!==draft.id&&r.date===draft.date&&r.source==='日历补录'&&!r.items.length));const idx = records.findIndex(r=>r.id===draft.id);
   if(idx<0) records.push(copy); else records[idx] = copy;
   persist();if(!available){records=beforeRecords;show('log');$('status').textContent='本地保存失败，计划未推进。请保留当前草稿并导出备份。';return}draft=cloneDraft(copy);loadFields();stash();clearSavedArchive();
-  $('status').textContent = available ? (cycleNext()>cycleBefore?'已保存，下一练已更新。':'已保存。') : '已暂存于本页面，请导出备份。';
+  $('status').textContent = cycleMessage||'已保存。';
   show('summary');renderPlanShelves();
+  if(cycleMessage){const notice=document.createElement('p');notice.className='muted';notice.setAttribute('role','status');notice.textContent=cycleMessage;$('cycleSummary').prepend(notice)}
 };
+$('keepCycleDay').onchange=e=>{draft.keepCycleDay=e.target.checked;stash()};
 $('edit').onclick=()=>show('log');
 $('new').onclick=()=>fresh();$('newTop').onclick=()=>fresh();$('jumpItems').onclick=()=>openItems();$('jumpLibrary').onclick=openLibrary;$('itemsAdd').onclick=openLibrary;$('itemsFinish').onclick=()=>{if(!draft.planMode)togglePanel($('feedbackPanel'),true);$('planSave').scrollIntoView({behavior:'smooth',block:'center'})};$('tabProgress').onclick=()=>show('progress');$('tabBody').onclick=()=>show('body');fields.forEach(f=>$(f).addEventListener('input',()=>{stash();if(f==='date'){renderItems();renderActionGrid()}}));
 $('copy').onclick=async()=>{
