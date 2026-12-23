@@ -151,6 +151,47 @@ body{background:var(--bg);color:var(--text)}
 .effectTags{align-items:center;gap:6px}.effectTags small{color:#b9c5d4;font-size:11px;width:100%;font-weight:600}.effectTags span{font-size:13px;padding:5px 8px}.effectTags .mainGoal{background:#155e50;color:#e4fff7;border-color:#58bba3}
 .prCompact,.prEntry,.prBest,.prGoal,.prReport{background:#19342f;border:1px solid #416b60;border-radius:10px;padding:9px;margin:8px 0;overflow-wrap:anywhere}
 .prCompact{font-size:11px;padding:7px}.prCompact b,.prEntry b,.prBest b{color:#b3f3d9}.prCompact small,.prEntry small,.prBest small,.prGoal small,.prMetrics small,.prRankItem small,.prChart small{display:block;line-height:1.45;margin:3px 0;color:#bbcacb}.prCompact>div+div{border-top:1px solid #416b60;padding-top:5px}.prLegacy{display:grid;gap:5px;margin:5px 0}.prLegacyHeading b{font-size:12px;color:#b3f3d9!important}.prLegacyResult{padding:3px 0;min-width:0}.prLegacyResult+.prLegacyResult{border-top:1px solid #416b60;padding-top:6px}.prLegacyResult strong{display:block;color:#f5d28e;font-size:18px;font-weight:800;line-height:1.2;letter-spacing:-.4px}.prLegacyResult small{margin:3px 0;line-height:1.3}.prLegacyRank span{font-size:16px;font-weight:750;color:#f5d28e}.prMetrics .prLegacy{border:1px solid #416b60;border-radius:8px;padding:8px}.prMetrics .prLegacyResult strong{font-size:18px}.prPending{color:#f3c38c!important}.prEntry>strong{font-size:14px;color:#f6d68c}.prEntry .prBest{padding:7px;background:#122721}.prLive{margin:6px 0}.prControls{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.8fr);gap:6px}.prControls label,.prForm label{font-size:11px;min-width:0}.prControls select,.prForm input{font-size:14px;padding:8px 5px;min-width:0;width:100%;margin-top:3px}.prForm{padding-top:5px}.prRowControls{grid-column:1/-1;margin:4px 0}.prCandidate{color:#f4d38b;font-weight:700;font-size:12px}.prRecoveryBox{padding:9px;border:1px solid #416b60;border-radius:9px;margin:12px 0}.prRecoveryBox small{display:block}.prStats{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0;font-size:12px}.prStats span{flex:1;min-width:90px;padding:9px;border-radius:8px;background:#243e38}.prStats b{display:block;font-size:20px;color:#a3ebce}.prRank{max-height:420px;overflow:auto;display:grid;gap:5px}.prRankItem{background:#172e2a;text-align:left;padding:9px;display:block;width:100%;font-size:13px}.prRankItem span{display:block;color:#a7e9cf}.prMetrics{display:grid;gap:6px;margin:8px 0}.prMetrics>div{padding:8px;background:#172b2c;border-radius:8px}.prMetrics b{font-size:12px}.prReview button{width:100%;margin-top:5px;font-size:12px}.prChart{margin:8px 0;padding:10px;border-radius:9px;background:#16262d}.prChart svg{display:block;width:100%;max-height:150px}.prRanges{gap:5px;margin:12px 0}.prRanges button{flex:1;min-width:0;font-size:12px;padding:6px}.prReport{background:#fff5d9;border-color:#d8b963;color:#705118;font-size:12px}.prReport div{margin-top:4px}.prGoal .grid label{min-width:0}.prGoal input,.prGoal select{min-width:0;max-width:100%;box-sizing:border-box}.prGoal [hidden]{display:none!important}.prGoal details,.prForm,.prRowControls{margin-top:6px}.prForm summary,.prRowControls summary,.prRecoveryBox summary,#prDashboard details>summary{cursor:pointer;color:#b8c9c9;padding:7px 0;font-size:13px}.prRecoveryBox>.grid{margin-top:8px}.prRank{max-height:none;overflow:visible}.prRowControls{grid-column:1/-1}.prControls{grid-template-columns:repeat(3,minmax(0,1fr))}.prGoal .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prGoal .row{margin-top:8px}
+
+/* Compact workout overview and a separate, original mobile training workspace. */
+.sequenceTools{padding:12px}
+.seqOverviewStats{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:0 0 10px}
+.seqOverviewStats small{font-size:12px}
+.seqOverviewStats button{font-size:13px;min-height:42px;padding:9px 12px;white-space:nowrap}
+.seqOverviewGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seqCard{display:flex;align-items:center;gap:8px;text-align:left;padding:8px;min-height:74px;min-width:0;background:#1a2431;border:1px solid #374658;border-radius:11px}
+.seqCard .seqPhoto{width:45px;height:45px;flex:0 0 45px;overflow:hidden;border-radius:8px;background:#121b25;display:grid;place-items:center}
+.seqPhoto img{width:100%;height:100%;object-fit:cover}.seqPhoto .photoMissing{font-size:9px;text-align:center;line-height:1.1}
+.seqCard .seqName{color:var(--text);font-size:13px;font-weight:750;line-height:1.35;overflow-wrap:anywhere;display:block}
+.seqCard .seqMeta{display:block;color:var(--muted);font-size:11px;font-weight:500;line-height:1.3;margin-top:4px}
+.seqCard.seqReady{border-color:#4e887a;background:#1c342f}.seqCard.seqIncomplete{border-color:#aa805d}.seqCard.seqIncomplete:after{content:none}
+.seqCard .seqOrder{color:var(--accent);font-weight:800;font-size:11px;margin-right:3px}
+.focusOverlay{position:fixed;inset:0;z-index:500;overflow-y:auto;overscroll-behavior:contain;background:#0e141c;color:#edf3fa;padding:env(safe-area-inset-top,0px) 14px calc(18px + env(safe-area-inset-bottom,0px));}
+.focusShell{max-width:570px;margin:auto}
+.focusTop{position:sticky;top:0;z-index:2;background:#0e141c;display:flex;justify-content:space-between;align-items:center;padding:12px 0 10px;gap:10px}
+.focusTop p{margin:0;font-size:12px;color:#92a4b4}.focusTop strong{font-size:15px}.focusTop button{min-height:42px;padding:8px 12px;background:#243140}
+.focusProgress{height:5px;background:#2a3642;border-radius:8px;overflow:hidden;margin-bottom:12px}.focusProgress>span{display:block;height:100%;background:#84d9c7;border-radius:8px}
+.focusStep{display:flex;gap:8px;margin:8px 0 12px}.focusStep select{flex:1;min-width:0;font-size:14px}
+.focusHero{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;background:#18222f;border:1px solid #344455;border-radius:16px;padding:12px;margin-bottom:10px}
+.focusHeroPhoto{width:92px;height:82px;border-radius:11px;overflow:hidden;background:#26303b;display:grid;place-items:center}.focusHeroPhoto img{width:100%;height:100%;object-fit:cover}
+.focusHero h2{font-size:21px;margin:3px 0 5px;line-height:1.25}.focusHero small{display:block;font-size:12px}.focusHero button{padding:4px 0;color:#99e8d6;background:transparent;border:0;font-size:13px;text-align:left}
+.focusBest{border-left:3px solid #86d9c7;padding:8px 10px;margin-bottom:11px;border-radius:6px;background:#192f2d;font-size:13px;line-height:1.4}.focusBest b{color:#b6f5df}.focusBest small{display:block;color:#b0c4c5;margin-top:4px}
+.focusTimerBox{display:grid;grid-template-columns:1fr auto;align-items:center;background:#18232e;border:1px solid #3b4a59;border-radius:15px;padding:10px 12px;margin:10px 0;gap:8px}.focusTimerBox.running{background:#1c3831;border-color:#6fae9a}
+.focusTimerBox strong{font-size:29px;font-variant-numeric:tabular-nums;line-height:1;display:block;letter-spacing:.02em;color:#a6e9d5}.focusTimerBox small{font-size:12px;display:block;margin-bottom:6px}
+.focusTimerActions{display:flex;gap:5px}.focusTimerActions button{font-size:12px;padding:8px 10px;min-height:36px}.focusTimerActions button:disabled{opacity:.45}
+.focusEntry{background:#19232f;border:1px solid #334556;border-radius:16px;padding:13px;margin:10px 0}
+.focusEntryTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.focusEntryTop strong{font-size:18px}.focusGoal{display:flex;align-items:center;gap:5px;margin:0;white-space:nowrap;font-size:12px}.focusGoal input{width:62px;min-height:38px;font-size:14px;padding:6px 8px}
+.focusSetGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.focusSetGrid label[hidden]{display:none!important}.focusSetGrid:has(#focusWeightLabel[hidden]){grid-template-columns:1fr}.focusSetGrid label{margin:0;font-size:12px}.focusSetGrid input{width:100%;font-size:25px;font-weight:750;min-height:53px;margin-top:4px;text-align:center;font-variant-numeric:tabular-nums}
+.focusModeLine{display:flex;align-items:center;gap:10px;margin-bottom:9px}.focusModeLine label{margin:0;white-space:nowrap}.focusModeLine select{font-size:13px;min-height:38px}
+.focusRepChoices{display:flex;gap:6px;margin:9px 0 6px}.focusRepChoices button{flex:1;min-width:0;padding:9px 3px;font-size:13px}
+.focusRecordBtn{width:100%;min-height:54px;font-size:17px;margin-top:10px}.focusRecordBtn:disabled{opacity:.45}
+.focusSavedRows{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.focusSavedRows span{background:#263b36;color:#b9e9d9;padding:6px 8px;border-radius:8px;font-size:12px}
+.focusStatusLine{min-height:18px;font-size:13px;color:#ffd1a5;margin:5px 0 0}.focusOpt{margin:10px 0 2px}.focusOpt summary{font-size:12px;color:#aab9c6;padding:7px 0}
+.focusOpt .grid label{font-size:12px}.focusOpt select{font-size:13px}
+.focusNav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.focusNav button{min-height:44px}.focusFooter{display:flex;gap:8px;padding:10px 0 4px}.focusFooter button{flex:1;min-height:49px}
+.focusNote{font-size:12px;color:#b9c8d3;margin:0 0 8px;line-height:1.45}
+@media(min-width:620px){.seqOverviewGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){.seqCard{padding:6px;gap:5px}.seqCard .seqPhoto{width:35px;height:35px;flex-basis:35px}.seqCard .seqName{font-size:12px}.focusHero{grid-template-columns:70px minmax(0,1fr)}.focusHeroPhoto{width:70px;height:70px}}
+
 </style>
 </head>
 <body>
@@ -158,7 +199,7 @@ body{background:var(--bg);color:var(--text)}
   <header>
     <div class="pill">TRAINING LOG / 私人训练</div>
     <h1>我的增肌训练</h1>
-    <p class="muted">V6.21 · 一键保存训练</p>
+    <p class="muted">V6.22 · 专注训练</p>
   </header>
 
   <nav class="tabs">
@@ -206,8 +247,8 @@ body{background:var(--bg);color:var(--text)}
     </div>
 
     <div class="panel">
-      <h2 id="itemsHeading">已选训练动作</h2><div id="cycleInline" class="cycleInline"></div><div class="row" id="itemShortcuts"><button type="button" id="itemsAdd">＋ 添加动作</button><button type="button" id="itemsFinish">去保存</button></div>
-      <p class="muted" id="itemsHelp">自由调整训练顺序；没做的动作可在保存时确认排除。</p><div id="entryCheck" class="entryCheck" role="status"></div><div id="sequenceTools" class="sequenceTools"></div>
+      <h2 id="itemsHeading">已选训练动作</h2><div class="row" id="itemShortcuts"><button type="button" id="itemsAdd">＋ 添加动作</button><button type="button" id="itemsFinish">去保存</button></div>
+      <p class="muted" id="itemsHelp">自由调整训练顺序；没做的动作可在保存时确认排除。</p><div id="entryCheck" class="entryCheck" role="status"></div><div id="sequenceTools" class="sequenceTools"></div><div id="cycleInline" class="cycleInline"></div>
       <details class="prRecoveryBox" id="prRecoveryBox"><summary>恢复与不适（选填）</summary><div class="grid"><label>本次恢复状态<select id="prRecovery"><option value="">未填</option><option>良好</option><option>不足</option></select></label><div><label>身体不适</label><select id="prPainQuick"><option value="">未填</option><option>无不适</option><option>正常肌肉酸胀</option><option>关节或腰部疼痛</option><option>胸闷、心慌或头晕</option><option>其他不适</option></select></div></div></details><div id="exercises"></div>
     </div>
 
@@ -266,7 +307,7 @@ body{background:var(--bg);color:var(--text)}
 <div class="bodyAnalysis"><div class="row spread"><strong>姿态关键点</strong><button class="primary" id="bodyAuto">自动识别</button></div><p id="bodyDetectStatus" class="muted" role="status">选择照片后可自动识别或手动标点。</p><div id="bodyPhoto"></div><div id="bodyMetrics"></div></div>
 <h3 class="bodyHeading">身体围度（cm）</h3><p class="muted">软尺测量，固定位置与状态，不勒紧。照片不能准确换算围度或体脂。</p><div id="bodyFields" class="grid"></div><label class="bodyHeading">自我观察 / 备注</label><textarea id="bodyNotes" rows="3"></textarea><button id="bodySave" class="primary full">保存体态测评</button><p id="bodySaveStatus" class="muted" role="status"></p></div>
 <div class="panel"><h2>体型对比</h2><div class="grid"><div><label>基准测评</label><select id="bodyCompareA"></select></div><div><label>对照测评</label><select id="bodyCompareB"></select></div></div><div id="bodyCompareTabs" class="row"></div><div id="bodyCompare"></div></div>
-<div class="panel"><div class="sectionTitle"><h2>体态历史</h2><span id="bodyCount" class="badge">0条</span></div><div id="bodyHistory"></div><p class="muted">照片和围度保存在独立本地数据库。清除网站数据可能丢失；体态备份与训练备份分别导出。备份含私人照片，请妥善保管。</p></div></section></main><dialog id="guideDialog" class="guideDialog" aria-labelledby="guideName"><div class="guideHeader"><div><small>动作教学 / EXERCISE GUIDE</small><h2 id="guideName"></h2></div><button id="guideClose" type="button" aria-label="关闭教学">关闭 ×</button></div><div id="guideContent" class="guideContent"></div></dialog>
+<div class="panel"><div class="sectionTitle"><h2>体态历史</h2><span id="bodyCount" class="badge">0条</span></div><div id="bodyHistory"></div><p class="muted">照片和围度保存在独立本地数据库。清除网站数据可能丢失；体态备份与训练备份分别导出。备份含私人照片，请妥善保管。</p></div></section></main><section id="focusOverlay" class="focusOverlay hidden" role="dialog" aria-modal="true" aria-label="专注训练"><div class="focusShell"><div class="focusTop"><div><strong>专注训练</strong><p id="focusProgressText"></p></div><button type="button" id="focusClose">返回录入 ×</button></div><div class="focusProgress"><span id="focusProgressBar" style="width:0%"></span></div><div class="focusStep"><select id="focusPick" aria-label="选择训练动作"></select></div><div id="focusHero"></div><div id="focusBest"></div><div class="focusTimerBox" id="focusTimerBox"><div><small id="focusTimerLabel">组间休息</small><strong id="focusTime">01:00</strong></div><div class="focusTimerActions"><button type="button" id="focusTimerAdd">+15秒</button><button type="button" id="focusTimerSkip">跳过</button></div></div><div id="focusEntry"></div><div class="focusNav"><button type="button" id="focusPrev">← 上一动作</button><button type="button" id="focusNext">下一动作 →</button></div><div class="focusFooter"><button type="button" id="focusFeedback">训练反馈</button><button type="button" class="primary" id="focusSave">保存训练</button></div><p class="focusNote">已记录的组会自动暂存；仅保存训练后计入正式历史。</p></div></section><dialog id="guideDialog" class="guideDialog" aria-labelledby="guideName"><div class="guideHeader"><div><small>动作教学 / EXERCISE GUIDE</small><h2 id="guideName"></h2></div><button id="guideClose" type="button" aria-label="关闭教学">关闭 ×</button></div><div id="guideContent" class="guideContent"></div></dialog>
 
 <script>
 (()=>{
@@ -633,13 +674,13 @@ function persistPlan(thenStart=false){readFields();if(!draft.planMode&&records.s
  draft=next;setPending(pendingDrafts.filter(d=>d.id!==next.id));loadFields();refreshDraftStatus();renderDraftShelves();renderPlanShelves();renderCycle();$('status').textContent='拟保存成功 · '+p.snapshot.items.length+'个动作，未计入正式训练。';if(thenStart)beginSavedPlan(p.id);return p
 }
 function editSavedPlan(id){const p=activePlans().find(q=>q.id===id);if(!p)return;if(draft.planMode&&draft.plannedId===id){show('log');openItems();return}if(needsArchive(draft)&&!confirm('当前未保存内容将安全归档，是否打开拟训练计划？'))return;if(switchDraft(p.snapshot,{message:'正在编辑拟训练计划。填写的是计划值，不计为已完成。'})){renderPlanShelves();openItems()}}
-function beginSavedPlan(id){const p=activePlans().find(q=>q.id===id);if(!p)return;
- const old=pendingDrafts.filter(d=>!d.planMode&&d.plannedId===id&&!records.some(r=>r.id===d.id)).sort((a,b)=>b.date.localeCompare(a.date))[0];if(old&&draft.id!==old.id&&!(draft.plannedId===id&&!draft.planMode&&!records.some(r=>r.id===draft.id))){if(confirm('已有 '+old.date+' 的未保存实际训练，是否继续该记录？')){switchDraft(old,{message:'继续原实际训练，保留原日期与已填数据。'});openItems();return}return}
- if(!draft.planMode&&draft.plannedId===id&&!records.some(r=>r.id===draft.id)){show('log');openItems();return}
+function beginSavedPlan(id,focused=false){const p=activePlans().find(q=>q.id===id);if(!p)return;
+ const old=pendingDrafts.filter(d=>!d.planMode&&d.plannedId===id&&!records.some(r=>r.id===d.id)).sort((a,b)=>b.date.localeCompare(a.date))[0];if(old&&draft.id!==old.id&&!(draft.plannedId===id&&!draft.planMode&&!records.some(r=>r.id===draft.id))){if(confirm('已有 '+old.date+' 的未保存实际训练，是否继续该记录？')){if(switchDraft(old,{message:'继续原实际训练，保留原日期与已填数据。'})){openItems();if(focused)openFocusWorkout()}return}return}
+ if(!draft.planMode&&draft.plannedId===id&&!records.some(r=>r.id===draft.id)){show('log');openItems();if(focused)openFocusWorkout();return}
  if(draft.planMode&&draft.plannedId===id&&needsArchive(draft)){alert('当前计划有未保存修改，请先拟保存。');return}
  if(validCycle(p.snapshot.cyclePlan)&&p.snapshot.cyclePlan.seq>cycleNext()){alert('这是提前规划的 '+cycleDayLabel(p.snapshot.cyclePlan.seq)+'。请先完成 '+cycleDayLabel(cycleNext())+'；拟保存不会推进实际循环。');return}if(validCycle(p.snapshot.cyclePlan)&&p.snapshot.cyclePlan.seq<cycleNext()&&!confirm('该计划早于当前循环，仍按原计划训练？不会改变当前循环进度。'))return;
  if(needsArchive(draft)&&!confirm('当前未保存内容将安全归档，是否开始实际训练？'))return;
- const next=makeActual(p,today());if(confirm('按计划带入全部重量、组数和次数？确定：带入后可修改；取消：空白记录。'))next.items.forEach(x=>usePlanRef(x,true));if(switchDraft(next,{message:'实际训练已开启，请核对实际完成情况后保存。'})){renderPlanShelves();openItems()}
+ const next=makeActual(p,today());if(!focused&&confirm('按计划带入全部重量、组数和次数？确定：带入后可修改；取消：空白记录。'))next.items.forEach(x=>usePlanRef(x,true));if(switchDraft(next,{message:focused?'专注训练已开启，计划仅作参考，逐组记录实际完成情况。':'实际训练已开启，请核对实际完成情况后保存。'})){renderPlanShelves();openItems();if(focused)openFocusWorkout()}
 }
 
 function openPlanning(){readFields();if(draft.planMode&&needsArchive(draft)){
@@ -650,8 +691,8 @@ function openPlanning(){readFields();if(draft.planMode&&needsArchive(draft)){
  if(!draft.planMode&&needsArchive(draft)&&!confirm('当前未保存实际训练会安全归档，是否提前规划 '+cycleDayLabel(seq)+'？'))return;
  if(switchDraft(next,{message:'正在提前规划 '+cycleDayLabel(seq)+' · 动作已清空，请自由选择。之前的拟计划和正式记录均保留。'})){renderPlanShelves();renderCycle();$('libraryGroup').value=cyclePlans[seq%4].main;renderActionGrid();openLibrary()}
 }
-function renderPlanShelves(){const cursor=cycleNext(),next=planningNext(),rows=activePlans().slice().sort((a,b)=>(a.snapshot.cyclePlan?.seq??Infinity)-(b.snapshot.cyclePlan?.seq??Infinity)||a.snapshot.date.localeCompare(b.snapshot.date)||a.savedAt-b.savedAt);for(const id of ['planShelfTop','planShelfHistory']){const e=$(id);if(!e)continue;e.innerHTML=(id==='planShelfTop'?'<div class="row" style="margin-bottom:8px"><button type="button" data-plan-new class="planSaveButton full">＋ 提前规划 DAY '+(next%4+1)+' · '+esc(cyclePlans[next%4].title)+'</button></div>':'')+rows.map(p=>{const s=p.snapshot,seq=validCycle(s.cyclePlan)?s.cyclePlan.seq:null,counts=planCounts(s.items);return '<div class="planBox"><div class="row spread"><h3>拟保存 · '+(seq===null?'自选训练':'DAY '+(seq%4+1)+' '+esc(cyclePlans[seq%4].title))+'</h3><small>'+(seq===cursor?'下一次实际训练':seq!==null&&seq>cursor?'提前规划':'待训练')+'</small></div><small>计划 '+esc(dateWithWeek(s.date))+'（可延期） · '+s.items.length+'个动作 · '+s.items.reduce((n,x)=>n+plannedSets(x),0)+'拟组</small><small>'+Object.entries(counts).map(([g,n])=>esc(g)+n+'组').join(' · ')+'</small><details><summary>查看拟训练动作与组次</summary><ol>'+s.items.map(x=>'<li>'+esc(x.name)+' · '+esc(refText(x))+'</li>').join('')+'</ol></details><div class="row"><button type="button" class="primary" data-plan-start="'+esc(p.id)+'">'+(seq!==null&&seq>cursor?'等待前序训练':'开始实际训练')+'</button><button type="button" data-plan-edit="'+esc(p.id)+'">编辑</button><button type="button" data-plan-calendar="'+esc(p.id)+'">导出日历</button><button type="button" class="danger" data-plan-delete="'+esc(p.id)+'">删除</button></div></div>'}).join('');
- const b=e.querySelector('[data-plan-new]');if(b)b.onclick=openPlanning;e.querySelectorAll('[data-plan-start]').forEach(b=>b.onclick=()=>beginSavedPlan(b.dataset.planStart));e.querySelectorAll('[data-plan-calendar]').forEach(b=>b.onclick=()=>{const p=activePlans().find(q=>q.id===b.dataset.planCalendar);if(p)exportCalendar(p.snapshot,p.id,true)});e.querySelectorAll('[data-plan-edit]').forEach(b=>b.onclick=()=>editSavedPlan(b.dataset.planEdit));e.querySelectorAll('[data-plan-delete]').forEach(b=>b.onclick=()=>{if(draft.plannedId===b.dataset.planDelete&&draft.planMode){alert('当前正在编辑该计划，请先新建或切换训练，再删除。');return}if(!confirm('删除这个拟训练计划？正式训练记录不受影响。'))return;if(savePlans(plannedWorkouts.filter(p=>p.id!==b.dataset.planDelete))){renderPlanShelves();renderCycle()}else alert('删除失败，请保留备份。')})}}
+function renderPlanShelves(){const cursor=cycleNext(),next=planningNext(),rows=activePlans().slice().sort((a,b)=>(a.snapshot.cyclePlan?.seq??Infinity)-(b.snapshot.cyclePlan?.seq??Infinity)||a.snapshot.date.localeCompare(b.snapshot.date)||a.savedAt-b.savedAt);for(const id of ['planShelfTop','planShelfHistory']){const e=$(id);if(!e)continue;e.innerHTML=(id==='planShelfTop'?'<div class="row" style="margin-bottom:8px"><button type="button" data-plan-new class="planSaveButton full">＋ 提前规划 DAY '+(next%4+1)+' · '+esc(cyclePlans[next%4].title)+'</button></div>':'')+rows.map(p=>{const s=p.snapshot,seq=validCycle(s.cyclePlan)?s.cyclePlan.seq:null,counts=planCounts(s.items);return '<div class="planBox"><div class="row spread"><h3>拟保存 · '+(seq===null?'自选训练':'DAY '+(seq%4+1)+' '+esc(cyclePlans[seq%4].title))+'</h3><small>'+(seq===cursor?'下一次实际训练':seq!==null&&seq>cursor?'提前规划':'待训练')+'</small></div><small>计划 '+esc(dateWithWeek(s.date))+'（可延期） · '+s.items.length+'个动作 · '+s.items.reduce((n,x)=>n+plannedSets(x),0)+'拟组</small><small>'+Object.entries(counts).map(([g,n])=>esc(g)+n+'组').join(' · ')+'</small><details><summary>查看拟训练动作与组次</summary><div class="seqOverviewGrid" style="margin:8px 0">'+s.items.map((x,i)=>'<div class="seqCard"><div class="seqPhoto">'+mainPhoto(x)+'</div><div style="min-width:0"><span class="seqName"><span class="seqOrder">'+(i+1)+'</span>'+esc(x.name)+'</span><small class="seqMeta">'+esc(plannedSets(x)?plannedSets(x)+'组'+(x.reps?' × '+x.reps:'')+(x.weight?' · '+weightText(x):''):'组次待定')+'</small></div></div>').join('')+'</div></details><div class="row"><button type="button" class="primary" data-plan-start="'+esc(p.id)+'">'+(seq!==null&&seq>cursor?'等待前序训练':'开始实际训练')+'</button>'+((seq===null||seq<=cursor)?'<button type="button" data-plan-focus="'+esc(p.id)+'">专注开练</button>':'')+'<button type="button" data-plan-edit="'+esc(p.id)+'">编辑</button><button type="button" data-plan-calendar="'+esc(p.id)+'">导出日历</button><button type="button" class="danger" data-plan-delete="'+esc(p.id)+'">删除</button></div></div>'}).join('');
+ const b=e.querySelector('[data-plan-new]');if(b)b.onclick=openPlanning;e.querySelectorAll('[data-plan-start]').forEach(b=>b.onclick=()=>beginSavedPlan(b.dataset.planStart));e.querySelectorAll('[data-plan-focus]').forEach(b=>b.onclick=()=>beginSavedPlan(b.dataset.planFocus,true));e.querySelectorAll('[data-plan-calendar]').forEach(b=>b.onclick=()=>{const p=activePlans().find(q=>q.id===b.dataset.planCalendar);if(p)exportCalendar(p.snapshot,p.id,true)});e.querySelectorAll('[data-plan-edit]').forEach(b=>b.onclick=()=>editSavedPlan(b.dataset.planEdit));e.querySelectorAll('[data-plan-delete]').forEach(b=>b.onclick=()=>{if(draft.plannedId===b.dataset.planDelete&&draft.planMode){alert('当前正在编辑该计划，请先新建或切换训练，再删除。');return}if(!confirm('删除这个拟训练计划？正式训练记录不受影响。'))return;if(savePlans(plannedWorkouts.filter(p=>p.id!==b.dataset.planDelete))){renderPlanShelves();renderCycle()}else alert('删除失败，请保留备份。')})}}
 function fillAllPlanRefs(){readFields();const rows=draft.items.filter(x=>x.plannedRef&&!hasActualInput(x));if(!rows.length){alert('没有待带入的空白动作。');return}if(!confirm('确认这 '+rows.length+' 个空白动作均已实际按计划完成？确认后带入重量和组次，已填写的数据不会覆盖。'))return;rows.forEach(x=>usePlanRef(x,true));renderItems();stash();}
 function renderPlanMode(){const mode=draft.planMode===true;let bulk=$('fillAllPlanRefs');if(!bulk){bulk=document.createElement('button');bulk.id='fillAllPlanRefs';bulk.type='button';bulk.className='primary full';bulk.textContent='一键带入全部空白动作的计划数据';bulk.onclick=fillAllPlanRefs;$('itemsHeading').after(bulk)}bulk.hidden=mode||!draft.items.some(x=>x.plannedRef);const saved=!mode&&records.some(r=>r.id===draft.id&&r.items.length);$('dateWeekday').textContent=weekday(draft.date);$('feedbackPanel').classList.toggle('hidden',mode);$('itemsFinish').textContent=mode?'去拟保存':'训练反馈 / 保存';$('itemsHelp').textContent=mode?'自由选择和排列动作，拟组次可选填。':'自由调整训练顺序；没做的动作可在保存时确认排除。';$('planSave').textContent=mode?'拟保存训练计划（仅计划）':saved?'复制这次训练':'拟保存训练计划';$('planStartBottom').classList.toggle('hidden',!mode);$('save').classList.toggle('hidden',mode);$('planSaveHint').textContent=mode?'拟重量与拟组次只用于规划。开始实际训练可一键带入，核对后保存。':saved?'复制到新的训练草稿，原历史记录不变。':'提前选动作、设定组次，留到下次实际训练。不计入历史，不推进循环。';const dateLabel=document.querySelector('label[for="date"]');if(dateLabel)dateLabel.textContent=mode?'拟训练日期（可延期）':'训练日期';$('tabSummary').textContent=mode?'汇报卡（实际）':'汇报卡'}
 
@@ -716,7 +757,7 @@ function advice(p){if(!p)return '先建立实际重量基准';if(p.feel==='轻�
 function priorHTML(x){const p=previous(x.name);if(!p)return '<div class="prior">上次：暂无实际记录</div>';const detail=isDetailed(p)||isDetailed(x);return '<div class="prior">上次 '+esc(p.date)+'：'+esc(isDetailed(p)?itemRepsText(p):weightText(p)+' · '+(p.sets||'—')+'组 × '+(p.reps||'—'))+' · '+esc(p.feel||'未填')+'<br>'+(detail?'<button class="quick useAll">沿用上次重量和组次</button>':'<button class="quick usePrior">沿用上次重量</button> <button class="quick useAll">沿用上次组次</button>')+'<div class="delta"></div><small>重量口径不同时不直接比较。</small></div>'}
 
 function updateDelta(el,x){const p=previous(x.name),d=el.querySelector('.delta');if(!d||!p)return;if(isDetailed(x)||isDetailed(p)){d.textContent='逐组记录：请对照上次各组重量与次数；不以单一重量计算增减。';return;} if(p.mode!==x.mode||(p.prSide||'双侧')!==(x.prSide||'双侧')||['自重','辅助重量','其他'].includes(p.mode)||x.weight===''||p.weight===''||x.weight==null||p.weight==null||!Number.isFinite(+x.weight)||!Number.isFinite(+p.weight)){d.textContent='口径不同或重量未填，不比较';return}const diff=+(+x.weight-+p.weight).toFixed(2);d.textContent=diff===0?'本次重量与上次一致':`本次较上次 ${diff>0?'+':''}${diff}kg${x.mode==='辅助重量'?'（辅助越少，难度越高）':''}`;}
-function stash(){try{readFields();localStorage.setItem(draftKey,JSON.stringify(draft));refreshDraftStatus()}catch(e){$('draftStatus').textContent='草稿仅在当前页面'}renderCycleProgress();prRefresh()}
+function stash(){try{readFields();localStorage.setItem(draftKey,JSON.stringify(draft));refreshDraftStatus()}catch(e){$('draftStatus').textContent='草稿仅在当前页面'}renderCycleProgress();prRefresh();refreshOverview()}
 
 function addExercise(name){
   if(!name.trim()) return; const existing=draft.items.findIndex(x=>x.name===name);if(existing>=0){itemTarget(existing);return;} attachCurrentCycle();
@@ -761,7 +802,31 @@ const opts = (arr,val)=> arr.map(x=>`<option${x===val?' selected':''}>${esc(x)}<
 
 function itemTarget(i){if(!Number.isInteger(i)||i<0||i>=draft.items.length)return;const panel=$('itemsHeading').closest('.panel');togglePanel(panel,true);const el=$('exercises').querySelector('[data-index="'+i+'"]');if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('targetItem');setTimeout(()=>el.classList.remove('targetItem'),1800)}}
 function moveExercise(from,to){if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=draft.items.length||to>=draft.items.length||from===to)return;const item=draft.items.splice(from,1)[0];draft.items.splice(to,0,item);stash();renderItems();itemTarget(to)}
-function sequenceRender(){const wrap=$('sequenceTools');if(!draft.items.length){wrap.innerHTML='';return;}const options=draft.items.map((x,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(x.name)+'</option>').join('');wrap.innerHTML='<div class="seqTitle">训练顺序 <small>'+draft.items.length+'个动作</small></div><div class="seqJump"><select id="seqPick" aria-label="选择要跳转的动作">'+options+'</select><button id="seqGo" class="primary">跳到动作</button></div><div class="seqList">'+draft.items.map((x,i)=>'<button class="seqChip" data-jump="'+i+'"><span>'+(i+1)+'</span>'+esc(x.name)+'</button>').join('')+'</div><small>在每个动作下方可上移、下移，或直接调整到指定位置。</small>';$('seqGo').onclick=()=>itemTarget(Number($('seqPick').value));wrap.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>itemTarget(Number(b.dataset.jump)))}
+function overviewCount(x){
+ if(isDetailed(x))return x.setDetails.filter(row=>!rowMissing(x,row).length).length;
+ if(!hasActualInput(x)||missingFields(x).length)return 0;
+ const rows=expandedRows(x);return rows&&rows.every(r=>!rowMissing(x,r).length)?rows.length:0;
+}
+function overviewMeta(x){
+ if(draft.planMode)return plannedSets(x)?plannedSets(x)+'组'+(x.reps?' × '+x.reps:'')+(x.weight?' · '+weightText(x):''):'组数待定';
+ const n=overviewCount(x),goal=focusKnownTarget(x)||plannedSets(x.plannedRef||{});
+ if(n)return '已录入 '+n+(goal?' / '+goal:'')+'组';
+ if(hasActualInput(x))return '待补填';
+ return goal?'计划 '+goal+'组'+(x.plannedRef?.reps?' × '+x.plannedRef.reps:''):'待录入';
+}
+function overviewReady(x){const n=overviewCount(x),goal=focusKnownTarget(x)||plannedSets(x.plannedRef||{});return n>0&&!missingFields(x).length&&(!goal||n>=goal)}
+function sequenceRender(){
+ const wrap=$('sequenceTools');if(!draft.items.length){wrap.innerHTML='';return;}
+ const actual=draft.items.reduce((n,x)=>n+overviewCount(x),0),planned=draft.items.reduce((n,x)=>n+plannedSets(x),0),saved=records.some(r=>r.id===draft.id);
+ wrap.innerHTML='<div class="seqTitle">训练总览 <small id="seqOverviewTotal">'+draft.items.length+'动作 · '+(draft.planMode?'拟安排 '+planned:'已录入 '+actual)+'组</small></div>'+(!draft.planMode?'<button class="quick" type="button" id="seqWarmJump" style="margin-bottom:8px">热身 '+warmDone(draft).length+' / '+warmEntries(draft).length+'项 · 查看</button>':'')+(!draft.planMode&&!saved&&draft.date<=today()?'<div class="seqOverviewStats"><small>逐组记录、自动计时</small><button type="button" class="primary" id="focusStart">开始专注训练</button></div>':'')+'<div class="seqOverviewGrid">'+draft.items.map((x,i)=>'<button type="button" class="seqCard '+(!draft.planMode&&overviewReady(x)?'seqReady':'')+'" data-jump="'+i+'"><div class="seqPhoto">'+mainPhoto(x)+'</div><div style="min-width:0"><span class="seqName"><span class="seqOrder">'+(i+1)+'</span>'+esc(x.name)+'</span><small class="seqMeta">'+esc(overviewMeta(x))+'</small></div></button>').join('')+'</div>';
+ wrap.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>itemTarget(Number(b.dataset.jump)));if($('focusStart'))$('focusStart').onclick=()=>openFocusWorkout();if($('seqWarmJump'))$('seqWarmJump').onclick=()=>{togglePanel($('warmPanel'),true);$('warmPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+}
+function refreshOverview(){
+ const total=$('seqOverviewTotal');if(!total)return;
+ const sum=draft.items.reduce((n,x)=>n+(draft.planMode?plannedSets(x):overviewCount(x)),0);
+ total.textContent=draft.items.length+'动作 · '+(draft.planMode?'拟安排 ':'已录入 ')+sum+'组';if($('seqWarmJump'))$('seqWarmJump').textContent='热身 '+warmDone(draft).length+' / '+warmEntries(draft).length+'项 · 查看';
+ $('sequenceTools').querySelectorAll('[data-jump]').forEach(b=>{const x=draft.items[+b.dataset.jump];if(!x)return;const incomplete=!draft.planMode&&hasActualInput(x)&&missingFields(x).length>0;b.classList.toggle('seqIncomplete',incomplete);b.classList.toggle('seqReady',!draft.planMode&&overviewReady(x));const meta=b.querySelector('.seqMeta');if(meta)meta.textContent=overviewMeta(x);b.setAttribute('aria-label',x.name+'，'+overviewMeta(x))});
+}
 function orderControls(i){return '<div class="orderControls"><button class="orderUp" aria-label="上移动作" '+(i===0?'disabled':'')+'>↑ 上移</button><button class="orderDown" aria-label="下移动作" '+(i===draft.items.length-1?'disabled':'')+'>↓ 下移</button><select class="orderPosition" aria-label="移动到指定位置">'+draft.items.map((_,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>第 '+(j+1)+' 位</option>').join('')+'</select></div>'}
 
 
@@ -789,7 +854,15 @@ function usePreviousEntry(x,p){if(!p)return false;if(isDetailed(x)||isDetailed(p
 
 const missingLabels={weight:'实际重量',sets:'实际组数',reps:'次数 / 秒数'};
 function quickChoices(key,values,current){return '<div class="quickChoices" aria-label="'+missingLabels[key]+'快捷选择">'+values.map(v=>'<button type="button" class="entryQuick '+(String(v)===String(current??'')?'picked':'')+'" data-quick="'+key+'" data-value="'+esc(v)+'" aria-pressed="'+(String(v)===String(current??''))+'">'+esc(v)+(key==='sets'?'组':'次')+'</button>').join('')+'</div>'}
-function refreshEntryCheck(){if(draft.planMode){$('entryCheck').className='entryCheck';$('entryCheck').innerHTML='<strong>拟训练规划 · '+draft.items.length+'个动作</strong><small>拟重量、组数、次数均可选填。完成后点拟保存，不计入实际成绩。</small>';return}const rows=draft.items.map((x,i)=>({x,i,missing:missingFields(x)}));const bad=rows.filter(r=>r.missing.length);const box=$('entryCheck');if(!draft.items.length){box.innerHTML='';box.className='entryCheck';return;}box.className='entryCheck '+(bad.length?'needsEntry':'allEntry');box.innerHTML=bad.length?'<strong>尚有 '+bad.length+' 个动作需要补填</strong><small>已填完整 '+(rows.length-bad.length)+' / '+rows.length+' 个动作；点击定位漏填项。</small><button type="button" id="firstMissing" class="entryLocate">补填第一个漏填动作</button>':'<strong>'+rows.length+' 个动作已录入，可直接保存</strong>';if(bad.length)$('firstMissing').onclick=()=>focusMissing(bad[0].i,bad[0].missing[0]);$('sequenceTools').querySelectorAll('[data-jump]').forEach(b=>{const i=Number(b.dataset.jump),isMissing=rows[i]?.missing.length>0;b.classList.toggle('seqIncomplete',isMissing);b.title=isMissing?'待补：'+rows[i].missing.map(k=>missingLabels[k]).join('、'):'必填项已齐全';b.setAttribute('aria-label',draft.items[i].name+'，'+b.title)})}
+function refreshEntryCheck(){
+ const box=$('entryCheck');if(draft.planMode){box.className='entryCheck';box.innerHTML='<strong>拟训练规划 · '+draft.items.length+'个动作</strong><small>拟组次选填，不计入实际成绩。</small>';refreshOverview();return}
+ if(!draft.items.length){box.innerHTML='';box.className='entryCheck';return}
+ const bad=draft.items.map((x,i)=>({x,i,missing:missingFields(x)})).filter(r=>hasActualInput(r.x)&&r.missing.length);
+ const ready=draft.items.filter(x=>overviewCount(x)>0&&!missingFields(x).length).length,empty=draft.items.filter(x=>!hasActualInput(x)).length;
+ box.className='entryCheck '+(bad.length?'needsEntry':ready===draft.items.length?'allEntry':'');
+ box.innerHTML=bad.length?'<strong>'+bad.length+' 个动作需要补填</strong><button type="button" id="firstMissing" class="entryLocate">定位漏填动作</button>':ready===draft.items.length?'<strong>'+ready+' 个动作已录入，可直接保存</strong>':'<strong>已录入 '+ready+' / '+draft.items.length+' 个动作</strong>'+(empty?'<small>未做动作：'+empty+'个</small>':'');
+ if(bad.length)$('firstMissing').onclick=()=>focusMissing(bad[0].i,bad[0].missing[0]);refreshOverview()
+}
 function refreshEntry(el,x){refreshDetail(el,x);const bad=missingFields(x);el.querySelectorAll('[data-k]').forEach(inp=>{const k=inp.dataset.k,invalid=bad.includes(k);inp.classList.toggle('entryInvalid',invalid);inp.setAttribute('aria-invalid',String(invalid));const label=el.querySelector('[data-required="'+k+'"]');if(label){label.textContent=invalid?' · 待补填':'';label.hidden=!invalid}});el.querySelectorAll('[data-quick]').forEach(b=>{const active=String(x[b.dataset.quick]??'')===b.dataset.value;b.classList.toggle('picked',active);b.setAttribute('aria-pressed',String(active))});const mark=el.querySelector('.entryState');if(mark){mark.textContent=bad.length?'待补填 '+bad.length+' 项':'必填项齐全';mark.className='entryState '+(bad.length?'entryWarn':'entryOK')}}
 function focusMissing(i,k){if($('logPage').classList.contains('hidden'))show('log');itemTarget(i);const el=$('exercises').querySelector('[data-index="'+i+'"]');if(el){const inp=el.querySelector('[data-set-field="'+k+'"].entryInvalid')||el.querySelector('[data-k="'+k+'"]')||el.querySelector('.setAdd');if(inp){inp.focus({preventScroll:true});}}}
 function comparable(r){return JSON.stringify({id:r.id,fields:fields.map(k=>String(r[k]??'')),groups:r.groups,items:r.items.map(x=>[x.name,x.group??'',x.thumb??'',isDetailed(x)?null:String(x.weight??''),x.mode,isDetailed(x)?null:String(x.sets??''),isDetailed(x)?null:String(x.reps??''),x.feel??'未填',x.prDevice??'',x.prQuality??'',x.prRir??'',x.prSide??'',x.prReviewedNoPain===true,isDetailed(x)?x.setDetails.map(s=>[entryValue(s.weight),entryValue(s.reps),s.prQuality??'',s.prRir??'',s.prSide??'',s.prReviewedNoPain===true]):null]),warmups:warmEntries(r),planMode:r.planMode===true,plannedId:r.plannedId||'',cyclePlan:validCycle(r.cyclePlan)?{version:1,seq:r.cyclePlan.seq,step:r.cyclePlan.step,advance:r.cyclePlan.advance===true}:null})}
@@ -855,7 +928,7 @@ function switchDraft(next,{read=true,message='',page='log'}={}){
  if(read)readFields();
  if(!archiveCurrent()){ $('dailyNotice').textContent='本地空间不足，无法安全归档当前草稿。请先导出备份，当前数据未被替换。';alert('未能安全归档当前草稿，本次没有切换训练。请先导出备份。');return false;}
  try{localStorage.setItem(draftKey,JSON.stringify(next))}catch(e){$('dailyNotice').textContent='本地存储失败，当前训练未被替换。';alert('无法保存新的编辑页面，已保留当前记录。');return false;}
- draft=cloneDraft(next);warmChecked.clear();loadFields();$('status').textContent='';$('dailyNotice').textContent=message;refreshDraftStatus();renderDraftShelves();show(page);return true;
+ if(focusIsOpen())closeFocusWorkout();draft=cloneDraft(next);warmChecked.clear();loadFields();$('status').textContent='';$('dailyNotice').textContent=message;refreshDraftStatus();renderDraftShelves();show(page);return true;
 }
 function visiblePending(){return pendingDrafts.filter(d=>d.id!==draft.id&&needsArchive(d)).sort((a,b)=>b.date.localeCompare(a.date))}
 function refreshDraftStatus(){$('dateWeekday').textContent=weekday(draft.date);if(draft.planMode){$('draftStatus').textContent='拟训练计划 · '+dateWithWeek(draft.date)+(needsArchive(draft)?' · 待拟保存':' · 已拟保存');return}const saved=records.find(r=>r.id===draft.id);$('draftStatus').textContent=(draft.date===today()?'今日 · '+weekday(draft.date):dateWithWeek(draft.date))+' · '+(saved&&comparable(saved)===comparable(draft)&&available?'已保存记录':hasDraftContent(draft)?'编辑草稿':'新训练')}
@@ -1152,6 +1225,128 @@ function prInvalidateRow(row,s){if(!['热身','未完成','动作变形','疼痛
 function prInvalidateEdited(el,x,k){if(!['weight','mode','sets','reps'].includes(k))return;if(isDetailed(x)){if(k==='mode')el.querySelectorAll('[data-set]').forEach(row=>prInvalidateRow(row,x.setDetails[+row.dataset.set]))}else prInvalidateRow(el,x)}
 function prImportGoals(data,legacy){const next=prNormalizeGoals(data,prGoals),archive={...((legacy&&typeof legacy==='object'&&!Array.isArray(legacy))?legacy:{}),...((data&&typeof data==='object'&&!Array.isArray(data))?Object.fromEntries(Object.entries(data).filter(([k,v])=>{try{return !!JSON.parse(k)[2]}catch{return false}})):{}),...prLegacyGoals};try{localStorage.setItem(prLegacyGoalsKey,JSON.stringify(archive));localStorage.setItem(prGoalsKey,JSON.stringify(next));prGoals=next;prLegacyGoals=archive}catch(e){alert('动作目标未完全恢复，请保留备份。')}}
 $('prPainQuick').onchange=()=>{$('pain').value=$('prPainQuick').value;stash()};
+
+
+// Focus workout is a draft editor, not a separate record system.
+const focusStorageKey=saveKey+'-focus-v622';
+let focusState=null,focusClock=0,focusOldOverflow='',focusReturnFocus=null;
+try{const z=JSON.parse(localStorage.getItem(focusStorageKey)||'null');if(z&&typeof z.id==='string'&&z.targets&&typeof z.targets==='object')focusState=z}catch(e){}
+function focusKey(x){return JSON.stringify([x.name])}
+function focusKnownTarget(x){const n=focusState?.id===draft.id?Number(focusState.targets?.[focusKey(x)]):0;return Number.isInteger(n)&&n>0&&n<=100?n:0}
+function focusDefaultTarget(x){const n=plannedSets(x.plannedRef||{})||plannedSets(x)||plannedSets(previous(x.name)||{})||4;return Math.max(1,Math.min(100,n))}
+function focusGoal(x){return focusKnownTarget(x)||focusDefaultTarget(x)}
+function focusSaveState(){try{localStorage.setItem(focusStorageKey,JSON.stringify(focusState))}catch(e){}}
+function focusEnsure(){
+ if(!focusState||focusState.id!==draft.id)focusState={id:draft.id,name:'',targets:{},rest:60,deadline:0};
+ if(![30,45,60,90,120,180].includes(focusState.rest))focusState.rest=60;
+ if(!Number.isFinite(focusState.deadline)||focusState.deadline>Date.now()+15*60*1000)focusState.deadline=0;
+ for(const x of draft.items)if(!focusKnownTarget(x))focusState.targets[focusKey(x)]=focusDefaultTarget(x);
+ focusSaveState();
+}
+function focusNeeds(x){return overviewCount(x)<focusGoal(x)||missingFields(x).length>0}
+function focusIndex(){const n=draft.items.findIndex(x=>x.name===focusState?.name);return n>=0?n:0}
+function focusIsOpen(){return !$('focusOverlay').classList.contains('hidden')}
+function focusRows(x){
+ if(isDetailed(x))return x.setDetails;
+ if(!hasActualInput(x)||missingFields(x).length)return [];
+ const rows=expandedRows(x);return rows&&rows.every(z=>!rowMissing(x,z).length)?rows.map(z=>({...z,prQuality:x.prQuality,prRir:x.prRir,prSide:x.prSide,prReviewedNoPain:x.prReviewedNoPain})):[];
+}
+function focusPartialQuick(x){
+ if(isDetailed(x)||!hasActualInput(x))return false;
+ const justSets=entryValue(x.weight).trim()===''&&entryValue(x.reps).trim()===''&&(!x.feel||x.feel==='未填')&&!x.prQuality;
+ return !justSets&&focusRows(x).length===0;
+}
+function focusCandidate(x,mode){
+ const own=focusRows(x),missing=isDetailed(x)?own.find(z=>rowMissing(x,z).length):null;
+ const current=own.filter(z=>!rowMissing(x,z).length).at(-1);
+ const plan=x.plannedRef?.mode===mode?x.plannedRef:null,ref=plan||[previous(x.name)].find(z=>z&&z.mode===mode),refRows=ref?expandedRows(ref):[];
+ const hint=Array.isArray(refRows)&&refRows.length?refRows[Math.min(overviewCount(x),refRows.length-1)]:null;
+ const plannedNext=plan&&overviewCount(x)<refRows?.length?hint:null;
+ return {weight:entryValue(missing?.weight||plannedNext?.weight||current?.weight||hint?.weight||''),reps:entryValue(missing?.reps||plannedNext?.reps||current?.reps||hint?.reps||''),quality:missing?.prQuality||'',rir:missing?.prRir??'',side:missing?.prSide||current?.prSide||x.prSide||ref?.prSide||'双侧'};
+}
+function focusRecordRow(x,values){
+ const mode=values.mode;
+ if(!modes.includes(mode))return {error:'请选择重量口径。'};
+ if(focusPartialQuick(x))return {error:'已有部分统一录入，请返回常规页面补齐或修改。'};
+ const rows=focusRows(x),locked=hasActualInput(x)&&!(entryValue(x.weight).trim()===''&&entryValue(x.reps).trim()===''&&!isDetailed(x)&&focusRows(x).length===0);
+ if(locked&&mode!==x.mode)return {error:'已有训练数据，请在常规页面调整重量口径。'};
+ const row={weight:entryValue(values.weight).trim(),reps:entryValue(values.reps).trim()};
+ if(rowMissing({...x,mode},row).length)return {error:'请填写本组的有效重量和次数。'};
+ if(!row.reps||/^\s*[-+]/.test(row.reps)||(!Number.isFinite(Number(row.reps))&&!/^\d+(?:\.\d+)?\s*(?:秒|次|分钟|米|s|m|min|sec)?$/i.test(row.reps))||Number.isFinite(Number(row.reps))&&Number(row.reps)<=0)return {error:'请输入实际次数或秒数，例如 10 或 30秒。'};
+ if(mode==='自重'||mode==='空杆')row.weight='';
+ if(values.quality&&PR.quality.includes(values.quality)&&values.quality!=='待确认')row.prQuality=values.quality;
+ if(values.rir!==''&&[0,1,2,3].includes(Number(values.rir)))row.prRir=Number(values.rir);
+ if(PR.side.includes(values.side))row.prSide=values.side;
+ const next=cloneDraft(x);next.mode=mode;next.setDetails=rows.map(z=>({...z}));
+ const incomplete=next.setDetails.findIndex(z=>rowMissing(next,z).length);
+ if(incomplete>=0){const prior=next.setDetails[incomplete];next.setDetails[incomplete]={...prior,...row};delete next.setDetails[incomplete].prReviewedNoPain;if(!row.prQuality)delete next.setDetails[incomplete].prQuality;if(row.prRir==null)delete next.setDetails[incomplete].prRir}
+ else{if(next.setDetails.length>=100)return {error:'单个动作最多记录100组。'};next.setDetails.push(row)}
+ syncDetail(next);return {item:next};
+}
+function focusTimerTick(){
+ if(!focusIsOpen())return;
+ if(focusState?.id!==draft.id){closeFocusWorkout();return}
+ const deadline=focusState.deadline||0,remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000)),running=remaining>0;
+ const secs=deadline?remaining:focusState.rest;
+ $('focusTime').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
+ $('focusTimerLabel').textContent=running?'组间休息中':deadline?'休息结束 · 可继续':'组间休息';
+ $('focusTimerBox').classList.toggle('running',running);$('focusTimerAdd').disabled=!running;$('focusTimerSkip').disabled=!running;
+}
+function openFocusWorkout(){
+ if(draft.planMode||!draft.items.length||draft.date>today()||records.some(r=>r.id===draft.id))return;
+ readFields();focusEnsure();
+ const existing=draft.items.find(x=>x.name===focusState.name);
+ if(!existing||!focusNeeds(existing)){const next=draft.items.find(focusNeeds);focusState.name=(next||existing||draft.items[0]).name}
+ focusOldOverflow=document.body.style.overflow;focusReturnFocus=document.activeElement;document.body.style.overflow='hidden';
+ $('focusOverlay').classList.remove('hidden');$('focusOverlay').scrollTop=0;focusRender();focusSaveState();
+ clearInterval(focusClock);focusClock=setInterval(focusTimerTick,250);$('focusClose').focus({preventScroll:true});
+}
+function closeFocusWorkout(){
+ if(!focusIsOpen())return;clearInterval(focusClock);focusClock=0;$('focusOverlay').classList.add('hidden');document.body.style.overflow=focusOldOverflow;focusSaveState();renderItems();refreshOverview();if(focusReturnFocus?.isConnected)focusReturnFocus.focus({preventScroll:true});else $('focusStart')?.focus({preventScroll:true});focusReturnFocus=null;
+}
+function focusNavigate(i){if(!Number.isInteger(i)||i<0||i>=draft.items.length)return;focusState.name=draft.items[i].name;focusSaveState();focusRender();$('focusOverlay').scrollTop=0}
+function focusRender(){
+ if(!focusIsOpen())return;
+ const i=focusIndex(),x=draft.items[i];if(!x){closeFocusWorkout();return}
+ const count=overviewCount(x),target=focusGoal(x),sum=draft.items.reduce((n,z)=>n+overviewCount(z),0),done=draft.items.filter(z=>!focusNeeds(z)).length,total=draft.items.length;
+ $('focusProgressText').textContent='动作 '+(i+1)+' / '+total+' · 已录入 '+sum+'组';$('focusProgressBar').style.width=(100*done/total)+'%';
+ $('focusPick').innerHTML=draft.items.map((z,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+(j+1)+'. '+esc(z.name)+' · '+overviewCount(z)+'/'+focusGoal(z)+'组</option>').join('');
+ $('focusHero').innerHTML='<div class="focusHero"><div class="focusHeroPhoto">'+mainPhoto(x)+'</div><div><small>'+esc(x.group||'训练动作')+'</small><h2>'+esc(x.name)+'</h2><small id="focusHeroCount">'+esc(x.mode||'其他')+' · '+count+' / '+target+'组</small>'+(photoMeta[x.name]?'<button type="button" data-guide="'+esc(x.name)+'">动作教学 ›</button>':'')+'</div></div>';
+ const idx=draft.date===today()?prIndex():PR.scan(records.filter(r=>r.id!==draft.id),draft.date),ps=prFor(x.name,idx),p=ps.find(z=>z.mode===x.mode&&z.side===(x.prSide||'双侧'));
+ $('focusBest').innerHTML='<div class="focusBest">'+(p?'<b>🏆 '+esc(prBest(p))+'</b><small>上次：'+esc(prLast(p))+'</small><small>建议：'+esc(prAdvice(p,draft))+'</small>':ps.length?'<b>'+esc(prBest(ps[0]))+'</b><small>其他重量口径/侧别，仅参考</small>':'<b>暂无历史成绩</b>')+(x.plannedRef?'<small>计划：'+esc(refText(x.plannedRef))+'</small>':'')+'</div>';
+ const v=focusCandidate(x,x.mode),partial=focusPartialQuick(x),lock=hasActualInput(x)&&!(entryValue(x.weight).trim()===''&&entryValue(x.reps).trim()===''&&!isDetailed(x)&&focusRows(x).length===0);
+ const existing=focusRows(x).filter(z=>!rowMissing(x,z).length),last=done===total;
+ $('focusEntry').innerHTML='<div class="focusEntry"><div class="focusEntryTop"><strong>'+(count>=target?'已录入 '+count+'组':('第 '+(count+1)+' 组'))+'</strong><label class="focusGoal">目标<input id="focusSetGoal" type="number" min="1" max="100" step="1" inputmode="numeric" value="'+target+'">组</label></div>'+(partial?'<p class="focusNote">该动作已有部分统一录入。请在常规录入页补齐，避免覆盖你的数据。</p><button type="button" id="focusEditPartial" class="primary full">返回修改该动作</button>':'<div class="focusModeLine"><label for="focusMode">重量口径</label><select id="focusMode" '+(lock?'disabled':'')+'>'+opts(modes,x.mode)+'</select></div><div class="focusSetGrid"><label id="focusWeightLabel" '+(x.mode==='自重'||x.mode==='空杆'?'hidden':'')+'>实际重量 kg<input id="focusWeight" type="number" min="0" step="any" inputmode="decimal" placeholder="重量" value="'+esc(v.weight)+'"></label><label>实际次数 / 秒<input id="focusReps" inputmode="text" placeholder="次数" value="'+esc(v.reps)+'"></label></div><div class="focusRepChoices">'+[6,8,10,12,15,20].map(n=>'<button type="button" data-focus-reps="'+n+'">'+n+'</button>').join('')+'</div><details class="focusOpt"><summary>组间休息与训练状态（选填）</summary><div class="grid"><label>每组休息<select id="focusRest">'+[30,45,60,90,120,180].map(n=>'<option value="'+n+'" '+(n===focusState.rest?'selected':'')+'>'+n+'秒</option>').join('')+'</select></label><label>训练状态<select id="focusQuality"><option value="">普通训练</option>'+opts(PR.quality.filter(q=>q!=='待确认'),v.quality)+'</select></label><label>余力 RIR<select id="focusRir"><option value="">选填</option>'+[0,1,2,3].map(n=>'<option value="'+n+'" '+(String(v.rir)===String(n)?'selected':'')+'>'+n+(n===3?'+':'')+'</option>').join('')+'</select></label><label>侧别<select id="focusSide">'+opts(PR.side,v.side)+'</select></label></div></details><button type="button" class="primary focusRecordBtn" id="focusRecord">'+(count>=target?'再记录一组':'完成本组 · 开始计时')+'</button>')+'<p id="focusError" class="focusStatusLine" role="status">'+(last?'所有动作已达到记录组数目标，可保存训练。':'')+'</p>'+(existing.length?'<div class="focusSavedRows" aria-label="已录入组">'+existing.map((z,j)=>'<span>✓ '+(j+1)+' · '+esc(weightText({mode:x.mode,weight:z.weight})+' × '+z.reps)+'</span>').join('')+'</div>':'')+'</div>';
+ $('focusPrev').disabled=i===0;$('focusNext').disabled=i===total-1;
+ $('focusSetGoal').onchange=e=>{const n=Number(e.target.value);if(Number.isInteger(n)&&n>=1&&n<=100){focusState.targets[focusKey(x)]=n;focusSaveState();refreshOverview();const body=$('focusPick').options[i];if(body)body.textContent=(i+1)+'. '+x.name+' · '+count+'/'+n+'组';$('focusHeroCount').textContent=(x.mode||'其他')+' · '+count+' / '+n+'组';$('focusProgressBar').style.width=(100*draft.items.filter(z=>!focusNeeds(z)).length/draft.items.length)+'%';$('focusError').textContent=draft.items.every(z=>!focusNeeds(z))?'所有动作已达到记录组数目标，可保存训练。':'';if($('focusRecord'))$('focusRecord').textContent=count>=n?'再记录一组':'完成本组 · 开始计时'}else e.target.value=target};
+ if($('focusEditPartial'))$('focusEditPartial').onclick=()=>{closeFocusWorkout();itemTarget(i)};
+ if($('focusRecord')){
+  $('focusMode').onchange=e=>{const mode=e.target.value,z=focusCandidate(x,mode);$('focusWeightLabel').hidden=mode==='自重'||mode==='空杆';$('focusWeight').value=z.weight;$('focusReps').value=z.reps};
+  $('focusRest').onchange=e=>{focusState.rest=+e.target.value;focusSaveState();focusTimerTick()};
+  $('focusEntry').querySelectorAll('[data-focus-reps]').forEach(b=>b.onclick=()=>{$('focusReps').value=b.dataset.focusReps});
+  $('focusRecord').onclick=()=>{
+   const result=focusRecordRow(x,{mode:$('focusMode').value,weight:$('focusWeight').value,reps:$('focusReps').value,quality:$('focusQuality').value,rir:$('focusRir').value,side:$('focusSide').value});
+   if(!result.item){$('focusError').textContent=result.error;return}
+   // Commit only the explicitly logged group; plan values never count just by opening this view.
+   readFields();draft.items[i]=result.item;
+   try{localStorage.setItem(draftKey,JSON.stringify(draft))}catch(e){draft.items[i]=x;$('focusError').textContent='本地保存失败，已保留原录入；请先导出备份。';return}
+   focusState.deadline=Date.now()+focusState.rest*1000;
+   if(overviewCount(result.item)>=focusGoal(result.item)&&!missingFields(result.item).length){const next=draft.items.findIndex((z,j)=>j>i&&focusNeeds(z));if(next>=0)focusState.name=draft.items[next].name;else{const earlier=draft.items.findIndex((z,j)=>j<i&&focusNeeds(z));if(earlier>=0)focusState.name=draft.items[earlier].name}}
+   focusSaveState();refreshDraftStatus();refreshEntryCheck();renderCycleProgress();focusRender();$('focusOverlay').scrollTop=0;
+  };
+ }
+ focusTimerTick();
+}
+$('focusClose').onclick=closeFocusWorkout;
+$('focusPick').onchange=e=>focusNavigate(+e.target.value);
+$('focusPrev').onclick=()=>focusNavigate(focusIndex()-1);
+$('focusNext').onclick=()=>focusNavigate(focusIndex()+1);
+$('focusTimerAdd').onclick=()=>{if(focusState.deadline>Date.now()){focusState.deadline+=15000;focusSaveState();focusTimerTick()}};
+$('focusTimerSkip').onclick=()=>{focusState.deadline=Date.now();focusSaveState();focusTimerTick()};
+$('focusFeedback').onclick=()=>{closeFocusWorkout();show('log');togglePanel($('feedbackPanel'),true);$('feedbackPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+$('focusSave').onclick=()=>{closeFocusWorkout();$('save').click()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&focusIsOpen()&&!$('guideDialog').open)closeFocusWorkout()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&focusIsOpen())focusTimerTick()});
 
 initWarm();initPanels();persist();loadFields();rolloverOnBoot();renderCycle();renderPlanShelves();renderPlanMode();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkDayChange()});window.addEventListener('pageshow',checkDayChange);window.addEventListener('focus',checkDayChange);
