@@ -211,6 +211,7 @@ body{background:var(--bg);color:var(--text)}
 .focusTop{padding:8px 0}.focusProgress{margin-bottom:6px}.focusStep{margin:6px 0 8px}.focusStep select{min-height:40px;padding:7px 9px}.focusStep #focusWarmJump{min-height:40px;font-size:12px;padding:6px 9px;white-space:nowrap}.weeklyRef{display:block;margin:6px 0 3px;font-size:11px;color:var(--muted)}.focusHero{grid-template-columns:72px minmax(0,1fr);gap:9px;padding:9px;margin-bottom:7px}.focusHeroPhoto{width:72px;height:64px}.focusHero h2{font-size:19px;margin:2px 0}.focusHero button{min-height:25px;padding:2px 0}.focusTimerBox{padding:7px 10px;margin:7px 0;grid-template-columns:minmax(0,1fr) auto}.focusTimerBox>div:first-child{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.focusTimerBox strong{font-size:23px}.focusTimerBox small{font-size:11px}.focusTimerActions button{min-height:36px;padding:5px 9px;font-size:12px}
 .focusBest{padding:8px 10px;margin-bottom:7px;border-radius:9px}.focusBest .focusBestLabel{margin:0;font-size:11px;color:#9dcfc2}.focusBest b{display:block;font-size:18px;margin:3px 0;overflow-wrap:anywhere}.focusBest small{line-height:1.4;margin-top:3px}.focusBest .focusAdvice{color:#bbf2df;font-weight:600}.focusNotice{font-size:12px;color:#f4cd83;padding:7px 10px;border-radius:9px;background:#332d22;margin:6px 0}.focusEntry{padding:10px}.focusOpt{margin:8px 0}.focusSetGrid label{font-size:12px}.focusRepChoices{gap:5px}.focusRepChoices button{min-height:35px;padding:4px}.focusRecordBtn{margin-top:6px}
 @media(max-width:360px){.homeTarget strong{font-size:16px}.homeStartRow .primary{font-size:14px}.focusTimerBox strong{font-size:20px}.focusHero h2{font-size:17px}.focusHeroPhoto{width:65px}}
+@media(max-width:480px){.tabs{gap:5px}.tabs button{min-width:0;flex:1;padding:8px 3px;font-size:12px;line-height:1.2;white-space:normal;min-height:44px}}
 </style>
 </head>
 <body>
@@ -224,7 +225,7 @@ body{background:var(--bg);color:var(--text)}
   <nav class="tabs">
     <button id="tabLog" class="on">训练记录</button>
     <button id="tabSummary">汇报卡</button>
-    <button id="tabHistory">历史 / 日历</button><button id="tabProgress">进步</button><button id="tabBody">体态</button>
+    <button id="tabHistory">历史 / 日历</button><button id="tabProgress">进步</button><button id="tabBody">体态</button><button id="tabNutrition">饮食</button>
   </nav>
 
   <section id="logPage"><div id="cycleHome" class="panel cyclePanel"></div><div id="planShelfTop" class="planShelf"></div><div class="row spread" style="margin:8px 0"><small id="draftStatus">新训练</small><button id="newTop">新建训练</button><button id="jumpLibrary">＋ 选动作</button><button id="jumpItems">已选 (0)</button></div><div id="dailyNotice" class="dailyNotice" role="status"></div><div id="draftShelfTop" class="draftShelf"></div>
@@ -326,7 +327,7 @@ body{background:var(--bg);color:var(--text)}
 <div class="bodyAnalysis"><div class="row spread"><strong>姿态关键点</strong><button class="primary" id="bodyAuto">自动识别</button></div><p id="bodyDetectStatus" class="muted" role="status">选择照片后可自动识别或手动标点。</p><div id="bodyPhoto"></div><div id="bodyMetrics"></div></div>
 <h3 class="bodyHeading">身体围度（cm）</h3><p class="muted">软尺测量，固定位置与状态，不勒紧。照片不能准确换算围度或体脂。</p><div id="bodyFields" class="grid"></div><label class="bodyHeading">自我观察 / 备注</label><textarea id="bodyNotes" rows="3"></textarea><button id="bodySave" class="primary full">保存体态测评</button><p id="bodySaveStatus" class="muted" role="status"></p></div>
 <div class="panel"><h2>体型对比</h2><div class="grid"><div><label>基准测评</label><select id="bodyCompareA"></select></div><div><label>对照测评</label><select id="bodyCompareB"></select></div></div><div id="bodyCompareTabs" class="row"></div><div id="bodyCompare"></div></div>
-<div class="panel"><div class="sectionTitle"><h2>体态历史</h2><span id="bodyCount" class="badge">0条</span></div><div id="bodyHistory"></div><p class="muted">照片和围度保存在独立本地数据库。清除网站数据可能丢失；体态备份与训练备份分别导出。备份含私人照片，请妥善保管。</p></div></section></main><section id="focusOverlay" class="focusOverlay hidden" role="dialog" aria-modal="true" aria-label="专注训练"><div class="focusShell"><div class="focusTop"><div><strong>专注训练</strong><p id="focusProgressText"></p></div><button type="button" id="focusClose">返回录入 ×</button></div><div class="focusProgress"><span id="focusProgressBar" style="width:0%"></span></div><div class="focusStep"><select id="focusPick" aria-label="选择训练动作"></select><button type="button" id="focusWarmJump">热身</button></div><div id="focusHero"></div><div class="focusTimerBox" id="focusTimerBox"><div><small id="focusTimerLabel">组间休息</small><strong id="focusTime">01:00</strong></div><div class="focusTimerActions"><button type="button" id="focusTimerAdd">+15秒</button><button type="button" id="focusTimerSkip">跳过</button></div></div><div id="focusBest"></div><div id="focusNotice" class="focusNotice" role="status" hidden></div><div id="focusEntry"></div><div class="focusNav"><button type="button" id="focusPrev">← 上一动作</button><button type="button" id="focusNext">下一动作 →</button></div><div class="focusFooter"><button type="button" id="focusFeedback">训练反馈</button><button type="button" class="primary" id="focusSave">保存训练</button></div><p class="focusNote">已记录的组会自动暂存；仅保存训练后计入正式历史。</p></div></section><dialog id="guideDialog" class="guideDialog" aria-labelledby="guideName"><div class="guideHeader"><div><small>动作教学 / EXERCISE GUIDE</small><h2 id="guideName"></h2></div><button id="guideClose" type="button" aria-label="关闭教学">关闭 ×</button></div><div id="guideContent" class="guideContent"></div></dialog>
+<div class="panel"><div class="sectionTitle"><h2>体态历史</h2><span id="bodyCount" class="badge">0条</span></div><div id="bodyHistory"></div><p class="muted">照片和围度保存在独立本地数据库。清除网站数据可能丢失；体态备份与训练备份分别导出。备份含私人照片，请妥善保管。</p></div></section><section id="nutritionPage" class="hidden" aria-label="饮食营养"></section></main><section id="focusOverlay" class="focusOverlay hidden" role="dialog" aria-modal="true" aria-label="专注训练"><div class="focusShell"><div class="focusTop"><div><strong>专注训练</strong><p id="focusProgressText"></p></div><button type="button" id="focusClose">返回录入 ×</button></div><div class="focusProgress"><span id="focusProgressBar" style="width:0%"></span></div><div class="focusStep"><select id="focusPick" aria-label="选择训练动作"></select><button type="button" id="focusWarmJump">热身</button></div><div id="focusHero"></div><div class="focusTimerBox" id="focusTimerBox"><div><small id="focusTimerLabel">组间休息</small><strong id="focusTime">01:00</strong></div><div class="focusTimerActions"><button type="button" id="focusTimerAdd">+15秒</button><button type="button" id="focusTimerSkip">跳过</button></div></div><div id="focusBest"></div><div id="focusNotice" class="focusNotice" role="status" hidden></div><div id="focusEntry"></div><div class="focusNav"><button type="button" id="focusPrev">← 上一动作</button><button type="button" id="focusNext">下一动作 →</button></div><div class="focusFooter"><button type="button" id="focusFeedback">训练反馈</button><button type="button" class="primary" id="focusSave">保存训练</button></div><p class="focusNote">已记录的组会自动暂存；仅保存训练后计入正式历史。</p></div></section><dialog id="guideDialog" class="guideDialog" aria-labelledby="guideName"><div class="guideHeader"><div><small>动作教学 / EXERCISE GUIDE</small><h2 id="guideName"></h2></div><button id="guideClose" type="button" aria-label="关闭教学">关闭 ×</button></div><div id="guideContent" class="guideContent"></div></dialog>
 
 <script>
 (()=>{
@@ -782,12 +783,12 @@ function persist(){
   $('storeStatus').textContent = available ? '本地存储可用；建议仍定期备份。' : '当前环境不支持保存到本地，请导出备份。';
 }
 function show(page){
-  ['log','summary','history','progress','body'].forEach(p=>{
+  ['log','summary','history','progress','body','nutrition'].forEach(p=>{
     $(p+'Page').classList.toggle('hidden', p!==page);
     $('tab'+p[0].toUpperCase()+p.slice(1)).classList.toggle('on', p===page);
   });
   if(page==='summary') renderReport();
-  if(page==='history') renderHistory(); if(page==='progress')renderProgress(); if(page==='body')window.fitnessBodyOpen?.(); if(page==='log'||page==='summary')renderCycle();renderPlanShelves();renderPlanMode();
+  if(page==='history') renderHistory(); if(page==='progress')renderProgress(); if(page==='body')window.fitnessBodyOpen?.(); if(page==='nutrition')window.fitnessNutritionOpen?.(); if(page==='log'||page==='summary')renderCycle();renderPlanShelves();renderPlanMode();
   window.scrollTo(0,0);
 }
 function readFields(){ fields.forEach(f=>draft[f]=$(f).value); }
@@ -1043,14 +1044,14 @@ $('save').onclick=()=>{
 };
 $('keepCycleDay').onchange=e=>{draft.keepCycleDay=e.target.checked;stash()};
 $('edit').onclick=()=>show('log');
-$('new').onclick=()=>fresh();$('newTop').onclick=()=>fresh();$('jumpItems').onclick=()=>openItems();$('jumpLibrary').onclick=openLibrary;$('itemsAdd').onclick=openLibrary;$('itemsFinish').onclick=()=>{if(!draft.planMode)togglePanel($('feedbackPanel'),true);$('planSave').scrollIntoView({behavior:'smooth',block:'center'})};$('tabProgress').onclick=()=>show('progress');$('tabBody').onclick=()=>show('body');fields.forEach(f=>$(f).addEventListener('input',()=>{stash();if(f==='date'){renderItems();renderActionGrid()}}));
+$('new').onclick=()=>fresh();$('newTop').onclick=()=>fresh();$('jumpItems').onclick=()=>openItems();$('jumpLibrary').onclick=openLibrary;$('itemsAdd').onclick=openLibrary;$('itemsFinish').onclick=()=>{if(!draft.planMode)togglePanel($('feedbackPanel'),true);$('planSave').scrollIntoView({behavior:'smooth',block:'center'})};$('tabProgress').onclick=()=>show('progress');$('tabBody').onclick=()=>show('body');$('tabNutrition').onclick=()=>show('nutrition');fields.forEach(f=>$(f).addEventListener('input',()=>{stash();if(f==='date'){renderItems();renderActionGrid()}}));
 $('copy').onclick=async()=>{
   const txt = reportText(draft);
   try{ await navigator.clipboard.writeText(txt); $('copyStatus').textContent='已复制，可直接粘贴到聊天。'; }
   catch(e){ $('copyFallback').classList.remove('hidden'); $('copyFallback').value=txt; $('copyFallback').focus(); $('copyFallback').select(); $('copyStatus').textContent='请长按文字手动复制。'; }
 };
 $('export').onclick=()=>{
-  readFields();const drafts=[...pendingDrafts.filter(d=>d.id!==draft.id&&needsArchive(d)),...(needsArchive(draft)?[cloneDraft(draft)]:[])];const blob = new Blob([JSON.stringify({version:9,records,customItems,photos,pendingDrafts:drafts,favorites:[...favorites],plannedWorkouts,personalGoals,exercisePRGoals:prGoals,exercisePRGoalsLegacy:prLegacyGoals}, null, 2)], {type:'application/json'});
+  readFields();const drafts=[...pendingDrafts.filter(d=>d.id!==draft.id&&needsArchive(d)),...(needsArchive(draft)?[cloneDraft(draft)]:[])];const blob = new Blob([JSON.stringify({version:10,records,customItems,photos,pendingDrafts:drafts,favorites:[...favorites],plannedWorkouts,personalGoals,exercisePRGoals:prGoals,exercisePRGoalsLegacy:prLegacyGoals,nutrition:window.fitnessNutritionExport?.()}, null, 2)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = '健身训练备份-' + today() + '.json';
@@ -1066,7 +1067,7 @@ $('import').onchange=async e=>{
     j.records.forEach(r=>{if(!r.id.startsWith('seed-'))for(const [id,v] of map)if(id.startsWith('seed-')&&v.date===r.date)map.delete(id);map.set(r.id,r)});if(Array.isArray(j.customItems))for(const x of j.customItems){if(x&&typeof x.name==='string'&&groups.includes(x.group)&&!exerciseMap.has(x.name)){const z={name:x.name,group:x.group,mode:'其他',weight:'',thumb:'custom'};customItems.push(z);exercisesBase.push(z);exerciseMap.set(z.name,z)}}try{localStorage.setItem(customKey,JSON.stringify(customItems))}catch(e){}
     if(j.photos&&typeof j.photos==='object'&&!Array.isArray(j.photos)){const next={...photos};for(const [n,v] of Object.entries(j.photos))if(typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<500000)next[n]=v;try{localStorage.setItem(photosKey,JSON.stringify(next));photos=next}catch(e){alert('照片备份超出本地空间，训练记录仍会合并。')}}
     records = [...map.values()];
-    if(Array.isArray(j.favorites)){try{const next=new Set([...favorites,...j.favorites.filter(n=>typeof n==='string')]);localStorage.setItem(favoritesKey,JSON.stringify([...next]));favorites=next}catch(e){}}persist();if(Array.isArray(j.pendingDrafts)){const next=new Map(pendingDrafts.map(d=>[d.id,d]));for(const d of j.pendingDrafts)if(validDraft(d)&&d.id!==draft.id&&!next.has(d.id))next.set(d.id,d);if(!setPending([...next.values()]))alert('正式记录已合并，但草稿因本地空间不足未导入。请保留原备份。');}if(Array.isArray(j.plannedWorkouts)){const next=new Map(plannedWorkouts.map(p=>[p.id,p]));for(const p of j.plannedWorkouts)if(validPlannedWorkout(p)&&!next.has(p.id))next.set(p.id,p);if(!savePlans([...next.values()]))alert('拟训练计划因本地空间不足未导入。请保留原备份。');}if(j.personalGoals&&typeof j.personalGoals==='object'){const incoming=cleanGoals(j.personalGoals);if(incoming.updatedAt>personalGoals.updatedAt&&(!personalGoals.updatedAt||confirm('备份中有较新的个人目标，是否恢复？'))){if(savePersonalGoals(incoming)){goalFormReady=false;renderGoalFields()}else alert('个人目标恢复失败，请保留备份。')}}prImportGoals(j.exercisePRGoals,j.exercisePRGoalsLegacy);renderHistory();renderPlanShelves();renderCycle();renderActionGrid();renderItems(); alert('备份已合并。');
+    if(Array.isArray(j.favorites)){try{const next=new Set([...favorites,...j.favorites.filter(n=>typeof n==='string')]);localStorage.setItem(favoritesKey,JSON.stringify([...next]));favorites=next}catch(e){}}persist();if(Array.isArray(j.pendingDrafts)){const next=new Map(pendingDrafts.map(d=>[d.id,d]));for(const d of j.pendingDrafts)if(validDraft(d)&&d.id!==draft.id&&!next.has(d.id))next.set(d.id,d);if(!setPending([...next.values()]))alert('正式记录已合并，但草稿因本地空间不足未导入。请保留原备份。');}if(Array.isArray(j.plannedWorkouts)){const next=new Map(plannedWorkouts.map(p=>[p.id,p]));for(const p of j.plannedWorkouts)if(validPlannedWorkout(p)&&!next.has(p.id))next.set(p.id,p);if(!savePlans([...next.values()]))alert('拟训练计划因本地空间不足未导入。请保留原备份。');}if(j.personalGoals&&typeof j.personalGoals==='object'){const incoming=cleanGoals(j.personalGoals);if(incoming.updatedAt>personalGoals.updatedAt&&(!personalGoals.updatedAt||confirm('备份中有较新的个人目标，是否恢复？'))){if(savePersonalGoals(incoming)){goalFormReady=false;renderGoalFields()}else alert('个人目标恢复失败，请保留备份。')}}prImportGoals(j.exercisePRGoals,j.exercisePRGoalsLegacy);const nutOK=!j.nutrition||window.fitnessNutritionImport?.(j.nutrition)===true;renderHistory();renderPlanShelves();renderCycle();renderActionGrid();renderItems(); alert(nutOK?'备份已合并。':'训练备份已处理，但饮食数据未导入，请保留原备份。');
   }catch(err){ alert('无法读取备份，请选择本工具导出的 JSON。'); }
   e.target.value='';
 };
@@ -1424,11 +1425,13 @@ $('focusSave').onclick=()=>{closeFocusWorkout();$('save').click()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&focusIsOpen()&&!$('guideDialog').open)closeFocusWorkout()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&focusIsOpen())focusTimerTick()});
 
+window.fitnessNutritionBridge=()=>{const rs=formalRows(records);return {trainingDates:[...new Set(rs.map(r=>r.date))],weights:measurementSeries('weight',rs,[]).map(x=>({date:x.date,value:x.value})),prDates:prIndex().events.map(e=>e.date)}};
 initWarm();initPanels();persist();loadFields();rolloverOnBoot();renderCycle();renderPlanShelves();renderPlanMode();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkDayChange()});window.addEventListener('pageshow',checkDayChange);window.addEventListener('focus',checkDayChange);
 })();
 </script>
 <script src="./body.js"></script>
+<script src="./nutrition.js"></script>
 <script>
 if('serviceWorker' in navigator && window.isSecureContext){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('离线缓存注册失败',e)));
