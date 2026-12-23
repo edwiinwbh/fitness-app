@@ -4,7 +4,7 @@
 const KEY='personal-fitness-nutrition-v1', MEALS=['早餐','午餐','晚餐','加餐','训练前','训练后','宵夜'];
 const METRICS=[['k','热量','kcal'],['p','蛋白质','g'],['c','碳水','g'],['f','脂肪','g']];
 const INIT={train:{k:2600,p:150,c:340,f:71},rest:{k:2400,p:150,c:290,f:71}};
-const CATEGORIES=['主食','肉鱼蛋奶','蔬果坚果','广东餐食','饮料','补剂','酒类','其他','自定义'];
+const CATEGORIES=['主食','肉鱼蛋奶','蔬果坚果','广东餐食','早餐点心','外卖快餐','零食甜点','饮料','补剂','酒类','其他','自定义'];
 const SOURCES={usda:'USDA FoodData Central · 通用食品参考',generic:'通用食品估算 · 非特定品牌，烹调方式有差异',recipe:'按常见配方及可食份量估算 · 非餐厅实测',alcohol:'按常见酒精度及酒液估算 · 以实际酒标为准',label:'本人食品包装营养标签',manual:'本人手动填写',creatine:'纯一水肌酸 · 不计常规能量与三大营养素',hk:'香港食物安全中心 · 同类餐食参考'};
 const num=(v,min=0,max=1e7)=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=min&&Number(v)<=max?Number(v):null;
 const rnd=(n,d=2)=>Math.round(n*10**d)/10**d;
@@ -80,7 +80,7 @@ food('beef_guotiao','牛肉粿条（汤）','广东餐食','g','成品',[83,5.5,
 food('fishball','鱼丸粿条（汤）','广东餐食','g','成品',[76,3.2,12,1.6],{碗:500,份:500},'碗',['鱼丸粿条','鱼丸粉'],'recipe'),
 food('char_siu','叉烧饭','广东餐食','g','成品',[167,8.8,25,3.9],{份:430,碗:430},'份',['叉烧饭'],'recipe'),
 food('chicken_rice','白切鸡饭','广东餐食','g','成品',[162,9,23,4.1],{份:430,碗:430},'份',['白切鸡饭','鸡饭'],'recipe'),
-food('changfen','肠粉','广东餐食','g','成品',[136,4.5,24,2.4],{份:250},'份',['肠粉','猪肉肠粉','鸡蛋肠粉'],'recipe','馅料与酱汁另按实际修正'),
+food('changfen','肠粉','广东餐食','g','成品',[136,4.5,24,2.4],{份:250},'份',['肠粉','猪肉肠粉'],'recipe','馅料与酱汁另按实际修正'),
 food('wonton','云吞汤米粉','广东餐食','g','成品',[71,3.3,11,1.6],{碗:500},'碗',['云吞米粉','云吞汤米粉','馄饨米粉'],'hk','常见粥粉面饭营养资料表'),
 food('congeemeat','瘦肉粥','广东餐食','g','成品',[60,4,8,1.4],{碗:400},'碗',['瘦肉粥','肉粥'],'recipe'),
 food('soy','无糖豆浆','饮料','ml','成品',[33,3,1.7,1.7],{杯:250,瓶:250,盒:250},'杯',['豆浆','无糖豆浆']),
@@ -93,13 +93,148 @@ food('creatine','一水肌酸（纯）','补剂','g','粉剂',[0,0,0,0],{勺:3,�
 food('baijiu','白酒（53%vol）','酒类','ml','酒液',[293,0,0,0,41.8],{杯:25,两:50,瓶:500},'杯',['白酒','茅台'],'alcohol','53%vol × 0.789g/ml × 7 kcal/g'),
 food('spirit','洋酒／威士忌（40%vol）','酒类','ml','酒液',[221,0,0,0,31.6],{杯:30,瓶:700},'杯',['洋酒','威士忌','白兰地','轩尼诗','XO'],'alcohol','40%vol，不含糖及调酒'),
 food('wine','红酒（13%vol）','酒类','ml','酒液',[85,.1,2.6,0,10.3],{杯:150,瓶:750},'杯',['红酒','葡萄酒'],'alcohol','13%vol 干红示例'),
-food('beer','啤酒（4.5%vol）','酒类','ml','酒液',[43,.4,3.6,0,3.55],{罐:330,瓶:500,杯:250},'罐',['啤酒'],'alcohol','4.5%vol；实际以酒标为准')
+food('beer','啤酒（4.5%vol）','酒类','ml','酒液',[43,.4,3.6,0,3.55],{罐:330,瓶:500,杯:250},'罐',['啤酒'],'alcohol','4.5%vol；实际以酒标为准'),
+// Convenience-food references: brand labels are used only as examples, not as a claim about every brand.
+food('instant_noodle','方便面（袋装）','主食','g','干重',[380/85*100,9/85*100,53/85*100,14/85*100],{碗:85,包:85,袋:85,份:85},'碗',['方便面','泡面','速食面','袋装方便面','康师傅方便面','统一方便面'],'generic','日清 Top Ramen Chicken 85g/包标签示例（380kcal、蛋白9g、碳水53g、脂肪14g）；一碗按一包干料含调料计算，加水不增加热量。品牌、净含量和是否喝汤不同，按包装修改。 https://www.nissinfoods.com/product/top-ramen/top-ramen-chicken/'),
+food('instant_cup','桶装／杯装方便面','主食','g','干重',[290/64*100,6/64*100,41/64*100,11/64*100],{碗:64,杯:64,份:64,桶:64},'杯',['桶面','杯面','杯装方便面','桶装方便面'],'generic','日清 Cup Noodles Chicken 64g/杯标签示例；实际品牌和规格以包装为准。 https://www.nissinfoods.com/product/cup-noodles/cup-noodles-chicken/'),
+food('brown_rice','糙米饭（熟）','主食','g','熟重',[123,2.7,25.6,1],{碗:150,份:200},'碗',['糙米饭','杂粮饭']),
+food('sticky_rice','糯米饭（熟）','主食','g','熟重',[170,3.2,37,0.5],{碗:150,份:200},'碗',['糯米饭']),
+food('millet_congee','小米粥','主食','g','熟重',[48,1.5,9.6,.5],{碗:300},'碗',['小米粥']),
+food('porridge_egg','皮蛋瘦肉粥','早餐点心','g','成品',[65,4,9,1.5],{碗:350,份:350},'碗',['皮蛋粥','皮蛋瘦肉粥'],'recipe'),
+food('fish_congee','鱼片粥','早餐点心','g','成品',[66,4.3,9,1.4],{碗:350},'碗',['鱼粥','鱼片粥'],'recipe'),
+food('pumpkin','南瓜（蒸）','主食','g','熟重',[34,1,8,.1],{份:150,块:100},'份',['南瓜','蒸南瓜']),
+food('yam','山药（蒸）','主食','g','熟重',[59,1.5,13.4,.2],{份:150},'份',['山药','淮山']),
+food('taro','芋头（蒸）','主食','g','熟重',[112,1.5,26,.2],{份:150,个:100},'份',['芋头']),
+food('spaghetti','意大利面（熟，无酱）','主食','g','熟重',[158,5.8,30.9,.9],{份:200,碗:200},'份',['意面','意大利面']),
+food('buckwheat','荞麦面（熟）','主食','g','熟重',[99,5.1,21.4,.1],{碗:200,份:200},'碗',['荞麦面']),
+food('glassnoodle','粉丝（熟）','主食','g','熟重',[84,.2,20.7,.1],{碗:150,份:150},'份',['粉丝','绿豆粉丝']),
+food('bao_pork','肉包子','早餐点心','g','成品',[225,9,31,7.5],{个:90,份:90},'个',['肉包','包子','猪肉包'],'recipe'),
+food('bao_veggie','菜包子','早餐点心','g','成品',[183,5.8,31,4],{个:80},'个',['菜包'],'recipe'),
+food('bao_charsi','叉烧包','早餐点心','g','成品',[240,8,39,6],{个:70},'个',['叉烧包'],'recipe'),
+food('bao_custard','奶黄包','早餐点心','g','成品',[257,6,42,8],{个:60},'个',['奶黄包','流沙包'],'recipe'),
+food('youtiao','油条','早餐点心','g','成品',[400,7,46,21],{根:55,条:55},'根',['油条'],'recipe'),
+food('shao_mai','烧卖','早餐点心','g','成品',[210,10,21,9],{个:30,份:90},'个',['烧麦','烧卖','干蒸'],'recipe'),
+food('shrimp_dumpling','虾饺','早餐点心','g','成品',[174,8,22,6],{个:30,份:90},'个',['虾饺','水晶虾饺'],'recipe'),
+food('dumpling','猪肉水饺（水煮）','早餐点心','g','熟重',[200,9,25,7],{个:20,碗:200,份:200},'份',['水饺','饺子','猪肉饺子'],'recipe'),
+food('wonton_soup','云吞（汤）','早餐点心','g','成品',[73,4,8,2.8],{碗:350},'碗',['云吞','馄饨','云吞汤'],'recipe'),
+food('rice_roll_egg','鸡蛋肠粉','早餐点心','g','成品',[143,5.5,22,4],{份:250},'份',['鸡蛋肠粉','蛋肠粉'],'recipe'),
+food('rice_roll_beef','牛肉肠粉','早餐点心','g','成品',[155,7.5,22,4.5],{份:250},'份',['牛肉肠粉'],'recipe'),
+food('radish_cake','萝卜糕（煎）','早餐点心','g','成品',[160,4,24,5.5],{块:60,份:120},'块',['萝卜糕'],'recipe'),
+food('rice_dumpling','咸肉粽','早餐点心','g','成品',[225,7,33,7.3],{个:150,份:150},'个',['粽子','肉粽','咸粽'],'recipe'),
+food('red_peach','红桃粿（蒸）','早餐点心','g','成品',[195,4,39,3],{个:100,份:100},'个',['红桃粿','红粿桃'],'recipe'),
+food('chive_cake','韭菜粿（煎）','早餐点心','g','成品',[180,4,30,5],{个:80},'个',['韭菜粿'],'recipe'),
+food('kwaychap','粿汁（含卤料）','广东餐食','g','成品',[95,5,13,2.6],{碗:450,份:450},'碗',['粿汁'],'recipe','汤、粿片和卤料的混合估算'),
+food('kwayteow_fried','干炒牛河','广东餐食','g','成品',[185,7,26,6],{份:400,碗:400},'份',['干炒牛河','炒牛河','牛肉炒粿条'],'recipe'),
+food('fried_guotiao','炒粿条','广东餐食','g','成品',[168,4.5,26,5.2],{份:350},'份',['炒粿条','炒河粉','炒米粉'],'recipe'),
+food('beef_hotpot','潮汕牛肉火锅（瘦肉）','广东餐食','g','熟重',[190,29,0,8],{份:100,盘:100},'份',['牛肉火锅','涮牛肉','潮汕牛肉火锅'],'recipe','只计肉，蘸料与汤另记'),
+food('beefball','牛肉丸（煮熟）','肉鱼蛋奶','g','熟重',[160,14,8,8],{个:25,粒:25,份:100},'个',['牛肉丸','牛筋丸']),
+food('fishball_plain','鱼丸（煮熟）','肉鱼蛋奶','g','熟重',[115,10,12,3],{个:25,粒:25,份:100},'个',['鱼丸','鱼蛋']),
+food('fishcake','鱼饼','肉鱼蛋奶','g','成品',[155,12,16,4.5],{片:25,份:100},'份',['鱼饼','鱼豆腐']),
+food('oyster_omelet','蚝烙','广东餐食','g','成品',[205,8,20,10],{份:250},'份',['蚝烙','蚵仔煎','生蚝煎蛋'],'recipe'),
+food('steamed_egg','蒸水蛋','广东餐食','g','成品',[76,6,1,5],{碗:180,份:180},'碗',['蒸蛋','水蒸蛋','蒸水蛋','鸡蛋羹'],'recipe'),
+food('tomato_egg','番茄炒蛋','广东餐食','g','成品',[120,6,5,8],{份:200},'份',['西红柿炒鸡蛋','番茄炒蛋','番茄炒鸡蛋'],'recipe'),
+food('choy_stirred','蒜蓉炒青菜','广东餐食','g','成品',[65,2,4,4.5],{份:150,盘:200},'份',['炒青菜','蒜蓉菜心','炒菜心','炒生菜'],'recipe'),
+food('braised_egg','卤蛋','肉鱼蛋奶','g','熟重',[150,12.5,1.5,10],{个:50},'个',['卤鸡蛋','茶叶蛋','卤蛋']),
+food('duck_egg','鸭蛋（熟，去壳）','肉鱼蛋奶','g','熟重',[185,12.8,1.5,14],{个:65},'个',['鸭蛋']),
+food('quail_egg','鹌鹑蛋（煮熟，去壳）','肉鱼蛋奶','g','熟重',[158,13,1,11],{个:10,粒:10,份:50},'个',['鹌鹑蛋']),
+food('fried_egg','煎荷包蛋','肉鱼蛋奶','g','成品',[200,13,1,16],{个:55,份:55},'个',['煎蛋','荷包蛋'],'recipe'),
+food('sausage','广式腊肠','肉鱼蛋奶','g','成品',[430,19,15,33],{根:50,条:50,份:50},'根',['腊肠','腊肉肠','广式腊肠']),
+food('char_siu_meat','叉烧肉','肉鱼蛋奶','g','熟重',[245,22,10,13],{份:100},'份',['叉烧','叉烧肉'],'recipe'),
+food('roast_duck','烧鸭（带皮，可食）','肉鱼蛋奶','g','熟重',[290,20,0,24],{份:100},'份',['烧鸭','烤鸭','鸭肉'],'recipe'),
+food('white_chicken','白切鸡（可食）','肉鱼蛋奶','g','熟重',[205,25,0,11],{份:100},'份',['白切鸡','白斩鸡']),
+food('chicken_wing','鸡翅（熟，可食肉）','肉鱼蛋奶','g','熟重',[250,24,0,17],{只:40,个:40,份:100},'只',['鸡翅','烤鸡翅','翅中']),
+food('roast_chicken','烤鸡腿（带皮，可食）','肉鱼蛋奶','g','熟重',[230,24,0,15],{只:110,份:110},'只',['烤鸡腿','烧鸡腿']),
+food('pork_rib','猪排骨（熟，可食）','肉鱼蛋奶','g','熟重',[280,24,0,20],{份:100,块:25},'份',['排骨','蒸排骨']),
+food('pork_trotter','卤猪脚（可食）','肉鱼蛋奶','g','熟重',[260,22,1,19],{份:100,块:50},'份',['猪脚','猪手','卤猪脚','猪蹄'],'recipe'),
+food('pork_liver','猪肝（熟）','肉鱼蛋奶','g','熟重',[165,26,4,5],{份:100},'份',['猪肝']),
+food('beef_brisket','牛腩（熟）','肉鱼蛋奶','g','熟重',[250,25,0,17],{份:100},'份',['牛腩']),
+food('beef_tendon','牛筋（熟）','肉鱼蛋奶','g','熟重',[155,35,0,1.5],{份:100},'份',['牛筋','牛蹄筋']),
+food('lamb','羊肉（熟）','肉鱼蛋奶','g','熟重',[220,27,0,12],{份:100},'份',['羊肉']),
+food('sea_bass','鲈鱼（清蒸，可食）','肉鱼蛋奶','g','熟重',[125,24,0,3],{份:100},'份',['鲈鱼','清蒸鲈鱼']),
+food('tilapia','罗非鱼（熟，可食）','肉鱼蛋奶','g','熟重',[128,26,0,2.7],{份:100},'份',['罗非鱼','福寿鱼']),
+food('hairtail','带鱼（熟，可食）','肉鱼蛋奶','g','熟重',[158,21,0,8],{份:100},'份',['带鱼']),
+food('squid','鱿鱼（煮熟）','肉鱼蛋奶','g','熟重',[92,15.6,3,1.4],{份:100},'份',['鱿鱼','墨鱼']),
+food('oyster','生蚝（可食肉）','肉鱼蛋奶','g','生重',[69,7,4,2.5],{个:30,份:100},'个',['生蚝','牡蛎','蚝']),
+food('crab','螃蟹（熟，可食肉）','肉鱼蛋奶','g','熟重',[100,19,0,2.5],{只:60,份:100},'只',['螃蟹','蟹肉']),
+food('tuna','金枪鱼（水浸罐头，沥干）','肉鱼蛋奶','g','成品',[116,25.5,0,1],{罐:100,份:100},'罐',['金枪鱼','吞拿鱼']),
+food('soybeans','黄豆（煮熟）','肉鱼蛋奶','g','熟重',[172,18,8.4,9],{份:100},'份',['黄豆','大豆']),
+food('edamame','毛豆（熟，去壳）','肉鱼蛋奶','g','熟重',[121,12,9,5.2],{份:100},'份',['毛豆']),
+food('silken_tofu','嫩豆腐','肉鱼蛋奶','g','成品',[55,5.3,2.5,2.7],{份:150,盒:300},'份',['嫩豆腐','内酯豆腐']),
+food('tofu_skin','腐竹（泡发）','肉鱼蛋奶','g','成品',[130,14,5,6],{份:100},'份',['腐竹','豆腐皮']),
+food('dried_tofu','豆干','肉鱼蛋奶','g','成品',[155,17,7,7],{块:40,份:100},'份',['豆腐干','豆干','香干']),
+food('cheese','芝士片','肉鱼蛋奶','g','成品',[330,20,4,26],{片:20,份:20},'片',['芝士','奶酪片','芝士片']),
+food('skim_milk','脱脂牛奶','肉鱼蛋奶','ml','成品',[35,3.4,5,0.1],{杯:250,盒:250},'杯',['脱脂奶','脱脂牛奶']),
+food('greek_yogurt','原味希腊酸奶','肉鱼蛋奶','g','成品',[80,9,4,3],{杯:150,盒:150},'盒',['希腊酸奶','高蛋白酸奶']),
+food('sweet_yogurt','含糖酸奶','肉鱼蛋奶','g','成品',[90,3,13,3],{盒:150,杯:150},'盒',['甜酸奶','含糖酸奶']),
+food('pear','梨（可食）','蔬果坚果','g','生重',[57,.4,15,.1],{个:180,份:150},'个',['梨','雪梨']),
+food('watermelon','西瓜（去皮）','蔬果坚果','g','生重',[30,.6,7.6,.2],{片:200,份:200},'片',['西瓜']),
+food('mango','芒果（可食）','蔬果坚果','g','生重',[60,.8,15,.4],{个:150,份:150},'份',['芒果']),
+food('dragonfruit','火龙果（去皮）','蔬果坚果','g','生重',[57,.9,13,.2],{个:200,份:150},'份',['火龙果']),
+food('kiwi','猕猴桃（去皮）','蔬果坚果','g','生重',[61,1.1,14.7,.5],{个:75,份:150},'个',['猕猴桃','奇异果']),
+food('strawberry','草莓','蔬果坚果','g','生重',[32,.7,7.7,.3],{个:20,份:150},'份',['草莓']),
+food('blueberry','蓝莓','蔬果坚果','g','生重',[57,.7,14.5,.3],{盒:125,份:100},'盒',['蓝莓']),
+food('pineapple','菠萝（去皮）','蔬果坚果','g','生重',[50,.5,13,.1],{片:100,份:150},'份',['菠萝','凤梨']),
+food('papaya','木瓜（去皮）','蔬果坚果','g','生重',[43,.5,10.8,.3],{份:150},'份',['木瓜']),
+food('lychee','荔枝（可食）','蔬果坚果','g','生重',[66,.8,16.5,.4],{个:14,份:100},'份',['荔枝']),
+food('longan','龙眼（可食）','蔬果坚果','g','生重',[60,1.3,15,.1],{个:8,份:100},'份',['龙眼','桂圆']),
+food('durian','榴莲（果肉）','蔬果坚果','g','生重',[147,1.5,27.1,5.3],{块:100,份:100},'份',['榴莲']),
+food('avocado','牛油果（可食）','蔬果坚果','g','生重',[160,2,8.5,14.7],{个:150,份:100},'份',['牛油果','鳄梨']),
+food('cucumber','黄瓜','蔬果坚果','g','生重',[15,.7,3.6,.1],{根:170,份:150},'根',['黄瓜','青瓜']),
+food('carrot','胡萝卜（熟）','蔬果坚果','g','熟重',[35,.8,8.2,.2],{根:100,份:100},'份',['胡萝卜','红萝卜']),
+food('spinach','菠菜（清煮）','蔬果坚果','g','熟重',[23,3,3.8,.3],{份:150},'份',['菠菜']),
+food('cabbage','包菜（清煮）','蔬果坚果','g','熟重',[23,1.3,5.5,.1],{份:150},'份',['包菜','卷心菜','椰菜']),
+food('mushroom','香菇（熟）','蔬果坚果','g','熟重',[34,2.2,7,.3],{份:100},'份',['香菇','冬菇']),
+food('enoki','金针菇（熟）','蔬果坚果','g','熟重',[37,2.7,7.8,.3],{份:100},'份',['金针菇']),
+food('kelp','海带（煮熟）','蔬果坚果','g','熟重',[33,1.7,6.5,.5],{份:100},'份',['海带','海带丝']),
+food('almond','杏仁','蔬果坚果','g','成品',[579,21,21.6,50],{份:25},'份',['杏仁','巴旦木']),
+food('cashew','腰果','蔬果坚果','g','成品',[553,18.2,30.2,43.9],{份:25},'份',['腰果']),
+food('walnut','核桃仁','蔬果坚果','g','成品',[654,15.2,13.7,65.2],{份:25,个:5},'份',['核桃','核桃仁']),
+food('fried_rice','鸡蛋炒饭','外卖快餐','g','成品',[178,5.5,27,5.5],{碗:300,份:350},'碗',['炒饭','蛋炒饭','鸡蛋炒饭'],'recipe'),
+food('yangzhou_rice','扬州炒饭','外卖快餐','g','成品',[185,7,25,6.5],{份:350,碗:300},'份',['扬州炒饭'],'recipe'),
+food('roast_duck_rice','烧鸭饭','广东餐食','g','成品',[178,8,23,6],{份:420,碗:420},'份',['烧鸭饭'],'recipe'),
+food('curry_chicken_rice','咖喱鸡饭','外卖快餐','g','成品',[152,7.5,21,4.4],{份:450},'份',['咖喱鸡饭','咖喱饭'],'recipe'),
+food('tomato_egg_rice','番茄鸡蛋盖饭','外卖快餐','g','成品',[145,4.8,23,3.8],{份:400},'份',['番茄鸡蛋饭','西红柿鸡蛋盖饭'],'recipe'),
+food('claypot_rice','腊味煲仔饭','广东餐食','g','成品',[188,7,25,6.5],{份:400,碗:400},'份',['煲仔饭','腊味饭'],'recipe'),
+food('braised_rice','卤肉饭','外卖快餐','g','成品',[185,7,24,7],{份:400},'份',['卤肉饭'],'recipe'),
+food('beef_noodle','牛肉面（汤）','外卖快餐','g','成品',[88,5.5,12,2],{碗:550,份:550},'碗',['牛肉面','清汤牛肉面','兰州拉面'],'recipe'),
+food('tomato_egg_noodle','番茄鸡蛋面（汤）','外卖快餐','g','成品',[78,3.8,11,2],{碗:500},'碗',['鸡蛋面','番茄鸡蛋面','西红柿鸡蛋面'],'recipe'),
+food('hot_dry_noodle','热干面','外卖快餐','g','成品',[205,6.8,30,7],{碗:300,份:300},'碗',['热干面'],'recipe'),
+food('zhajiang_noodle','炸酱面','外卖快餐','g','成品',[175,7,24,5.5],{碗:350},'碗',['炸酱面'],'recipe'),
+food('luosifen','螺蛳粉（含汤料）','外卖快餐','g','成品',[107,3,19,2.3],{碗:500,份:500},'碗',['螺蛳粉'],'recipe','汤及配菜差异大，袋装以实际标签优先'),
+food('burger','鸡肉汉堡','外卖快餐','g','成品',[245,12,27,10],{个:150,份:150},'个',['汉堡','鸡肉汉堡','鸡腿堡'],'recipe','通用非品牌估算'),
+food('beef_burger','牛肉汉堡','外卖快餐','g','成品',[255,13,26,11],{个:150,份:150},'个',['牛肉汉堡','牛肉堡'],'recipe'),
+food('fries','薯条','外卖快餐','g','成品',[312,3.4,41,15],{份:100,盒:100},'份',['薯条','炸薯条']),
+food('fried_chicken','炸鸡（可食）','外卖快餐','g','成品',[285,20,12,18],{块:100,份:100},'块',['炸鸡','炸鸡块','炸鸡腿'],'recipe'),
+food('spicy_wings','炸鸡翅／辣翅（可食）','外卖快餐','g','成品',[285,19,12,18],{只:45,个:45,份:90},'只',['辣翅','麦辣鸡翅','炸鸡翅','香辣鸡翅'],'recipe','通用非品牌估算'),
+food('pizza','披萨（普通芝士）','外卖快餐','g','成品',[266,11,33,10],{片:100,份:200},'片',['披萨','比萨']),
+food('sandwich','火腿鸡蛋三明治','外卖快餐','g','成品',[230,11,26,9],{个:150,份:150},'个',['三明治','鸡蛋三明治'],'recipe'),
+food('sushi','寿司（普通鱼肉饭卷）','外卖快餐','g','成品',[145,6,25,2],{个:30,份:180},'份',['寿司','饭卷'],'recipe'),
+food('biscuits','普通饼干','零食甜点','g','成品',[470,7,67,19],{片:12,份:30,包:30},'份',['饼干','曲奇']),
+food('crackers','苏打饼干','零食甜点','g','成品',[435,9,69,14],{片:8,份:30,包:30},'份',['苏打饼干']),
+food('chips','薯片','零食甜点','g','成品',[536,7,53,34],{包:40,份:30},'包',['薯片']),
+food('chocolate','牛奶巧克力','零食甜点','g','成品',[535,7.5,59,30],{块:20,份:20},'块',['巧克力','牛奶巧克力']),
+food('dark_chocolate','黑巧克力','零食甜点','g','成品',[598,7.8,46,43],{块:10,份:20},'块',['黑巧克力']),
+food('egg_tart','蛋挞','零食甜点','g','成品',[310,6,34,17],{个:60,份:60},'个',['蛋挞','葡挞'],'recipe'),
+food('cake','奶油蛋糕','零食甜点','g','成品',[320,4.5,42,15],{块:100,份:100},'块',['蛋糕','奶油蛋糕'],'recipe'),
+food('icecream','冰淇淋','零食甜点','g','成品',[207,3.5,24,11],{球:65,份:100,杯:100},'份',['冰淇淋','雪糕']),
+food('peanut_butter','花生酱','零食甜点','g','成品',[588,25,20,50],{勺:15,份:15},'勺',['花生酱']),
+food('honey','蜂蜜','其他','g','成品',[304,.3,82,0],{勺:15},'勺',['蜂蜜']),
+food('sugar','白砂糖','其他','g','成品',[400,0,100,0],{勺:5},'勺',['糖','白糖','砂糖']),
+food('milk_tea','珍珠奶茶（常规甜度）','饮料','ml','成品',[90,1,15,3],{杯:500,份:500},'杯',['奶茶','珍珠奶茶'],'recipe','糖量、奶底、珍珠差异较大'),
+food('lemon_tea','冻柠茶（含糖）','饮料','ml','成品',[36,0,9,0],{杯:400,瓶:500},'杯',['柠檬茶','冻柠茶','柠茶']),
+food('latte','拿铁（不额外加糖）','饮料','ml','成品',[50,2.6,4,2.8],{杯:300},'杯',['拿铁','冰拿铁','热拿铁']),
+food('coconut_water','椰子水','饮料','ml','成品',[19,.7,3.7,.2],{杯:250,瓶:330},'杯',['椰子水']),
+food('sweet_soy','甜豆浆','饮料','ml','成品',[54,2.7,8.5,1.2],{杯:250,瓶:300},'杯',['甜豆浆','加糖豆浆']),
+food('sports_drink','含糖运动饮料','饮料','ml','成品',[25,0,6.3,0],{瓶:500,杯:250},'瓶',['运动饮料','宝矿力','含糖电解质饮料']),
+food('energy_drink','含糖能量饮料','饮料','ml','成品',[45,0,11.2,0],{罐:250,瓶:250},'罐',['功能饮料','能量饮料','含糖魔爪']),
+food('zero_soda','无糖汽水','饮料','ml','成品',[0,0,0,0],{罐:330,瓶:500,杯:250},'罐',['零度可乐','无糖可乐','无糖汽水']),
+
 ];
 const BASE=new Map(F.map(f=>[f.id,f]));
 const blankState=()=>({version:1,goals:[{date:'1900-01-01',updatedAt:0,targets:cp(INIT)}],days:{},foods:{},favorites:[],portions:{},recent:[],updatedAt:0});
 function cleanFood(f){
  if(!obj(f)||!cleanId(f.id)||!cleanStr(f.name))return null;const n=nutrition(f.n),basis=['g','ml'].includes(f.basis)?f.basis:null;if(!n||!basis||n.k>1000||n.p+n.c+n.f>130||n.a>100)return null;
- const units={[basis]:1};for(const [u,v] of safeEntries(f.units)){if(['个','碗','份','杯','勺','片','根','只','罐','盒','瓶','块','两'].includes(u)&&num(v,.01,5000)!==null)units[u]=Number(v)}
+ const units={[basis]:1};for(const [u,v] of safeEntries(f.units)){if(['个','碗','份','杯','勺','片','根','只','罐','盒','瓶','块','两','包','袋','条','串','颗','枚','桶','盘','粒','球'].includes(u)&&num(v,.01,5000)!==null)units[u]=Number(v)}
  const unit=Object.hasOwn(units,f.unit)?f.unit:basis;
  return {id:f.id,name:cleanStr(f.name),cat:CATEGORIES.includes(f.cat)||f.cat==='其他'?f.cat:'自定义',basis,state:cleanStr(f.state,30)||'成品',n,units,unit,alias:Array.isArray(f.alias)?f.alias.map(a=>cleanStr(a,80)).filter(Boolean).slice(0,20):[],source:cleanStr(f.source,260)||SOURCES.manual,estimated:f.estimated!==false,updatedAt:num(f.updatedAt,0,1e16)||0};
 }
@@ -172,7 +307,7 @@ function chineseNumber(s){
  if(s.includes('点')){let [a,b]=s.split('点');return chineseNumber(a)+Number('0.'+[...b].map(c=>CN[c]??c).join(''))}
  return null;
 }
-const QPAT='(\\d+(?:\\.\\d+)?|[零〇一二两三四五六七八九十半点]+)(公斤|千克|毫升|ml|kg|克|g|斤|两|碗|份|个|杯|勺|片|根|只|罐|盒|瓶|块)';
+const QPAT='(\\d+(?:\\.\\d+)?|[零〇一二两三四五六七八九十半点]+)(公斤|千克|毫升|ml|kg|克|g|斤|两|碗|份|个|杯|勺|片|根|只|罐|盒|瓶|块|包|袋|条|串|颗|枚|桶|盘|粒|球)';
 function quantity(raw,f,s){
  if(!raw)return {qty:defaultQty(f,f.unit),unit:f.unit,size:defaultSize(s,f,f.unit),defaulted:true};
  const m=raw.match(new RegExp('^'+QPAT+'$','i'));if(!m)return null;let q=chineseNumber(m[1]),u=m[2].toLowerCase();if(q===null||q<=0)return null;
@@ -247,7 +382,7 @@ const core={F,INIT,MEALS,METRICS,CATEGORIES,KEY,blankState,normalize,cleanGoal,c
 if(typeof module==='object'&&module.exports){module.exports=core;return}
 if(!root?.document)return;
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), fmt=(v,k)=>v==null?'—':String(rnd(v,k==='k'?0:1)), units=b=>b==='g'?'g':'ml';
-let state=blankState(), storageError='', date=today(), trainingDates=new Set(), measurements={weight:[],waist:[]},prDates=[], mode='text',selectedFood='rice',editing=null,lastPhoto='',epoch=0,undo=null,built=false;
+let state=blankState(), storageError='', date=today(), trainingDates=new Set(), measurements={weight:[],waist:[]},prDates=[], mode='food',selectedFood='',editing=null,lastPhoto='',epoch=0,undo=null,built=false;
 try{const raw=localStorage.getItem(KEY);if(raw){const x=JSON.parse(raw);if(x.version!==1)throw Error('版本');state=normalize(x)}}catch(e){storageError='饮食数据读取失败，请先保留原备份；本次写入已暂停。'}
 function message(s,bad=false){const el=$('nutMsg');if(el){el.textContent=s;el.style.color=bad?'#ffb5b5':'#9de8d7';el.hidden=!s}}
 function write(next){if(storageError){message(storageError,true);return false}try{next.updatedAt=Date.now();localStorage.setItem(KEY,JSON.stringify(next));state=next;return true}catch(e){message('保存失败：存储空间或权限异常，原记录未更改。',true);return false}}
@@ -293,6 +428,23 @@ function mount(){
  #nutritionPage details[open]>summary{margin-bottom:12px}
  #nutritionPage .nutNote{padding:10px 12px;background:#1e3432;border:1px solid #3c635a;border-radius:12px;margin:10px 0;line-height:1.5}
  #nutritionPage .nutMsg{margin:8px 0;font-size:.88rem;overflow-wrap:anywhere}
+ #nutritionPage .nutFilters{display:flex;gap:6px;overflow-x:auto;padding:8px 0 5px;scrollbar-width:thin;white-space:nowrap}
+ #nutritionPage .nutFilters button{flex:0 0 auto;min-height:34px;padding:7px 10px;font-size:.82rem}
+ #nutritionPage .nutFoodCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #nutritionPage .nutFoodCard{display:flex;flex-direction:column;min-width:0;border:1px solid #394b59;border-radius:13px;overflow:hidden;background:#1d2934}
+ #nutritionPage .nutFoodCard.nutSelected{border-color:#82d9c9;background:#1e3935}
+ #nutritionPage button.nutFoodPick{background:transparent;border:0;border-radius:0;text-align:left;min-height:0;display:flex;flex-direction:column;gap:5px;align-items:flex-start;width:100%;flex:1;padding:10px;overflow-wrap:anywhere}
+ #nutritionPage .nutFoodPick strong{font-size:.96rem;line-height:1.3}
+ #nutritionPage .nutFoodK{color:#a6eadd;font-size:1.32rem;line-height:1.1;font-weight:750}
+ #nutritionPage .nutFoodK small{font-size:.72rem}
+ #nutritionPage .nutFoodMacros{font-size:.76rem;color:#c0ceda;line-height:1.4}
+ #nutritionPage button.nutFoodPlus{margin:0 7px 7px;min-height:33px;padding:6px 8px;font-size:.82rem;background:#263c3d;border-color:#43665e;color:#b2efdf}
+ #nutritionPage button.nutFoodPlus.nutActive{background:#82d9c9;color:#102b2c}
+ #nutritionPage .nutChosen{margin:8px 0;padding:12px;border-radius:14px;border:1px solid #4c7f72;background:#19332f;scroll-margin-top:85px}
+ #nutritionPage #nutCloseFood{min-height:32px;padding:5px 12px}
+ #nutritionPage #nutPortionChips button{flex:1;min-width:0;padding:7px 5px;min-height:36px}
+ #nutritionPage #nutMoreFood[hidden]{display:none}
+ @media(min-width:680px){#nutritionPage .nutFoodCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
  #nutritionPage .nutPhoto[hidden]{display:none}
  #nutritionPage .nutPhoto{max-width:100%;max-height:180px;display:block;border-radius:12px;margin:10px 0}
  #nutritionPage .nutLink{color:#9fddd1}
@@ -310,7 +462,7 @@ function mount(){
  <div id="nutDayHint" class="nutMuted" style="margin-top:8px"></div></div>
  <div class="nutPanel"><h3>记录饮食</h3><div id="nutMsg" class="nutMsg" role="status" aria-live="polite" hidden></div>
  <label>餐次<select id="nutMeal"></select></label>
- <div id="nutModes" class="nutRow" style="margin:10px 0"><button data-mode="text">文字</button><button data-mode="food">食物库</button><button data-mode="manual">手填</button><button data-mode="photo">照片／标签</button></div>
+ <div id="nutModes" class="nutRow" style="margin:10px 0"><button data-mode="food">食物库</button><button data-mode="text">文字</button><button data-mode="manual">手填</button><button data-mode="photo">照片／标签</button></div>
  <div id="nutEditor"></div><div id="nutQuick" style="margin-top:12px"></div></div>
  <div class="nutPanel"><h3>当天餐次</h3><div id="nutMeals"></div><div id="nutUndo"></div></div>
  <div class="nutPanel" id="nutAdvice"></div>
@@ -328,7 +480,7 @@ function mount(){
  $('nutHistory').ontoggle=()=>renderHistory();$('nutStats').ontoggle=()=>renderStats();$('nutRange').onchange=renderStats;
  $('nutExport').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fitness-nutrition-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
  $('nutImport').onclick=()=>$('nutImportFile').click();$('nutImportFile').onchange=async()=>{try{const f=$('nutImportFile').files[0];if(f){const x=JSON.parse(await f.text());if(!root.fitnessNutritionImport(x.nutrition||x))throw Error('格式');message('饮食备份已合并。')}}catch(e){message('无法导入：请使用有效饮食备份。',true)}$('nutImportFile').value=''};
- built=true;openMode('text');renderGoals();renderDay();if(storageError)message(storageError,true);
+ built=true;openMode('food');renderGoals();renderDay();if(storageError)message(storageError,true);
 }
 function defaultMeal(){const h=new Date().getHours();return h<10?'早餐':h<15?'午餐':h<17?'加餐':h<22?'晚餐':'宵夜'}
 function setDate(v){if(!validDate(v)||v>today())return;date=v;editing=null;undo=null;openMode(mode==='photo'?'text':mode);bridge();renderDay();message('')}
@@ -347,12 +499,37 @@ function openMode(m){mode=m;epoch++;if(lastPhoto){URL.revokeObjectURL(lastPhoto)
 function textMode(){const ed=$('nutEditor');ed.innerHTML='<textarea id="nutText" placeholder="例如：一碗烧鹅濑粉、两个鸡蛋、一杯牛奶"></textarea><button class="nutPrimary nutBtnFull" id="nutParse">识别食物与份量</button><div class="nutMuted" style="margin-top:7px">使用本地食物库匹配文字；未识别的食物可手动添加。</div><div id="nutParsed"></div>';$('nutParse').onclick=()=>{const x=parseText($('nutText').value,state);const rootEl=$('nutParsed');rootEl.innerHTML=(x.unknown.length?'<div class="nutNote">未识别：'+esc(x.unknown.join('、'))+'。可切换食物库或手填。</div>':'')+x.recognized.map((r,i)=>'<div class="nutItem"><strong>'+esc(r.food.name)+'</strong><div class="nutGrid">'+nfield('数量（'+r.unit+'）','nutTQ'+i,r.qty)+(r.unit===r.food.basis?'<div class="nutMuted">按实际'+esc(r.food.basis)+'计算</div>':nfield('每'+r.unit+'（'+r.food.basis+'）','nutTS'+i,r.size))+'</div><div id="nutTN'+i+'" class="nutMuted"></div></div>').join('')+(x.recognized.length?'<button id="nutTextAdd" class="nutPrimary nutBtnFull">添加 '+x.recognized.length+' 项到餐次</button>':'');
  const rows=()=>x.recognized.map((r,i)=>createEntry(r.food,$('nutMeal').value,num($('nutTQ'+i).value,.001,10000),r.unit,r.unit===r.food.basis?1:num($('nutTS'+i).value,.001,5000)));const preview=()=>rows().forEach((r,i)=>$('nutTN'+i).textContent=r?nums(r.n)+(r.estimated?' · 估算':''):'请检查份量');rootEl.querySelectorAll('input').forEach(el=>el.oninput=preview);preview();if($('nutTextAdd'))$('nutTextAdd').onclick=()=>{const rs=rows();if(rs.some(r=>!r)){message('请检查食物份量。',true);return}if(change(s=>addEntries(s,date,rs),'已添加 '+rs.length+' 项饮食。')){$('nutText').value='';rootEl.innerHTML=''}};if(!x.recognized.length&&!x.unknown.length)message('请输入食物名称和份量。',true)};
 }
-function foodMode(){const ed=$('nutEditor');ed.innerHTML='<div class="nutGrid"><label>搜索<input type="search" id="nutSearch" placeholder="米饭、烧鹅、鸡蛋…"></label><label>分类<select id="nutCat">'+opts(['全部','收藏',...CATEGORIES],'全部')+'</select></label></div><label style="margin-top:8px">食物<select id="nutFoodSelect"></select></label><div id="nutFoodDetail"></div><div class="nutRow" style="margin-top:9px"><button id="nutNewFood">+ 自定义食物</button><button id="nutEditFood">编辑食物档案</button></div>';
- const filter=()=>{const q=normalizeText($('nutSearch').value),cat=$('nutCat').value;const fs=allFoods(state).filter(f=>(cat==='全部'||cat==='收藏'&&state.favorites.includes(f.id)||cat===f.cat)&&(!q||[f.name,...f.alias].some(a=>normalizeText(a).includes(q))));$('nutFoodSelect').innerHTML=fs.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.name)+'</option>').join('');if(fs.some(f=>f.id===selectedFood))$('nutFoodSelect').value=selectedFood;else selectedFood=fs[0]?.id||'';foodDetail()};$('nutSearch').oninput=filter;$('nutCat').onchange=filter;$('nutFoodSelect').onchange=()=>{selectedFood=$('nutFoodSelect').value;foodDetail()};$('nutNewFood').onclick=()=>{openMode('photo');customForm()};$('nutEditFood').onclick=()=>{const f=findFood(state,selectedFood);if(f){openMode('photo');customForm(f)}};filter();
+const POPULAR=['instant_noodle','rice','egg','milk','goose_lai','beef_guotiao','goose_rice','pork_rice','chicken','beef','bread','banana','congee','bao_pork','youtiao','instant_cup','rice_roll_egg','fried_rice','fish','sweetpotato','broccoli','yogurt','soy','beef_rice','burger','spicy_wings','milk_tea','apple','corn','tofu','creatine'];
+function foodMode(){
+ const ed=$('nutEditor');let limit=8;ed.innerHTML='<div class="nutSpread"><span class="nutMuted">'+allFoods(state).length+' 种食物 · 点选即可查看一份营养</span><button id="nutNewFood">+ 自定义</button></div><label style="margin-top:7px">搜索食物<input type="search" id="nutSearch" placeholder="方便面、米饭、烧鹅濑粉…"></label><div class="nutFilters" id="nutFoodFilters"><button data-category="全部" class="nutActive">全部</button><button data-category="收藏">★ 收藏</button>'+CATEGORIES.map(c=>'<button data-category="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div><div id="nutFoodDetail"></div><div id="nutFoodCount" class="nutMuted" style="margin:9px 0"></div><div id="nutFoodCards" class="nutFoodCards"></div><button id="nutMoreFood" class="nutBtnFull" hidden>查看更多</button><div id="nutFoodNone"></div>';
+ let category='全部';
+ const filter=()=>{const q=normalizeText($('nutSearch').value);const fs=allFoods(state).filter(f=>(category==='全部'||category==='收藏'&&state.favorites.includes(f.id)||category===f.cat)&&(!q||[f.name,...f.alias].some(a=>normalizeText(a).includes(q))));const order=[...new Set([...state.favorites,...state.recent,...POPULAR])],rank=id=>{let i=order.indexOf(id);return i<0?999:i};const match=f=>{if(!q)return 0;const terms=[f.name,...f.alias].map(normalizeText);return terms.includes(q)?0:terms.some(a=>a.startsWith(q))?1:2};fs.sort((a,b)=>match(a)-match(b)||rank(a.id)-rank(b.id)||a.name.localeCompare(b.name,'zh-CN'));
+  $('nutFoodCount').textContent=(q?'搜索结果':category==='全部'?'常用食物优先':category)+' · '+fs.length+' 种';
+  $('nutFoodCards').innerHTML=fs.slice(0,limit).map(f=>{const u=f.unit,qty=defaultQty(f,u),sz=defaultSize(state,f,u),row=createEntry(f,$('nutMeal').value,qty,u,sz);if(!row)return '';return '<article class="nutFoodCard'+(selectedFood===f.id?' nutSelected':'')+'"><button type="button" class="nutFoodPick" data-food-choice="'+esc(f.id)+'"><strong>'+esc(f.name)+'</strong><span class="nutMuted">'+esc(qty+u+(u===f.basis?'':' · '+fmt(qty*sz,'p')+f.basis))+(row.estimated?' · 估算':'')+'</span><span class="nutFoodK">'+fmt(row.n.k,'k')+' <small>kcal</small></span><span class="nutFoodMacros">蛋白 '+fmt(row.n.p,'p')+'g · 碳水 '+fmt(row.n.c,'c')+'g · 脂肪 '+fmt(row.n.f,'f')+'g</span></button><button type="button" class="nutFoodPlus" aria-label="按默认份量添加'+esc(f.name)+'" data-food-add="'+esc(f.id)+'">＋ 添加</button></article>'}).join('');
+ $('nutMoreFood').hidden=fs.length<=limit;$('nutMoreFood').textContent='查看更多（'+Math.min(limit,fs.length)+'/'+fs.length+'）';$('nutFoodNone').innerHTML=fs.length?'':'<div class="nutNote">没有匹配的食物，试试其他名称，或使用「+ 自定义」。</div>';
+ $('nutFoodCards').querySelectorAll('[data-food-choice]').forEach(btn=>btn.onclick=()=>{selectedFood=btn.dataset.foodChoice;foodDetail();$('nutFoodCards').querySelectorAll('.nutFoodCard').forEach(c=>c.classList.toggle('nutSelected',c.querySelector('[data-food-choice]').dataset.foodChoice===selectedFood));$('nutSearch').blur();$('nutFoodDetail').scrollIntoView({block:'nearest',behavior:'smooth'})});
+ $('nutFoodCards').querySelectorAll('[data-food-add]').forEach(btn=>btn.onclick=()=>{const f=findFood(state,btn.dataset.foodAdd);if(!f)return;const u=f.unit,entry=createEntry(f,$('nutMeal').value,defaultQty(f,u),u,defaultSize(state,f,u));if(entry&&change(s=>addEntries(s,date,[entry]),'已记录 '+entry.qty+entry.unit+' '+f.name+'。')){btn.textContent='✓ 已添加';btn.classList.add('nutActive');setTimeout(()=>{if(btn.isConnected){btn.textContent='＋ 添加';btn.classList.remove('nutActive')}},1000)}});
+ };
+ $('nutFoodFilters').onclick=e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;limit=12;selectedFood='';$('nutFoodFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('nutActive',x===b));foodDetail();filter()};
+ $('nutSearch').oninput=()=>{limit=$('nutSearch').value.trim()?12:8;selectedFood='';foodDetail();filter()};$('nutMoreFood').onclick=()=>{limit+=24;filter()};$('nutNewFood').onclick=()=>{const name=$('nutSearch').value.trim();openMode('photo');customForm(null,name)};foodDetail();filter();
 }
-function foodDetail(){const f=findFood(state,selectedFood),el=$('nutFoodDetail');if(!f){el.innerHTML='<div class="nutMuted">没有找到食物，可新增自定义食物。</div>';$('nutEditFood').disabled=true;return}$('nutEditFood').disabled=false;el.innerHTML='<div class="nutMuted" style="margin:9px 0">'+esc(f.state)+' · 每100'+esc(f.basis)+'：'+esc(nums(f.n))+'<br>'+esc(f.source)+(f.estimated?' · 估算':'')+'</div><div class="nutGrid">'+nfield('数量','nutFQty',defaultQty(f,f.unit))+'<label>单位<select id="nutFUnit">'+opts(Object.keys(f.units),f.unit)+'</select></label></div><div id="nutFSizeWrap"></div><div id="nutFPreview" class="nutNote"></div><div class="nutRow"><button id="nutFAdd" class="nutPrimary" style="flex:1">添加到餐次</button><button id="nutFav">'+(state.favorites.includes(f.id)?'★ 已收藏':'☆ 收藏')+'</button></div>';
- const updateUnit=()=>{const u=$('nutFUnit').value;$('nutFQty').value=defaultQty(f,u);$('nutFSizeWrap').innerHTML=u===f.basis?'':'<div class="nutGrid" style="margin-top:8px">'+nfield('每'+u+'实际'+f.basis,'nutFSize',defaultSize(state,f,u))+'<label style="align-self:center"><input id="nutSaveSize" type="checkbox" style="width:auto;margin:0 5px 0 0">记住该份量</label></div>';if($('nutFSize'))$('nutFSize').oninput=foodPreview;foodPreview()};$('nutFUnit').onchange=updateUnit;$('nutFQty').oninput=foodPreview;$('nutFAdd').onclick=()=>{const u=$('nutFUnit').value,sz=u===f.basis?1:num($('nutFSize').value,.001,5000),e=createEntry(f,$('nutMeal').value,num($('nutFQty').value,.001,10000),u,sz);if(!e){message('请填写有效份量。',true);return}change(s=>{if($('nutSaveSize')?.checked){s.portions[f.id]??={};s.portions[f.id][u]=sz}return addEntries(s,date,[e])},'已记录 '+f.name+'。')};$('nutFav').onclick=()=>{if(change(s=>{s.favorites=s.favorites.includes(f.id)?s.favorites.filter(i=>i!==f.id):[f.id,...s.favorites]},'收藏已更新。'))$('nutFav').textContent=state.favorites.includes(f.id)?'★ 已收藏':'☆ 收藏'};updateUnit()}
-function foodPreview(){const f=findFood(state,selectedFood);if(!f||!$('nutFPreview'))return;const u=$('nutFUnit').value,sz=u===f.basis?1:num($('nutFSize')?.value,.001,5000),e=createEntry(f,$('nutMeal').value,num($('nutFQty').value,.001,10000),u,sz);$('nutFPreview').textContent=e?nums(e.n)+(e.estimated?' · 估算':''):'请填写有效份量。';$('nutFAdd').disabled=!e}
+function foodDetail(){
+ const f=findFood(state,selectedFood),el=$('nutFoodDetail');if(!el)return;if(!f){el.innerHTML='';return}
+ el.innerHTML='<div class="nutChosen"><div class="nutSpread"><strong>'+esc(f.name)+'</strong><button id="nutCloseFood" aria-label="关闭食物详情">×</button></div><div class="nutMuted" id="nutPortionView"></div><div id="nutFPreview" class="nutFour" style="margin:10px 0"></div><div id="nutPortionChips" class="nutRow" style="margin-bottom:10px"></div><div class="nutRow"><button id="nutFAdd" class="nutPrimary" style="flex:1">添加到餐次</button><button id="nutFav">'+(state.favorites.includes(f.id)?'★ 已收藏':'☆ 收藏')+'</button></div><details id="nutAdjustFood" style="margin-top:12px"><summary>调整份量／查看来源</summary><div class="nutGrid">'+nfield('数量','nutFQty',defaultQty(f,f.unit))+'<label>单位<select id="nutFUnit">'+opts(Object.keys(f.units),f.unit)+'</select></label></div><div id="nutFSizeWrap"></div><div class="nutMuted" style="margin:8px 0">'+esc(f.state)+' · 每100'+esc(f.basis)+'：'+esc(nums(f.n))+'<br>'+esc(f.source)+(f.estimated?' · 估算':'')+'</div><button id="nutEditFood">编辑食物档案</button></details></div>';
+ const updateUnit=()=>{const u=$('nutFUnit').value;$('nutFQty').value=defaultQty(f,u);$('nutFSizeWrap').innerHTML=u===f.basis?'':'<div class="nutGrid" style="margin-top:8px">'+nfield('每'+u+'实际'+f.basis,'nutFSize',defaultSize(state,f,u))+'<label style="align-self:center"><input id="nutSaveSize" type="checkbox" style="width:auto;margin:0 5px 0 0">记住该份量</label></div>';if($('nutFSize'))$('nutFSize').oninput=foodPreview;
+ const base=defaultQty(f,u);$('nutPortionChips').innerHTML=f.id==='creatine'?'':[.5,1,1.5,2].map(m=>'<button type="button" data-portion="'+rnd(base*m,2)+'">'+rnd(base*m,2)+esc(u)+'</button>').join('');
+ $('nutPortionChips').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{$('nutFQty').value=btn.dataset.portion;foodPreview()});foodPreview()};
+ $('nutFUnit').onchange=updateUnit;$('nutFQty').oninput=foodPreview;
+ $('nutFAdd').onclick=()=>{const u=$('nutFUnit').value,sz=u===f.basis?1:num($('nutFSize').value,.001,5000),e=createEntry(f,$('nutMeal').value,num($('nutFQty').value,.001,10000),u,sz);if(!e){message('请填写有效份量。',true);return}if(change(s=>{if($('nutSaveSize')?.checked){s.portions[f.id]??={};s.portions[f.id][u]=sz}return addEntries(s,date,[e])},'已记录 '+e.qty+e.unit+' '+f.name+'。')){const btn=$('nutFAdd');btn.textContent='✓ 已添加到'+$('nutMeal').value;setTimeout(()=>{if(btn.isConnected)btn.textContent='添加到餐次'},1100)}};
+ $('nutFav').onclick=()=>{if(change(s=>{s.favorites=s.favorites.includes(f.id)?s.favorites.filter(i=>i!==f.id):[f.id,...s.favorites]},'收藏已更新。'))$('nutFav').textContent=state.favorites.includes(f.id)?'★ 已收藏':'☆ 收藏'};
+ $('nutCloseFood').onclick=()=>{selectedFood='';foodDetail();$('nutFoodCards')?.querySelectorAll('.nutFoodCard').forEach(c=>c.classList.remove('nutSelected'))};$('nutEditFood').onclick=()=>{openMode('photo');customForm(f)};updateUnit()
+}
+function foodPreview(){
+ const f=findFood(state,selectedFood);if(!f||!$('nutFPreview'))return;const u=$('nutFUnit').value,sz=u===f.basis?1:num($('nutFSize')?.value,.001,5000),e=createEntry(f,$('nutMeal').value,num($('nutFQty').value,.001,10000),u,sz);
+ $('nutFPreview').innerHTML=e?METRICS.map(([k,l,unit])=>small(l,fmt(e.n[k],k)+' '+unit)).join(''):'<div class="nutMuted">请填写有效份量。</div>';
+ $('nutPortionView').textContent=e?e.qty+e.unit+(u===f.basis?'':' · '+fmt(e.qty*e.size,'p')+f.basis)+(f.id.startsWith('instant_')?' 干料':'')+(e.estimated?' · 估算':''):'份量无效';
+ $('nutFAdd').disabled=!e;$('nutPortionChips').querySelectorAll('button').forEach(b=>b.classList.toggle('nutActive',Number(b.dataset.portion)===Number($('nutFQty').value)));
+}
 function manualMode(e=null){const ed=$('nutEditor');if(e)$('nutMeal').value=e.meal;ed.innerHTML=(e?'<div class="nutMuted">编辑已保存的食物</div>':'')+field('食物名称','nutMName','text',e?.name||'','maxlength="160" placeholder="例：公司午餐"')+'<div class="nutGrid">'+nfield('食用数量','nutMQty',e?.qty||1)+field('单位','nutMUnit','text',e?.unit||'份','maxlength="12"')+nfield('热量 kcal（可按营养素计算）','nutMK',e?.n.k??'')+nfield('蛋白质 g','nutMP',e?.n.p??'')+nfield('碳水 g','nutMC',e?.n.c??'')+nfield('脂肪 g','nutMF',e?.n.f??'')+'</div>'+nfield('酒精 g（含酒精饮品选填）','nutMA',e?.n.a??0)+'<label style="margin-top:8px"><input id="nutMLabel" type="checkbox" style="width:auto" '+(e&&!e.estimated?'checked':'')+'> 数值来自实际营养标签或实测</label><div id="nutMPreview" class="nutMuted" style="margin:8px 0"></div><button id="nutMAdd" class="nutPrimary nutBtnFull">'+(e?'保存修改':'添加到餐次')+'</button>'+(e?'<button id="nutCancelEdit" class="nutBtnFull">取消编辑</button>':'');
  const readN=()=>nutrition({k:$('nutMK').value,p:$('nutMP').value,c:$('nutMC').value,f:$('nutMF').value,a:$('nutMA').value||0});const preview=()=>{const n=readN();$('nutMPreview').textContent=n?nums(n):'请填写三大营养素；不含的填0。填写标签热量时优先采用标签。';$('nutMAdd').disabled=!n};ed.querySelectorAll('input').forEach(x=>x.oninput=preview);if(e)$('nutMQty').onchange=()=>{const q=num($('nutMQty').value,.001,10000);if(q!==null&&$('nutMUnit').value===e.unit){const n=scale(e.n,q/e.qty);for(const [k,id] of [['k','nutMK'],['p','nutMP'],['c','nutMC'],['f','nutMF'],['a','nutMA']])$(id).value=rnd(n[k],3);preview()}};
  $('nutMAdd').onclick=()=>{const n=readN(),q=num($('nutMQty').value,.001,10000),name=$('nutMName').value.trim(),u=$('nutMUnit').value.trim(),now=Date.now();if(!n||q===null||!name||!u){message('请填写名称、份量及营养数据。',true);return}const r=cleanEntry({id:e?.id||uid(),meal:$('nutMeal').value,name,foodId:e?.foodId||'',qty:q,unit:u,basis:e?.basis||'',size:e?.unit===u?e.size:null,n,source:$('nutMLabel').checked?SOURCES.label:e?e.source+' · 手动调整':SOURCES.manual,estimated:!$('nutMLabel').checked,updatedAt:now});if(!r)return;if(change(s=>{if(e){const d=s.days[date],i=d?.entries.findIndex(x=>x.id===e.id);if(i==null||i<0)return false;d.entries[i]=r;d.complete=false;d.updatedAt=now;return true}return addEntries(s,date,[r],now)},e?'记录已修改。':'已添加饮食。')){editing=null;manualMode()}};if(e)$('nutCancelEdit').onclick=()=>{editing=null;openMode('manual')};preview();
@@ -363,7 +540,7 @@ function photoMode(){const ed=$('nutEditor');ed.innerHTML='<label>拍摄或上�
  customForm();
 }
 let ocrLoading=null;function loadOCR(){if(root.Tesseract?.createWorker)return Promise.resolve();if(ocrLoading)return ocrLoading;ocrLoading=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';s.onload=()=>root.Tesseract?.createWorker?resolve():reject(Error('OCR'));s.onerror=()=>{s.remove();reject(Error('OCR network'))};document.head.appendChild(s)}).catch(e=>{ocrLoading=null;throw e});return ocrLoading}
-function customForm(f=null,name=''){const el=$('nutCustom');if(!el)return;el.innerHTML='<div class="nutMeal"><h3>'+(f?'编辑食物档案':'建立食物档案')+'</h3>'+field('食物名称','nutCName','text',f?.name||name,'maxlength="160"')+'<div class="nutGrid"><label>分类<select id="nutCCat">'+opts(CATEGORIES,f?.cat||(name?'补剂':'自定义'))+'</select></label><label>状态<select id="nutCState">'+opts(['成品','生重','熟重','干重','粉剂','酒液'],f?.state|| (name?'粉剂':'成品'))+'</select></label><label>营养数据计量单位<select id="nutCBasis">'+opts(['g','ml'],f?.basis||'g')+'</select></label>'+nfield('标签对应份量（如100g或30g）','nutCAmount',100)+nfield('热量 kcal（可空）','nutCK',f?.n.k??'')+nfield('蛋白质 g','nutCP',f?.n.p??'')+nfield('碳水 g','nutCC',f?.n.c??'')+nfield('脂肪 g','nutCF',f?.n.f??'')+nfield('酒精 g（选填）','nutCA',f?.n.a??0)+'<label>常用单位<select id="nutCUnit">'+opts(['份','勺','个','碗','杯','片','根','只','罐','盒','瓶','块'],f?.unit&&f.unit!==f.basis?f.unit:name?'勺':'份')+'</select></label>'+nfield('每常用单位实际份量（g/ml）','nutCSize',f?defaultSize(state,f,f.unit):name?'':100)+'</div><label style="margin:10px 0"><input id="nutCLabel" type="checkbox" style="width:auto" '+(f&&!f.estimated||name?'checked':'')+'> 按实际包装标签录入</label><button id="nutCSave" class="nutPrimary nutBtnFull">保存食物档案</button><div class="nutMuted">档案更新只用于之后录入，已保存的历史饮食不会变化。</div></div>';
+function customForm(f=null,name=''){const isWhey=/ON乳清/i.test(name);const el=$('nutCustom');if(!el)return;el.innerHTML='<div class="nutMeal"><h3>'+(f?'编辑食物档案':'建立食物档案')+'</h3>'+field('食物名称','nutCName','text',f?.name||name,'maxlength="160"')+'<div class="nutGrid"><label>分类<select id="nutCCat">'+opts(CATEGORIES,f?.cat||(isWhey?'补剂':'自定义'))+'</select></label><label>状态<select id="nutCState">'+opts(['成品','生重','熟重','干重','粉剂','酒液'],f?.state|| (isWhey?'粉剂':'成品'))+'</select></label><label>营养数据计量单位<select id="nutCBasis">'+opts(['g','ml'],f?.basis||'g')+'</select></label>'+nfield('标签对应份量（如100g或30g）','nutCAmount',100)+nfield('热量 kcal（可空）','nutCK',f?.n.k??'')+nfield('蛋白质 g','nutCP',f?.n.p??'')+nfield('碳水 g','nutCC',f?.n.c??'')+nfield('脂肪 g','nutCF',f?.n.f??'')+nfield('酒精 g（选填）','nutCA',f?.n.a??0)+'<label>常用单位<select id="nutCUnit">'+opts(['份','勺','个','碗','杯','片','根','只','罐','盒','瓶','块','包','袋','条','串','桶','盘','粒','球'],f?.unit&&f.unit!==f.basis?f.unit:isWhey?'勺':'份')+'</select></label>'+nfield('每常用单位实际份量（g/ml）','nutCSize',f?defaultSize(state,f,f.unit):isWhey?'':100)+'</div><label style="margin:10px 0"><input id="nutCLabel" type="checkbox" style="width:auto" '+(f&&!f.estimated||isWhey?'checked':'')+'> 按实际包装标签录入</label><button id="nutCSave" class="nutPrimary nutBtnFull">保存食物档案</button><div class="nutMuted">档案更新只用于之后录入，已保存的历史饮食不会变化。</div></div>';
  $('nutCSave').onclick=()=>{const nm=$('nutCName').value.trim(),basis=$('nutCBasis').value,amount=num($('nutCAmount').value,.001,5000),size=num($('nutCSize').value,.001,5000),u=$('nutCUnit').value,n=nutrition({k:$('nutCK').value,p:$('nutCP').value,c:$('nutCC').value,f:$('nutCF').value,a:$('nutCA').value||0});if(!nm||!amount||!size||!n){message('请填写食物名称、标签份量、三大营养素和常用份量。',true);return}const id=f?.id||uid(),record=cleanFood({id,name:nm,cat:$('nutCCat').value,basis,state:$('nutCState').value,n:scale(n,100/amount),units:{...(f?.basis===basis?f.units:{}),[basis]:1,[u]:size},unit:u,alias:f?.alias||[],source:$('nutCLabel').checked?SOURCES.label:SOURCES.manual,estimated:!$('nutCLabel').checked,updatedAt:Date.now()});if(!record){message('营养档案数值异常，请核对标签单位及份量。',true);return}if(change(s=>{s.foods[id]=record;delete s.portions[id]},'食物档案已保存。')){selectedFood=id;openMode('food')}};
 }
 function applyLabel(p){if(p.ambiguous){$('nutOCRStatus').textContent='检测到每100g和每份两个口径，请选择同一列数值手填，避免混算。';return}if(p.amount!=null){$('nutCAmount').value=p.amount;$('nutCSize').value=p.amount}if(p.basis)$('nutCBasis').value=p.basis;for(const [k,id] of [['k','nutCK'],['p','nutCP'],['c','nutCC'],['f','nutCF']])if(p[k]!=null)$(id).value=p[k];$('nutCLabel').checked=true;$('nutOCRStatus').textContent='已提取可辨认的数值；请核对原标签、单位和份量，缺失项手填后保存。'}
