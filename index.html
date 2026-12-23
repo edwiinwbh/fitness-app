@@ -192,6 +192,8 @@ body{background:var(--bg);color:var(--text)}
 @media(min-width:620px){.seqOverviewGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:360px){.seqCard{padding:6px;gap:5px}.seqCard .seqPhoto{width:35px;height:35px;flex-basis:35px}.seqCard .seqName{font-size:12px}.focusHero{grid-template-columns:70px minmax(0,1fr)}.focusHeroPhoto{width:70px;height:70px}}
 
+/* V6.23: calendar-first history with compact, on-demand actions */
+.historyListDetails{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.historyListDetails>summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8px 2px;font-weight:600}.historyListDetails[open]>summary{color:var(--text)}.historyCompact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.historyCompact:last-child{border-bottom:0}.historyCompact .historyRecord{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;background:transparent;border:0;padding:6px 0;min-height:44px;min-width:0;overflow-wrap:anywhere}.historyRecord strong{font-size:15px}.historyRecord small{font-size:12px;line-height:1.4}.historyCompact .historyMore{min-height:44px;min-width:44px;padding:4px 10px;font-size:18px;line-height:1}.historyCompact .historyExtra{grid-column:1/-1;gap:6px;padding:0 0 4px;justify-content:flex-end}.historyExtra button{font-size:13px;min-height:38px;padding:6px 12px}.historyExtra.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -199,7 +201,7 @@ body{background:var(--bg);color:var(--text)}
   <header>
     <div class="pill">TRAINING LOG / 私人训练</div>
     <h1>我的增肌训练</h1>
-    <p class="muted">V6.22 · 专注训练</p>
+    <p class="muted">V6.23 · 简洁日历</p>
   </header>
 
   <nav class="tabs">
@@ -284,7 +286,7 @@ body{background:var(--bg);color:var(--text)}
     <div class="panel">
       <div class="row spread"><h2>历史训练</h2><button id="new">新建训练</button></div>
       <p class="muted" id="historyStats"></p><div id="draftShelfHistory" class="draftShelf"></div><div id="planShelfHistory" class="planShelf"></div>
-      <div class="row spread"><button id="prevMonth">‹ 上月</button><strong id="monthTitle"></strong><button id="nextMonth">下月 ›</button></div><div id="calendar" class="calendar"></div><p class="muted">绿色：正式训练；蓝色描边：拟计划；普通描边：仅日历部位。</p><div id="history"></div>
+      <div class="row spread"><button id="prevMonth">‹ 上月</button><strong id="monthTitle"></strong><button id="nextMonth">下月 ›</button></div><div id="calendar" class="calendar"></div><p class="muted">绿色：正式训练；蓝色描边：拟计划；普通描边：仅日历部位。</p><details id="historyListDetails" class="historyListDetails"><summary id="historyListSummary">全部历史记录</summary><div id="history"></div></details>
     </div>
     <div class="panel">
       <h2>备份与恢复</h2>
@@ -907,7 +909,9 @@ function renderReport(){
 }
 function renderHistory(){renderCalendar();renderDraftShelves();
   $('historyStats').textContent = `${records.length} 条训练记录 · ${records.filter(r=>r.items.length).length} 条有动作详情 · 已知 ${records.reduce((n,r)=>n+totalSets(r),0)} 组`;
-  $('history').innerHTML = records.length ? [...records].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>`<div class="history row spread"><div><strong>${esc(dateWithWeek(r.date))}</strong><div class="muted">${esc(r.groups.join(' / ') || '未分类')} · ${r.items.length?`${r.items.length}动作 · ${totalSets(r)}组`:'仅日历记录 · 组数未知'}</div></div><div class="row historyActions"><button type="button" data-open="${esc(r.id)}">查看</button><button type="button" data-edit-history="${esc(r.id)}">编辑</button>${r.items.length?`<button type="button" data-copy-history="${esc(r.id)}">复制</button>`:""}<button type="button" class="danger" data-del="${esc(r.id)}">删除</button></div></div>`).join('') : '<p class="muted">还没有保存记录。</p>';
+  $('historyListSummary').textContent = '全部历史记录（'+records.length+'）';
+  $('history').innerHTML = records.length ? [...records].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>`<div class="historyCompact"><button type="button" class="historyRecord" data-open="${esc(r.id)}"><strong>${esc(dateWithWeek(r.date))}</strong><small>${esc(r.groups.join(' / ') || '未分类')} · ${r.items.length?`${r.items.length}动作 · ${totalSets(r)}组`:'仅日历记录'}</small></button><button type="button" class="historyMore" data-history-more aria-label="${esc(dateWithWeek(r.date))} 更多操作" aria-expanded="false">···</button><div class="row historyExtra hidden"><button type="button" data-edit-history="${esc(r.id)}">编辑</button>${r.items.length?`<button type="button" data-copy-history="${esc(r.id)}">复制</button>`:""}<button type="button" class="danger" data-del="${esc(r.id)}">删除</button></div></div>`).join('') : '<p class="muted">还没有保存记录。</p>';
+  $('history').querySelectorAll('[data-history-more]').forEach(b=>b.onclick=()=>{const opening=b.getAttribute('aria-expanded')!=='true';$('history').querySelectorAll('[data-history-more]').forEach(other=>{const open=other===b&&opening;other.setAttribute('aria-expanded',String(open));other.closest('.historyCompact').querySelector('.historyExtra').classList.toggle('hidden',!open)});});
   $('history').querySelectorAll('[data-edit-history]').forEach(b=>b.onclick=()=>editHistoryRecord(records.find(r=>r.id===b.dataset.editHistory)));
   $('history').querySelectorAll('[data-copy-history]').forEach(b=>b.onclick=()=>copyHistoryTraining(b.dataset.copyHistory));
   $('history').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{ openHistoryRecord(records.find(r=>r.id===b.dataset.open)); });
