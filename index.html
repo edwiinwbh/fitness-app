@@ -216,6 +216,8 @@ body{background:var(--bg);color:var(--text)}
 /* V6.27 lower-body browse and image viewer */
 .legQuickFilter{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}.legQuickFilter.hidden{display:none!important}.legQuickFilter .chip{min-height:36px;padding:7px 10px;font-size:13px}.legQuickFilter .chip.on{background:var(--accent,#82d9c9);color:#102b2c;border-color:var(--accent,#82d9c9);font-weight:700}.legActionThumb{position:relative;overflow:hidden}.legActionThumb img{object-fit:contain!important}.legActionThumb img[hidden],.guideStill img[hidden]{display:none!important}.legPhotoButton{position:relative;display:block;width:100%;height:100%;border:0!important;border-radius:0!important;padding:0!important;background:#0d1511!important;overflow:hidden}.legPhotoButton:focus-visible{outline:2px solid #82d9c9;outline-offset:-3px}.legPhotoHint{position:absolute;right:5px;bottom:5px;padding:3px 6px;border-radius:5px;background:rgba(0,0,0,.72);font-size:10px;color:#fff;line-height:1.3;pointer-events:none}
 
+/* V6.33: non-blocking plan overlap review */
+#trainingOverlap:empty{display:none}.overlapPanel{margin:9px 0;border:1px solid #374958;border-radius:12px;padding:10px;background:#17232d}.overlapPanel.hasOverlap{border-color:#7b6748;background:#282821}.overlapPanel summary{cursor:pointer;font-size:13px;font-weight:750;color:#c6e3e0;line-height:1.5}.overlapPanel.hasOverlap summary{color:#f4d4a2}.overlapPanel .overlapBody{padding-top:7px}.overlapPanel h4{font-size:13px;margin:9px 0 5px;color:#e1eaf1}.overlapGroup{padding:8px 0;border-top:1px solid #48504b}.overlapGroup strong{font-size:13px;line-height:1.5}.overlapGroup small,.overlapPanel .overlapNote{display:block;color:#b3c3cc;font-size:11px;line-height:1.5;margin:4px 0}.overlapNames{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:6px 0}.overlapNames button,.overlapNames span{border:1px solid #4a575b;border-radius:7px;padding:5px 7px;background:#222e36;color:#e4ebee;font-size:12px;min-height:29px;text-align:left;overflow-wrap:anywhere}.overlapNames button{min-height:36px}.overlapSupport{border-top:1px solid #34434e;padding:7px 0;font-size:12px;line-height:1.5;color:#b9d3dd}.overlapSupport strong{color:#dbe8ec}.overlapSupport small{display:block;font-size:11px;color:#a6b7c2;margin:2px 0}.overlapPanel .overlapNote{margin-top:6px}.planBox .overlapPanel{margin:8px 0}
 /* V6.30: editable combination on saved-plan editor */
 .planCombinationEdit{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 12px;background:#1b2939;border:1px solid #46586e;border-radius:12px;padding:10px;margin:8px 0}
 .planCombinationEdit label{font-weight:700;color:#cde3f6;margin:0}.planCombinationEdit select{margin:0;min-width:0;width:100%}.planCombinationEdit small{grid-column:1/-1;margin:0;color:#b4d7d4}.planCombinationEdit small:empty{display:none}
@@ -228,7 +230,7 @@ body{background:var(--bg);color:var(--text)}
   <header>
     <div class="pill">TRAINING LOG / 私人训练</div>
     <h1>我的增肌训练</h1>
-    <p class="muted">V6.32 · 旧草稿管理</p>
+    <p class="muted">V6.33 · 训练动作重复分析</p>
   </header>
 
   <nav class="tabs">
@@ -277,7 +279,7 @@ body{background:var(--bg);color:var(--text)}
 
     <div class="panel">
       <h2 id="itemsHeading">已选训练动作</h2><div id="planCombinationEdit" class="planCombinationEdit hidden"><label for="planCombinationPick">训练组合</label><select id="planCombinationPick"></select><small id="planCombinationStatus" role="status"></small></div><div class="row" id="itemShortcuts"><button type="button" id="itemsAdd">＋ 添加动作</button><button type="button" id="itemsFinish">去保存</button></div>
-      <p class="muted" id="itemsHelp">自由调整训练顺序；没做的动作可在保存时确认排除。</p><div id="entryCheck" class="entryCheck" role="status"></div><div id="sequenceTools" class="sequenceTools"></div><details id="cycleInlineDetails" class="cycleInlineDetails hidden"><summary>本次训练组数目标</summary><div id="cycleInline" class="cycleInline"></div></details>
+      <p class="muted" id="itemsHelp">自由调整训练顺序；没做的动作可在保存时确认排除。</p><div id="entryCheck" class="entryCheck" role="status"></div><div id="trainingOverlap" aria-label="动作重复分析"></div><div id="sequenceTools" class="sequenceTools"></div><details id="cycleInlineDetails" class="cycleInlineDetails hidden"><summary>本次训练组数目标</summary><div id="cycleInline" class="cycleInline"></div></details>
       <details class="prRecoveryBox" id="prRecoveryBox"><summary>恢复与不适（选填）</summary><div class="grid"><label>本次恢复状态<select id="prRecovery"><option value="">未填</option><option>良好</option><option>不足</option></select></label><div><label>身体不适</label><select id="prPainQuick"><option value="">未填</option><option>无不适</option><option>正常肌肉酸胀</option><option>关节或腰部疼痛</option><option>胸闷、心慌或头晕</option><option>其他不适</option></select></div></div></details><div id="exercises"></div>
     </div>
 
@@ -674,7 +676,7 @@ function homeCyclePreview(h){
  if(!h.source||(!h.source.items.length&&!warmEntries(h.source).length))return '';
  const warm=warmEntries(h.source),items=h.source.items,plan=h.source.planMode===true||!h.working&&!h.planning;
  const warmHTML=warm.length?'<div class="homePreviewTitle">热身 · '+warm.length+'项'+(plan?'':' · '+warmDone(h.source).length+'项完成')+'</div><div class="homeWarmList">'+warm.map(w=>'<span>'+(!plan&&w.done?'✓ ':'')+esc(w.name)+'</span>').join('')+'</div>':'';
- return warmHTML+(items.length?'<div class="homePreviewTitle">正式训练 · '+items.length+'动作</div><div class="seqOverviewGrid">'+items.map(x=>'<div class="seqCard homePreviewCard"><div class="seqPhoto">'+mainPhoto(x)+'</div><div style="min-width:0"><span class="seqName">'+esc(x.name)+'</span><small class="seqMeta">'+esc(plan?(plannedSets(x)?refText(x):'组次待定'):overviewMeta(x))+'</small></div></div>').join('')+'</div>':'');
+ return warmHTML+(items.length?overlapReviewHTML(items):'')+(items.length?'<div class="homePreviewTitle">正式训练 · '+items.length+'动作</div><div class="seqOverviewGrid">'+items.map(x=>'<div class="seqCard homePreviewCard"><div class="seqPhoto">'+mainPhoto(x)+'</div><div style="min-width:0"><span class="seqName">'+esc(x.name)+'</span><small class="seqMeta">'+esc(plan?(plannedSets(x)?refText(x):'组次待定'):overviewMeta(x))+'</small></div></div>').join('')+'</div>':'');
 }
 function homeCycleCard(seq){
  const h=homeCycleState(seq);
@@ -777,7 +779,7 @@ function openPlanning(){readFields();if(draft.planMode&&needsArchive(draft)){
  if(!draft.planMode&&needsArchive(draft)&&!confirm('当前未保存实际训练会安全归档，是否提前规划 '+cycleDayLabel(seq)+'？'))return;
  if(switchDraft(next,{message:'正在提前规划 '+cycleDayLabel(seq)+' · 动作已清空，请自由选择。之前的拟计划和正式记录均保留。'})){renderPlanShelves();renderCycle();$('libraryGroup').value=cyclePlans[seq%4].main;renderActionGrid();openLibrary()}
 }
-function renderPlanShelves(){const cursor=cycleNext(),next=planningNext(),rows=activePlans().slice().sort((a,b)=>(a.snapshot.cyclePlan?.seq??Infinity)-(b.snapshot.cyclePlan?.seq??Infinity)||a.snapshot.date.localeCompare(b.snapshot.date)||a.savedAt-b.savedAt);for(const id of ['planShelfTop','planShelfHistory']){const e=$(id);if(!e)continue;const wasOpen=e.querySelector('.compactPlanShelf')?.open===true;const contents=(id==='planShelfTop'?'<div class="row" style="margin-bottom:8px"><button type="button" data-plan-new class="planSaveButton full">＋ 提前规划 DAY '+(next%4+1)+' · '+esc(cyclePlans[next%4].title)+'</button></div>':'')+rows.map(p=>{const s=p.snapshot,seq=validCycle(s.cyclePlan)?s.cyclePlan.seq:null,counts=planCounts(s.items);return '<div class="planBox"><div class="row spread"><h3>拟保存 · '+(seq===null?'自选训练':'DAY '+(seq%4+1)+' '+esc(cyclePlans[seq%4].title))+'</h3><small>'+(seq===cursor?(planForCycle(cursor)?.id===p.id?'下一次实际训练':'同组合备选'):seq!==null&&seq>cursor?'提前规划':'待训练')+'</small></div><small>计划 '+esc(dateWithWeek(s.date))+'（可延期） · '+s.items.length+'个动作 · '+s.items.reduce((n,x)=>n+plannedSets(x),0)+'拟组</small><small>'+Object.entries(counts).map(([g,n])=>esc(g)+n+'组').join(' · ')+'</small><details><summary>查看拟训练动作与组次</summary><div class="seqOverviewGrid" style="margin:8px 0">'+s.items.map((x,i)=>'<div class="seqCard"><div class="seqPhoto">'+mainPhoto(x)+'</div><div style="min-width:0"><span class="seqName"><span class="seqOrder">'+(i+1)+'</span>'+esc(x.name)+'</span><small class="seqMeta">'+esc(plannedSets(x)?plannedSets(x)+'组'+(x.reps?' × '+x.reps:'')+(x.weight?' · '+weightText(x):''):'组次待定')+'</small></div></div>').join('')+'</div></details><div class="row"><button type="button" class="primary" data-plan-start="'+esc(p.id)+'">'+(seq!==null&&seq>cursor?'等待前序训练':'开始实际训练')+'</button>'+((seq===null||seq<=cursor)?'<button type="button" data-plan-focus="'+esc(p.id)+'">专注开练</button>':'')+'<button type="button" data-plan-edit="'+esc(p.id)+'">编辑</button><button type="button" data-plan-calendar="'+esc(p.id)+'">导出日历</button><button type="button" class="danger" data-plan-delete="'+esc(p.id)+'">删除</button></div></div>'}).join('');e.innerHTML=contents?'<details class="compactPlanShelf" '+(wasOpen?'open':'')+'><summary>'+(rows.length?'训练计划 · '+rows.length+'份':'提前规划训练')+'</summary><div class="compactPlanContent">'+contents+'</div></details>':'';
+function renderPlanShelves(){const cursor=cycleNext(),next=planningNext(),rows=activePlans().slice().sort((a,b)=>(a.snapshot.cyclePlan?.seq??Infinity)-(b.snapshot.cyclePlan?.seq??Infinity)||a.snapshot.date.localeCompare(b.snapshot.date)||a.savedAt-b.savedAt);for(const id of ['planShelfTop','planShelfHistory']){const e=$(id);if(!e)continue;const wasOpen=e.querySelector('.compactPlanShelf')?.open===true;const contents=(id==='planShelfTop'?'<div class="row" style="margin-bottom:8px"><button type="button" data-plan-new class="planSaveButton full">＋ 提前规划 DAY '+(next%4+1)+' · '+esc(cyclePlans[next%4].title)+'</button></div>':'')+rows.map(p=>{const s=p.snapshot,seq=validCycle(s.cyclePlan)?s.cyclePlan.seq:null,counts=planCounts(s.items);return '<div class="planBox"><div class="row spread"><h3>拟保存 · '+(seq===null?'自选训练':'DAY '+(seq%4+1)+' '+esc(cyclePlans[seq%4].title))+'</h3><small>'+(seq===cursor?(planForCycle(cursor)?.id===p.id?'下一次实际训练':'同组合备选'):seq!==null&&seq>cursor?'提前规划':'待训练')+'</small></div><small>计划 '+esc(dateWithWeek(s.date))+'（可延期） · '+s.items.length+'个动作 · '+s.items.reduce((n,x)=>n+plannedSets(x),0)+'拟组</small><small>'+Object.entries(counts).map(([g,n])=>esc(g)+n+'组').join(' · ')+ '</small>'+overlapReviewHTML(s.items)+'<details><summary>查看拟训练动作与组次</summary><div class="seqOverviewGrid" style="margin:8px 0">'+s.items.map((x,i)=>'<div class="seqCard"><div class="seqPhoto">'+mainPhoto(x)+'</div><div style="min-width:0"><span class="seqName"><span class="seqOrder">'+(i+1)+'</span>'+esc(x.name)+'</span><small class="seqMeta">'+esc(plannedSets(x)?plannedSets(x)+'组'+(x.reps?' × '+x.reps:'')+(x.weight?' · '+weightText(x):''):'组次待定')+'</small></div></div>').join('')+'</div></details><div class="row"><button type="button" class="primary" data-plan-start="'+esc(p.id)+'">'+(seq!==null&&seq>cursor?'等待前序训练':'开始实际训练')+'</button>'+((seq===null||seq<=cursor)?'<button type="button" data-plan-focus="'+esc(p.id)+'">专注开练</button>':'')+'<button type="button" data-plan-edit="'+esc(p.id)+'">编辑</button><button type="button" data-plan-calendar="'+esc(p.id)+'">导出日历</button><button type="button" class="danger" data-plan-delete="'+esc(p.id)+'">删除</button></div></div>'}).join('');e.innerHTML=contents?'<details class="compactPlanShelf" '+(wasOpen?'open':'')+'><summary>'+(rows.length?'训练计划 · '+rows.length+'份':'提前规划训练')+'</summary><div class="compactPlanContent">'+contents+'</div></details>':'';
  const b=e.querySelector('[data-plan-new]');if(b)b.onclick=openPlanning;e.querySelectorAll('[data-plan-start]').forEach(b=>b.onclick=()=>beginSavedPlan(b.dataset.planStart));e.querySelectorAll('[data-plan-focus]').forEach(b=>b.onclick=()=>beginSavedPlan(b.dataset.planFocus,true));e.querySelectorAll('[data-plan-calendar]').forEach(b=>b.onclick=()=>{const p=activePlans().find(q=>q.id===b.dataset.planCalendar);if(p)exportCalendar(p.snapshot,p.id,true)});e.querySelectorAll('[data-plan-edit]').forEach(b=>b.onclick=()=>editSavedPlan(b.dataset.planEdit));e.querySelectorAll('[data-plan-delete]').forEach(b=>b.onclick=()=>{if(draft.plannedId===b.dataset.planDelete&&draft.planMode){alert('当前正在编辑该计划，请先新建或切换训练，再删除。');return}if(!confirm('删除这个拟训练计划？正式训练记录不受影响。'))return;if(savePlans(plannedWorkouts.filter(p=>p.id!==b.dataset.planDelete))){renderPlanShelves();renderCycle()}else alert('删除失败，请保留备份。')})}}
 function fillAllPlanRefs(){readFields();const rows=draft.items.filter(x=>x.plannedRef&&!hasActualInput(x));if(!rows.length){alert('没有待带入的空白动作。');return}if(!confirm('确认这 '+rows.length+' 个空白动作均已实际按计划完成？确认后带入重量和组次，已填写的数据不会覆盖。'))return;rows.forEach(x=>usePlanRef(x,true));renderItems();stash();}
 function planCombinationSeq(step,current,cursor,plans,id){
@@ -914,6 +916,81 @@ function effectTags(x){
  if(/腹|核心/.test(g))return /抗旋|平板|死虫|鸟狗/.test(n)?['核心稳定']:/旋转|转体|侧|伐木/.test(n)?['腹斜肌','核心稳定']:['腹直肌','腹部力量'];
  return g==='有氧'?['心肺耐力']:[photoMeta[n]?.primary||'待分类'];
 }
+
+/* Built-in movement-family catalogue. Similarity is advisory, not a measurement. */
+const overlapFamilies=[["胸平推","中胸 · 水平推举","史密斯卧推|平板哑铃卧推|器械推胸|杠铃卧推|俯卧撑|中立握哑铃卧推|单臂哑铃卧推|站姿绳索推胸"],["胸上推","上胸 · 上斜推举","上斜哑铃卧推|史密斯上斜卧推|上斜器械推胸|杠铃上斜卧推|下斜俯卧撑|中立握上斜哑铃卧推|上斜绳索推胸"],["胸下推","下胸 · 下斜推举","杠铃下斜卧推|下斜哑铃卧推|史密斯下斜卧推|上斜俯卧撑|下斜器械推胸"],["胸双杠","双杠臂屈伸","辅助双杠臂屈伸|双杠臂屈伸（胸）|双杠臂屈伸（三头）"],["胸平飞","胸部 · 水平夹胸","哑铃飞鸟|器械夹胸|龙门架夹胸|平板绳索飞鸟|单臂绳索夹胸"],["胸上飞","上胸 · 飞鸟/夹胸","上斜哑铃飞鸟|低位绳索夹胸|上斜绳索飞鸟"],["胸下飞","下胸 · 飞鸟","下斜哑铃飞鸟"],["背垂拉","背宽 · 垂直拉","高位下拉|龙门架绳索下拉|引体向上|辅助引体向上|窄握高位下拉|反握高位下拉|V把高位下拉|单臂高位下拉|反握引体向上|宽握引体向上|全幅高位下拉"],["背横拉","背部 · 水平划船","龙门架平划船|坐姿划船|站姿划船|史密斯反握上拉|单臂哑铃划船|胸托划船|杠铃俯身划船|史密斯俯身划船|反握杠铃划船|T杠划船|胸托T杠划船|单臂绳索划船|分动式器械划船|双哑铃俯身划船|单臂地雷管划船"],["背高拉","背部 · 高位划船","器械高位划船|跪姿单臂高位绳索划船"],["背直臂","背阔肌 · 直臂下拉","直臂下拉|绳索直臂下拉（绳把）"],["髋挺身","后链 · 挺身","山羊挺身|臀腿挺身（GHD）|反向挺身机"],["肩推","肩前/中束 · 肩上推举","器械肩推|阿诺德推举|哑铃肩推|杠铃肩推|单臂哑铃肩推|史密斯肩推|中立握哑铃肩推|坐姿绳索肩推|交替绳索肩推|站姿杠铃军事推举"],["肩斜推","肩前束 · 斜向推举","单臂地雷管推举"],["肩侧举","肩中束 · 侧平举","哑铃侧平举|龙门架侧平举|坐姿哑铃侧平举|器械侧平举|身后单臂绳索侧平举|扶柱倾斜哑铃侧平举|侧卧哑铃侧平举|弹力带侧平举|上斜凳侧卧单臂侧平举"],["肩前举","肩前束 · 前平举","交替哑铃前平举|绳索前平举|杠铃片前平举|上斜凳哑铃前平举"],["肩后飞","肩后束 · 反向飞鸟","反向飞鸟|器械反飞鸟|俯身哑铃反飞鸟|绳索反飞鸟|上斜凳胸托反向飞鸟|双绳索交叉反向飞鸟|单臂绳索后束飞鸟|坐姿俯身后束飞鸟|低斜凳胸托单臂后束飞鸟"],["肩后拉","肩后束 · 后束划船","胸托哑铃后束划船|绳索后束高位划船|杠铃后束划船|绳索后束划船（绳把）"],["肩面拉","肩后束 · 面拉","绳索面拉"],["肩直拉","肩中束/斜方肌 · 直立划船","杠铃直立划船|龙门架直立划船|单臂哑铃直立划船"],["肩耸肩","斜方肌 · 耸肩","哑铃耸肩|杠铃耸肩|绳索耸肩"],["二头常规","二头 · 常规弯举","哑铃二头肌弯举|杠铃弯举|绳索弯举|交替哑铃弯举|EZ杠弯举|单臂绳索弯举|器械二头弯举"],["二头拉长","二头 · 上斜/身后弯举","上斜哑铃弯举|拖拽杠铃弯举"],["二头托臂","二头 · 托臂/前方弯举","牧师凳弯举|集中弯举|牧师凳哑铃弯举|牧师凳杠铃弯举|蜘蛛弯举|高位绳索弯举"],["二头锤式","肱肌/肱桡肌 · 锤式弯举","锤式弯举|牧师凳锤式弯举|绳索锤式弯举|交叉锤式弯举"],["二头反握","肱桡肌 · 反握弯举","反握弯举|佐特曼弯举"],["三头下压","三头 · 下压","绳索三头肌下压|反手三头下压|直杆三头下压|V把三头下压"],["三头过顶","三头长头侧重 · 过顶臂屈伸","绳索过顶臂屈伸|坐姿哑铃颈后曲臂伸|站姿哑铃过顶臂屈伸|单臂哑铃过顶臂屈伸|上斜绳索臂屈伸"],["三头仰卧","三头 · 仰卧臂屈伸","仰卧臂屈伸|仰卧绳索臂屈伸|下斜EZ杠臂屈伸"],["三头窄推","三头 · 窄距推举","窄距俯卧撑|窄距杠铃卧推"],["三头其他","三头 · 臂屈伸","器械三头臂屈伸|单臂绳索臂屈伸"],["三头后伸","三头 · 俯身伸肘","哑铃俯身臂屈伸"],["腿双蹲","臀腿 · 双腿深蹲","史密斯深蹲|高脚杯深蹲|杠铃深蹲|前蹲|相扑哑铃深蹲|宽距杠铃深蹲|箱式深蹲|自重深蹲|哑铃深蹲|哑铃箱式深蹲|窄距杠铃深蹲|双壶铃前蹲|弹力带深蹲|泽奇深蹲"],["腿哈克","股四头肌 · 哈克/器械深蹲","哈克深蹲|窄距哈克深蹲|杠铃身后哈克深蹲|仰卧式器械深蹲"],["腿蹬","臀腿 · 蹬腿/腿举","腿举机|坐姿蹬腿|窄距腿举"],["腿单腿蹲","臀腿 · 单腿蹲/弓步","箭步深蹲|保加利亚分腿蹲|哑铃后撤弓步|哑铃行走弓步|杠铃弓步蹲|史密斯分腿蹲|哑铃登台阶|杠铃登台阶|单腿高箱深蹲|悬吊分腿蹲"],["腿侧弓","臀腿 · 侧向弓步","杠铃侧弓步蹲"],["腿屈伸","股四头肌 · 腿屈伸","腿屈伸|单腿腿屈伸"],["腿硬拉","臀腿 · 髋铰链/硬拉","罗马尼亚硬拉|杠铃罗马尼亚硬拉|史密斯直腿硬拉|杠铃直腿硬拉|壶铃单腿硬拉|杠铃早安式|弹力带早安式|绳索胯下拉|绳索硬拉"],["腿全身硬拉","臀腿/后链 · 从地面硬拉","杠铃传统硬拉|相扑硬拉|六角杠硬拉"],["腿臀推","臀大肌 · 臀推/臀桥","臀推|杠铃臀推|杠铃臀桥|自重臀桥|单腿臀桥|健身球臀桥|弹力带臀桥"],["腿臀后踢","臀大肌 · 髋伸展/后踢","弹力带髋伸展|绳索臀后踢|跪姿臀后踢"],["腿反哈克","臀腿 · 反向哈克深蹲","反向哈克深蹲"],["腿膝屈","腘绳肌 · 腿弯举","腿弯举|坐姿腿弯举|俯卧腿弯举|站姿腿弯举|健身球腿弯举|北欧腿弯举|滑盘腿弯举|坐姿弹力带腿弯举"],["腿外展","臀中肌 · 髋外展","髋外展器械|绳索髋外展|弹力带怪兽走"],["腿内收","大腿内侧 · 髋内收","髋内收器械|绳索髋内收|弹力带髋内收"],["腿站提踵","小腿 · 伸膝提踵","提踵|站姿器械提踵|腿举机提踵|站姿杠铃提踵|站姿哑铃提踵|史密斯提踵|驴式提踵|弹力带提踵"],["腿坐提踵","小腿 · 屈膝提踵","坐姿提踵|单腿坐姿哑铃提踵|杠铃坐姿提踵"],["腹卷腹","腹直肌 · 躯干卷曲","绳索卷腹|卷腹|负重卷腹|仰卧起坐|器械卷腹|下斜凳卷腹|健身球卷腹"],["腹举腿","腹部/髋屈肌 · 举腿","坐姿抬腿|悬垂举腿|仰卧抬腿|双杠支撑屈膝举腿"],["腹反卷","腹直肌 · 骨盆卷曲","反向卷腹|绳索反向卷腹"],["腹抗伸","核心 · 抗伸展","平板支撑|死虫式"],["腹抗旋","核心 · 抗旋转","Pallof抗旋转推"],["腹侧撑","核心 · 抗侧屈","侧平板支撑"],["腹转体","腹斜肌 · 旋转","俄罗斯转体|交叉卷腹"],["腹登山","核心 · 动态屈髋","登山跑"]];
+const overlapMap=new Map(),overlapLabels=new Map();
+for(const [key,label,names] of overlapFamilies){overlapLabels.set(key,label);for(const n of names.split('|'))overlapMap.set(n,{key,label})}
+function overlapFamily(item){
+ const n=String(item.name||'').trim(),g=item.group||exerciseMap.get(n)?.group||'';
+ if(g==='有氧')return null;
+ const hit=overlapMap.get(n);if(hit)return {...hit,inferred:false};
+ // Only distinctive custom names are inferred; vague names stay unclassified.
+ let key='';
+ if(g==='胸'){
+  if(/卧推|推胸|俯卧撑/.test(n)&&!/窄距|窄握/.test(n))key=/下斜俯卧撑/.test(n)?'胸上推':/上斜俯卧撑/.test(n)?'胸下推':/上斜/.test(n)?'胸上推':/下斜/.test(n)?'胸下推':'胸平推';
+  else if(/飞鸟|夹胸/.test(n)&&!/反向|反飞|后束/.test(n))key=/上斜|低位/.test(n)?'胸上飞':/下斜|高位/.test(n)?'胸下飞':'胸平飞';
+  else if(/双杠臂屈伸/.test(n))key='胸双杠';
+ }else if(g==='背'){
+  if(/直臂下拉/.test(n))key='背直臂';else if(/高位下拉|引体向上/.test(n))key='背垂拉';else if(/划船/.test(n)&&!/直立|后束/.test(n))key=/高位/.test(n)?'背高拉':'背横拉';
+ }else if(g==='肩'){
+  if(/侧平举/.test(n))key='肩侧举';else if(/前平举/.test(n))key='肩前举';else if(/反飞|反向飞鸟|后束飞鸟/.test(n))key='肩后飞';else if(/面拉/.test(n))key='肩面拉';else if(/肩推|肩上推举|军事推举/.test(n))key='肩推';else if(/后束划船/.test(n))key='肩后拉';else if(/直立划船/.test(n))key='肩直拉';else if(/耸肩/.test(n))key='肩耸肩';
+ }else if(g==='二头'&&/弯举/.test(n))key=/锤式/.test(n)?'二头锤式':/反握/.test(n)?'二头反握':/上斜|身后/.test(n)?'二头拉长':/牧师|集中|蜘蛛|托臂/.test(n)?'二头托臂':'二头常规';
+ else if(g==='三头'){
+  if(/下压/.test(n))key='三头下压';else if(/过顶|过头|颈后/.test(n))key='三头过顶';else if(/仰卧/.test(n)&&/臂屈伸/.test(n))key='三头仰卧';else if(/双杠臂屈伸/.test(n))key='胸双杠';else if(/窄距.*卧推|窄距.*俯卧撑/.test(n))key='三头窄推';
+ }else if(g==='臀腿'){
+  if(/腿弯举/.test(n))key='腿膝屈';else if(/腿屈伸/.test(n))key='腿屈伸';else if(/蹬腿|腿举/.test(n)&&!/提踵/.test(n))key='腿蹬';else if(/臀推|臀桥/.test(n))key='腿臀推';else if(/髋外展/.test(n))key='腿外展';else if(/髋内收/.test(n))key='腿内收';else if(/罗马尼亚硬拉|直腿硬拉/.test(n))key='腿硬拉';else if(/哈克深蹲/.test(n)&&!/反向/.test(n))key='腿哈克';else if(/分腿蹲|弓步|箭步|单腿.*深蹲/.test(n)&&!/侧/.test(n))key='腿单腿蹲';else if(/深蹲/.test(n)&&!/单腿|分腿|侧|哈克/.test(n))key='腿双蹲';else if(/提踵/.test(n))key=/坐姿/.test(n)?'腿坐提踵':'腿站提踵';
+ }else if(g==='腹肌'){
+  if(/反向卷腹/.test(n))key='腹反卷';else if(/卷腹/.test(n)&&!/交叉|转体/.test(n))key='腹卷腹';else if(/举腿|抬腿/.test(n))key='腹举腿';else if(/平板支撑/.test(n)&&!/侧/.test(n))key='腹抗伸';
+ }
+ return key?{key,label:overlapLabels.get(key),inferred:true}:null;
+}
+function analyzeTrainingOverlap(items){
+ const buckets=new Map(),unknown=[],classified=[];
+ for(const [i,item] of (items||[]).entries()){
+  if((item.group||exerciseMap.get(item.name)?.group)==='有氧')continue;
+  const family=overlapFamily(item),row={i,name:item.name,sets:plannedSets(item)||plannedSets(item.plannedRef||{}),family};
+  if(!family){unknown.push(row);continue}
+  classified.push(row);if(!buckets.has(family.key))buckets.set(family.key,[]);buckets.get(family.key).push(row);
+ }
+ const similar=[...buckets.values()].filter(a=>a.length>1).map(rows=>({label:rows[0].family.label,rows,sets:rows.reduce((n,x)=>n+x.sets,0),missing:rows.filter(x=>!x.sets).length,inferred:rows.some(x=>x.family.inferred)})).sort((a,b)=>b.rows.length-a.rows.length||b.sets-a.sets||a.rows[0].i-b.rows[0].i);
+ const support=[],select=keys=>classified.filter(x=>keys.includes(x.family.key));
+ const add=(label,a,b,note)=>{if(a.length&&b.length)support.push({label,a,b,note})};
+ const chest=select(['胸平推','胸上推','胸下推','胸双杠']),shoulder=select(['肩推','肩斜推','肩前举']),tri=select(['三头下压','三头过顶','三头仰卧','三头窄推','三头其他','三头后伸']);
+ add('胸推 / 肩推与三头',chest.concat(shoulder.filter(x=>x.family.key!=='肩前举')),tri,'推举已让三头协同发力；再安排三头动作时留意整体训练量。');
+ add('胸推与肩前束',chest,shoulder,'胸部推举也可能使用肩前束；肩推或前平举并非完全重复。');
+ add('胸部 · 推举与夹胸',chest,select(['胸平飞','胸上飞','胸下飞']),'同练胸部，但推举和夹胸属于不同运动模式，可互补。');
+ add('背部拉动与二头',select(['背垂拉','背横拉','背高拉']),select(['二头常规','二头拉长','二头托臂','二头锤式','二头反握']),'背部拉动通常需要屈肘肌群协同；弯举仍是独立的直接训练。');
+ add('划船与肩后束',select(['背横拉','背高拉']),select(['肩后飞','肩后拉','肩面拉']),'可能存在协同重叠，取决于握法和肘部轨迹。');
+ const knee=select(['腿双蹲','腿哈克','腿蹬','腿单腿蹲','腿屈伸']);
+ if(new Set(knee.map(x=>x.family.key)).size>1)support.push({label:'臀腿 · 股四头肌训练重叠',a:knee,b:[],note:'深蹲、蹬腿与腿屈伸均可训练大腿前侧，但动作模式不同。'});
+ const posterior=select(['腿硬拉','腿全身硬拉','腿膝屈','髋挺身','腿臀推','腿臀后踢']);
+ if(new Set(posterior.map(x=>x.family.key)).size>1)support.push({label:'臀腿 · 后链训练重叠',a:posterior,b:[],note:'髋伸展和屈膝的侧重不同，不能仅因都练臀腿而判为重复。'});
+ return {similar,support,unknown,classified};
+}
+function overlapReviewHTML(items,{expanded=false,jump=false,analysis=null}={}){
+ const d=analysis||analyzeTrainingOverlap(items);
+ if(!d.classified.length&&!d.unknown.length)return '';
+ const names=rows=>'<div class="overlapNames">'+rows.map(x=>jump?'<button type="button" data-overlap-jump="'+x.i+'">'+esc(x.name)+'</button>':'<span>'+esc(x.name)+'</span>').join('')+'</div>';
+ const short=rows=>rows.slice(0,3).map(x=>x.name).join('、')+(rows.length>3?' 等'+rows.length+'项':'');
+ const title=d.similar.length?d.similar.length+'类相似动作':d.classified.length?'未发现明显同模式重复':'暂无已识别动作';
+ const summary='动作重复分析 · '+title+(d.support.length?' · '+d.support.length+'项肌群重叠':'')+(d.unknown.length?' · '+d.unknown.length+'项未识别':'');
+ return '<details class="overlapPanel '+(d.similar.length?'hasOverlap':'')+'" '+(expanded?'open':'')+'><summary>'+esc(summary)+'</summary><div class="overlapBody">'+
+ (d.similar.length?'<h4>动作模式相似（供精简参考）</h4>'+d.similar.map(c=>'<div class="overlapGroup"><strong>'+esc(c.label)+' · '+c.rows.length+'个动作'+(c.inferred?'（含名称推断）':'')+'</strong>'+names(c.rows)+'<small>'+(c.sets?'合计已安排/填入 '+c.sets+'组'+(c.missing?' · '+c.missing+'项组数待定':''):'组数待定')+'。想精简时，可优先从这些变式中选择。</small></div>').join(''):'')+
+ (d.support.length?'<h4>同肌群协同 / 不同模式</h4>'+d.support.map(c=>'<div class="overlapSupport"><strong>'+esc(c.label)+'</strong><small>'+esc(short(c.a)+(c.b.length?' ＋ '+short(c.b):''))+'</small>'+esc(c.note)+'</div>').join(''):'')+
+ (d.unknown.length?'<p class="overlapNote">未识别：'+esc(d.unknown.map(x=>x.name).join('、'))+'。名称或动作模式不明确，未纳入判断。</p>':'')+
+ '<small class="overlapNote">相似不等于多余；不同角度、负荷和动作目的可能互补。仅提示当前动作组合，不自动删除、不阻止保存。独立热身区与有氧不纳入。</small></div></details>';
+}
+function renderTrainingOverlap(){
+ const wrap=$('trainingOverlap');if(!wrap)return;
+ if(!draft.items.length||(!draft.planMode&&records.some(r=>r.id===draft.id))){wrap.innerHTML='';wrap._lastOverlap='';wrap._overlapDraft=null;return}
+ const d=analyzeTrainingOverlap(draft.items),html=overlapReviewHTML(draft.items,{jump:true,analysis:d});
+ if(wrap._lastOverlap===html&&wrap._overlapDraft===draft.id)return;
+ const previous=wrap.querySelector('.overlapPanel'),same=wrap._overlapDraft===draft.id,opened=same&&previous?previous.open:false,has=d.similar.length>0,autoOpen=has&&(!same||!wrap._overlapHas);
+ wrap.innerHTML=overlapReviewHTML(draft.items,{expanded:opened||autoOpen,jump:true,analysis:d});wrap._lastOverlap=html;wrap._overlapDraft=draft.id;wrap._overlapHas=has;
+ wrap.querySelectorAll('[data-overlap-jump]').forEach(b=>b.onclick=()=>itemTarget(Number(b.dataset.overlapJump)));
+}
+
 function goalTagHTML(x){return '<div class="effectTags"><small>训练目标</small>'+effectTags(x).map((t,i)=>'<span class="'+(i===0?'mainGoal':'')+'">'+esc(t)+'</span>').join('')+'</div>';}
 const legFilterOptions=[['全部','全部臀腿'],['臀大肌','臀大肌'],['臀中肌','臀中肌'],['股四头肌','大腿前侧'],['腘绳肌','大腿后侧'],['大腿内侧','大腿内侧'],['小腿','小腿']];
 function renderLegQuickFilter(group,goal){const el=$('legQuickFilter');el.classList.toggle('hidden',group!=='臀腿');if(group!=='臀腿')return;const selected=goal==='大腿前侧'?'股四头肌':goal==='大腿后侧'?'腘绳肌':goal;el.innerHTML=legFilterOptions.map(([v,l])=>'<button type="button" class="chip '+(selected===v?'on':'')+'" aria-pressed="'+String(selected===v)+'" data-leg-goal="'+esc(v)+'">'+esc(l)+'</button>').join('');el.querySelectorAll('[data-leg-goal]').forEach(b=>b.onclick=()=>{$('goalFilter').value=b.dataset.legGoal;renderActionGrid()})}
@@ -945,13 +1022,13 @@ function overviewMeta(x){
 }
 function overviewReady(x){const n=overviewCount(x),goal=focusKnownTarget(x)||plannedSets(x.plannedRef||{});return n>0&&!missingFields(x).length&&(!goal||n>=goal)}
 function sequenceRender(){
- const wrap=$('sequenceTools');if(!draft.items.length){wrap.innerHTML='';return;}
+ renderTrainingOverlap();const wrap=$('sequenceTools');if(!draft.items.length){wrap.innerHTML='';return;}
  const actual=draft.items.reduce((n,x)=>n+overviewCount(x),0),planned=draft.items.reduce((n,x)=>n+plannedSets(x),0),saved=records.some(r=>r.id===draft.id);
  wrap.innerHTML='<div class="seqTitle">训练总览 <small id="seqOverviewTotal">'+draft.items.length+'动作 · '+(draft.planMode?'拟安排 '+planned:'已录入 '+actual)+'组</small></div>'+(!draft.planMode?'<button class="quick" type="button" id="seqWarmJump" style="margin-bottom:8px">热身 '+warmDone(draft).length+' / '+warmEntries(draft).length+'项 · 查看</button>':'')+(!draft.planMode&&!saved&&draft.date<=today()?'<div class="seqOverviewStats"><small>逐组记录、自动计时</small><button type="button" class="primary" id="focusStart">开始专注训练</button></div>':'')+'<div class="seqOverviewGrid">'+draft.items.map((x,i)=>'<button type="button" class="seqCard '+(!draft.planMode&&overviewReady(x)?'seqReady':'')+'" data-jump="'+i+'"><div class="seqPhoto">'+mainPhoto(x)+'</div><div style="min-width:0"><span class="seqName"><span class="seqOrder">'+(i+1)+'</span>'+esc(x.name)+'</span><small class="seqMeta">'+esc(overviewMeta(x))+'</small></div></button>').join('')+'</div>';
  wrap.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>itemTarget(Number(b.dataset.jump)));if($('focusStart'))$('focusStart').onclick=()=>openFocusWorkout();if($('seqWarmJump'))$('seqWarmJump').onclick=()=>{togglePanel($('warmPanel'),true);$('warmPanel').scrollIntoView({behavior:'smooth',block:'start'})};
 }
 function refreshOverview(){
- const total=$('seqOverviewTotal');if(!total)return;
+ renderTrainingOverlap();const total=$('seqOverviewTotal');if(!total)return;
  const sum=draft.items.reduce((n,x)=>n+(draft.planMode?plannedSets(x):overviewCount(x)),0);
  total.textContent=draft.items.length+'动作 · '+(draft.planMode?'拟安排 ':'已录入 ')+sum+'组';if($('seqWarmJump'))$('seqWarmJump').textContent='热身 '+warmDone(draft).length+' / '+warmEntries(draft).length+'项 · 查看';
  $('sequenceTools').querySelectorAll('[data-jump]').forEach(b=>{const x=draft.items[+b.dataset.jump];if(!x)return;const incomplete=!draft.planMode&&hasActualInput(x)&&missingFields(x).length>0;b.classList.toggle('seqIncomplete',incomplete);b.classList.toggle('seqReady',!draft.planMode&&overviewReady(x));const meta=b.querySelector('.seqMeta');if(meta)meta.textContent=overviewMeta(x);b.setAttribute('aria-label',x.name+'，'+overviewMeta(x))});
