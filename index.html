@@ -481,6 +481,7 @@ function exercisePhotoError(img){
  }
  img.hidden=true;if(img.nextElementSibling)img.nextElementSibling.hidden=false
 }
+window.exercisePhotoError=exercisePhotoError;
 function imageTag(src,alt,cls=''){return src?'<img class="'+cls+'" src="'+esc(src)+'" alt="'+esc(alt)+'" '+(src.startsWith(PHOTO_BASE)?'data-photo-path="'+esc(src.slice(PHOTO_BASE.length))+'" ':'')+'loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="exercisePhotoError(this)"><span class="photoMissing" hidden>照片暂不可用 · 联网重试</span>':'<span class="photoMissing">暂无实拍参考</span>'}
 function mainPhoto(x){const m=photoMeta[x.name];return imageTag(safePhoto(x)||(m?.images?.length?photoURL(m.images[0]):m?.preview||null),x.name+"动作参考")}
 function libraryPhoto(x){const m=photoMeta[x.name];if(x.group!=="臀腿"||!m)return mainPhoto(x);return "<button type=\"button\" class=\"legPhotoButton\" data-guide=\""+esc(x.name)+"\" aria-label=\"查看 "+esc(x.name)+" 动作示范\">"+mainPhoto(x)+(m.images?.length>1?"<span class=\"legPhotoHint\">2张姿势图</span>":"")+"</button>"}
