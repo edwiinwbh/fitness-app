@@ -96,7 +96,7 @@ input,select,textarea{background:#101620;border-color:#3a4657;font-size:16px}lab
 
 /* V5.4 daily startup and safe pending-draft archive */
 .dailyNotice:empty,.draftShelf:empty{display:none}.dailyNotice{font-size:12px;color:#a8e9dc;background:#20362f;border:1px solid #395a52;padding:10px 12px;border-radius:10px;margin:8px 0;line-height:1.55}
-.pendingDetails{background:#252d39;border:1px solid #465366;border-radius:12px;padding:11px;margin:9px 0}.pendingDetails summary{cursor:pointer;color:#f3d5a7;font-weight:650;font-size:13px}.pendingDetails p{font-size:12px}.pendingRow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border-top:1px solid #3c4857;padding:9px 0}.pendingRow small{display:block;margin-top:3px;font-size:11px}.pendingRow button{min-height:36px;font-size:12px;color:var(--accent)}
+.pendingDetails{background:#252d39;border:1px solid #465366;border-radius:12px;padding:11px;margin:9px 0}.pendingDetails summary{cursor:pointer;color:#f3d5a7;font-weight:650;font-size:13px}.pendingDetails p{font-size:12px}.pendingRow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border-top:1px solid #3c4857;padding:9px 0}.pendingRow small{display:block;margin-top:3px;font-size:11px}.pendingRow button{min-height:36px;font-size:12px;color:var(--accent)}.pendingRow>div:first-child{min-width:0;overflow-wrap:anywhere}.pendingActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pendingActions button{padding:7px 10px;white-space:nowrap}.pendingActions .danger{color:var(--danger)}@media(max-width:360px){.pendingActions{flex-direction:column;align-items:stretch}}
 
 /* V5.5 muscle-region guide, video and catalogue filters */
 .guideVideo video{width:100%;display:block;max-height:360px;background:#10151e;border-radius:12px;object-fit:contain}.guideVideo video[hidden]{display:none}.guideVideo p{margin:6px 0}.guideMuscles{margin-top:13px}.muscleMap{padding:10px;border-radius:12px;background:#101a25;border:1px solid #3a4a58;margin:10px 0}.muscleMap svg{display:block;width:100%;max-height:310px}.muscleLegend{display:flex;justify-content:center;gap:17px;margin:8px 0;font-size:12px}.muscleLegend span{display:flex;align-items:center;gap:5px}.muscleLegend i{width:11px;height:11px;border-radius:3px}.muscleMap small{display:block;text-align:center;font-size:10px}.guideContent a{color:var(--accent)}.guidePhotoSection[hidden],#guidePhotoSection[hidden]{display:none!important}.filtersMore{margin:8px 0}.filtersMore select{font-size:14px}.actionNameLine{display:flex;justify-content:space-between;align-items:flex-start;gap:3px}.actionNameLine .actionName{min-width:0;overflow-wrap:anywhere;flex:1}.favStar{background:transparent;border:0;font-size:22px;min-height:29px;padding:0 3px;color:#92a5b6;line-height:1.2}.favStar.isFav{color:#f1c273}.mediaType{color:#7ce6cf;font-size:11px;margin:6px 0}.actionGrid{max-height:650px}
@@ -228,7 +228,7 @@ body{background:var(--bg);color:var(--text)}
   <header>
     <div class="pill">TRAINING LOG / 私人训练</div>
     <h1>我的增肌训练</h1>
-    <p class="muted">V6.31 · 训练组合自由调整</p>
+    <p class="muted">V6.32 · 旧草稿管理</p>
   </header>
 
   <nav class="tabs">
@@ -1089,7 +1089,22 @@ function switchDraft(next,{read=true,message='',page='log'}={}){
 }
 function visiblePending(){return pendingDrafts.filter(d=>d.id!==draft.id&&needsArchive(d)).sort((a,b)=>b.date.localeCompare(a.date))}
 function refreshDraftStatus(){$('dateWeekday').textContent=weekday(draft.date);if(draft.planMode){$('draftStatus').textContent='拟训练计划 · '+dateWithWeek(draft.date)+(needsArchive(draft)?' · 待拟保存':' · 已拟保存');return}const saved=records.find(r=>r.id===draft.id);$('draftStatus').textContent=(draft.date===today()?'今日 · '+weekday(draft.date):dateWithWeek(draft.date))+' · '+(saved&&comparable(saved)===comparable(draft)&&available?'已保存记录':hasDraftContent(draft)?'编辑草稿':'新训练')}
-function renderDraftShelves(){const rows=visiblePending();const html=rows.length?'<details class="pendingDetails"><summary>未保存的旧草稿（'+rows.length+'）</summary><p class="muted">旧草稿与正式历史记录分开保存，不计入训练统计。</p>'+rows.map(d=>'<div class="pendingRow"><div><strong>'+esc(dateWithWeek(d.date))+'</strong><small>'+esc(d.groups.join(' / ')||'未分类')+' · '+d.items.length+'个动作</small></div><button type="button" data-resume="'+esc(d.id)+'">继续</button></div>').join('')+'</details>':'';for(const id of ['draftShelfTop','draftShelfHistory']){const root=$(id);if(!root)continue;root.innerHTML=html;root.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>{const d=pendingDrafts.find(r=>r.id===b.dataset.resume);if(d)switchDraft(d,{message:'正在继续 '+(d.date||'未填日期')+' 的草稿。可随时新建今日训练。'})})}}
+function deletePendingDraft(id,ask=message=>confirm(message)){
+ const d=visiblePending().find(r=>r.id===id);if(!d)return false;
+ if(!ask('删除 '+dateWithWeek(d.date)+' 的旧草稿（'+d.items.length+'个动作）？\n已保存的训练记录和训练计划不会受影响。'))return false;
+ if(!setPending(pendingDrafts.filter(r=>r.id!==id))){alert('删除未保存，旧草稿仍保留。请检查本地存储。');return false}
+ renderDraftShelves();return true;
+}
+function renderDraftShelves(){
+ const rows=visiblePending();
+ for(const id of ['draftShelfTop','draftShelfHistory']){
+  const root=$(id);if(!root)continue;
+  const wasOpen=root.querySelector('.pendingDetails')?.open===true;
+  root.innerHTML=rows.length?'<details class="pendingDetails" '+(wasOpen?'open':'')+'><summary>未保存的旧草稿（'+rows.length+'）</summary><p class="muted">旧草稿与正式历史记录分开保存，不计入训练统计。</p>'+rows.map(d=>'<div class="pendingRow"><div><strong>'+esc(dateWithWeek(d.date))+'</strong><small>'+esc(d.groups.join(' / ')||'未分类')+' · '+d.items.length+'个动作</small></div><div class="pendingActions"><button type="button" data-resume="'+esc(d.id)+'">继续</button><button type="button" class="danger" data-delete-draft="'+esc(d.id)+'" aria-label="'+esc('删除 '+dateWithWeek(d.date)+' 旧草稿')+'">删除</button></div></div>').join('')+'</details>':'';
+  root.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>{const d=visiblePending().find(r=>r.id===b.dataset.resume);if(d)switchDraft(d,{message:'正在继续 '+(d.date||'未填日期')+' 的草稿。可随时新建今日训练。'})});
+  root.querySelectorAll('[data-delete-draft]').forEach(b=>b.onclick=()=>deletePendingDraft(b.dataset.deleteDraft));
+ }
+}
 function openHistoryRecord(r){if(r)switchDraft(r,{message:'正在查看历史训练；新建训练可返回今天。',page:'summary'})}
 function editHistoryRecord(r){if(!r)return;if(draft.id===r.id){show('log');openItems();return}if(switchDraft(r,{message:'正在编辑 '+dateWithWeek(r.date)+' 的历史训练；保存后更新原记录，不会新增重复训练。',page:'log'}))openItems()}
 function makeHistoryCopy(r,date=today()){
