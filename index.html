@@ -216,6 +216,9 @@ body{background:var(--bg);color:var(--text)}
 /* V6.27 lower-body browse and image viewer */
 .legQuickFilter{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}.legQuickFilter.hidden{display:none!important}.legQuickFilter .chip{min-height:36px;padding:7px 10px;font-size:13px}.legQuickFilter .chip.on{background:var(--accent,#82d9c9);color:#102b2c;border-color:var(--accent,#82d9c9);font-weight:700}.legActionThumb{position:relative;overflow:hidden}.legActionThumb img{object-fit:contain!important}.legActionThumb img[hidden],.guideStill img[hidden]{display:none!important}.legPhotoButton{position:relative;display:block;width:100%;height:100%;border:0!important;border-radius:0!important;padding:0!important;background:#0d1511!important;overflow:hidden}.legPhotoButton:focus-visible{outline:2px solid #82d9c9;outline-offset:-3px}.legPhotoHint{position:absolute;right:5px;bottom:5px;padding:3px 6px;border-radius:5px;background:rgba(0,0,0,.72);font-size:10px;color:#fff;line-height:1.3;pointer-events:none}
 
+/* V6.30: editable combination on saved-plan editor */
+.planCombinationEdit{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 12px;background:#1b2939;border:1px solid #46586e;border-radius:12px;padding:10px;margin:8px 0}
+.planCombinationEdit label{font-weight:700;color:#cde3f6;margin:0}.planCombinationEdit select{margin:0;min-width:0;width:100%}.planCombinationEdit small{grid-column:1/-1;margin:0;color:#b4d7d4}.planCombinationEdit small:empty{display:none}
 /* V6.29: compact cycle badges in calendar and history */
 .calendar .calendarCombo{display:block;box-sizing:border-box;max-width:100%;min-width:0;padding:2px 3px;border-radius:5px;font-size:10px;font-weight:750;line-height:1.25;white-space:nowrap;color:#caf5e7;background:rgba(134,221,199,.16);margin:1px 0 0}.calendar .calendarCombo.estimated{font-weight:650}.calendar .calendarCombo.unassigned{font-size:9px;color:#b9c9d6;background:rgba(164,186,211,.11)}.calendar .planned .calendarCombo{color:#c7e1ff;background:rgba(121,168,224,.17)}.calendarKey{display:grid;gap:3px;margin:8px 0 12px}.calendarKey p{font-size:11px;line-height:1.45;margin:0}.historyCombo{color:#a9e4d8;font-weight:650}.historyCombo.estimated{font-weight:550}
 </style>
@@ -225,7 +228,7 @@ body{background:var(--bg);color:var(--text)}
   <header>
     <div class="pill">TRAINING LOG / 私人训练</div>
     <h1>我的增肌训练</h1>
-    <p class="muted">V6.29 · 日历训练组合</p>
+    <p class="muted">V6.30 · 训练组合可修改</p>
   </header>
 
   <nav class="tabs">
@@ -273,7 +276,7 @@ body{background:var(--bg);color:var(--text)}
     </div>
 
     <div class="panel">
-      <h2 id="itemsHeading">已选训练动作</h2><div class="row" id="itemShortcuts"><button type="button" id="itemsAdd">＋ 添加动作</button><button type="button" id="itemsFinish">去保存</button></div>
+      <h2 id="itemsHeading">已选训练动作</h2><div id="planCombinationEdit" class="planCombinationEdit hidden"><label for="planCombinationPick">训练组合</label><select id="planCombinationPick"></select><small id="planCombinationStatus" role="status"></small></div><div class="row" id="itemShortcuts"><button type="button" id="itemsAdd">＋ 添加动作</button><button type="button" id="itemsFinish">去保存</button></div>
       <p class="muted" id="itemsHelp">自由调整训练顺序；没做的动作可在保存时确认排除。</p><div id="entryCheck" class="entryCheck" role="status"></div><div id="sequenceTools" class="sequenceTools"></div><details id="cycleInlineDetails" class="cycleInlineDetails hidden"><summary>本次训练组数目标</summary><div id="cycleInline" class="cycleInline"></div></details>
       <details class="prRecoveryBox" id="prRecoveryBox"><summary>恢复与不适（选填）</summary><div class="grid"><label>本次恢复状态<select id="prRecovery"><option value="">未填</option><option>良好</option><option>不足</option></select></label><div><label>身体不适</label><select id="prPainQuick"><option value="">未填</option><option>无不适</option><option>正常肌肉酸胀</option><option>关节或腰部疼痛</option><option>胸闷、心慌或头晕</option><option>其他不适</option></select></div></div></details><div id="exercises"></div>
     </div>
@@ -777,7 +780,49 @@ function openPlanning(){readFields();if(draft.planMode&&needsArchive(draft)){
 function renderPlanShelves(){const cursor=cycleNext(),next=planningNext(),rows=activePlans().slice().sort((a,b)=>(a.snapshot.cyclePlan?.seq??Infinity)-(b.snapshot.cyclePlan?.seq??Infinity)||a.snapshot.date.localeCompare(b.snapshot.date)||a.savedAt-b.savedAt);for(const id of ['planShelfTop','planShelfHistory']){const e=$(id);if(!e)continue;const wasOpen=e.querySelector('.compactPlanShelf')?.open===true;const contents=(id==='planShelfTop'?'<div class="row" style="margin-bottom:8px"><button type="button" data-plan-new class="planSaveButton full">＋ 提前规划 DAY '+(next%4+1)+' · '+esc(cyclePlans[next%4].title)+'</button></div>':'')+rows.map(p=>{const s=p.snapshot,seq=validCycle(s.cyclePlan)?s.cyclePlan.seq:null,counts=planCounts(s.items);return '<div class="planBox"><div class="row spread"><h3>拟保存 · '+(seq===null?'自选训练':'DAY '+(seq%4+1)+' '+esc(cyclePlans[seq%4].title))+'</h3><small>'+(seq===cursor?'下一次实际训练':seq!==null&&seq>cursor?'提前规划':'待训练')+'</small></div><small>计划 '+esc(dateWithWeek(s.date))+'（可延期） · '+s.items.length+'个动作 · '+s.items.reduce((n,x)=>n+plannedSets(x),0)+'拟组</small><small>'+Object.entries(counts).map(([g,n])=>esc(g)+n+'组').join(' · ')+'</small><details><summary>查看拟训练动作与组次</summary><div class="seqOverviewGrid" style="margin:8px 0">'+s.items.map((x,i)=>'<div class="seqCard"><div class="seqPhoto">'+mainPhoto(x)+'</div><div style="min-width:0"><span class="seqName"><span class="seqOrder">'+(i+1)+'</span>'+esc(x.name)+'</span><small class="seqMeta">'+esc(plannedSets(x)?plannedSets(x)+'组'+(x.reps?' × '+x.reps:'')+(x.weight?' · '+weightText(x):''):'组次待定')+'</small></div></div>').join('')+'</div></details><div class="row"><button type="button" class="primary" data-plan-start="'+esc(p.id)+'">'+(seq!==null&&seq>cursor?'等待前序训练':'开始实际训练')+'</button>'+((seq===null||seq<=cursor)?'<button type="button" data-plan-focus="'+esc(p.id)+'">专注开练</button>':'')+'<button type="button" data-plan-edit="'+esc(p.id)+'">编辑</button><button type="button" data-plan-calendar="'+esc(p.id)+'">导出日历</button><button type="button" class="danger" data-plan-delete="'+esc(p.id)+'">删除</button></div></div>'}).join('');e.innerHTML=contents?'<details class="compactPlanShelf" '+(wasOpen?'open':'')+'><summary>'+(rows.length?'训练计划 · '+rows.length+'份':'提前规划训练')+'</summary><div class="compactPlanContent">'+contents+'</div></details>':'';
  const b=e.querySelector('[data-plan-new]');if(b)b.onclick=openPlanning;e.querySelectorAll('[data-plan-start]').forEach(b=>b.onclick=()=>beginSavedPlan(b.dataset.planStart));e.querySelectorAll('[data-plan-focus]').forEach(b=>b.onclick=()=>beginSavedPlan(b.dataset.planFocus,true));e.querySelectorAll('[data-plan-calendar]').forEach(b=>b.onclick=()=>{const p=activePlans().find(q=>q.id===b.dataset.planCalendar);if(p)exportCalendar(p.snapshot,p.id,true)});e.querySelectorAll('[data-plan-edit]').forEach(b=>b.onclick=()=>editSavedPlan(b.dataset.planEdit));e.querySelectorAll('[data-plan-delete]').forEach(b=>b.onclick=()=>{if(draft.plannedId===b.dataset.planDelete&&draft.planMode){alert('当前正在编辑该计划，请先新建或切换训练，再删除。');return}if(!confirm('删除这个拟训练计划？正式训练记录不受影响。'))return;if(savePlans(plannedWorkouts.filter(p=>p.id!==b.dataset.planDelete))){renderPlanShelves();renderCycle()}else alert('删除失败，请保留备份。')})}}
 function fillAllPlanRefs(){readFields();const rows=draft.items.filter(x=>x.plannedRef&&!hasActualInput(x));if(!rows.length){alert('没有待带入的空白动作。');return}if(!confirm('确认这 '+rows.length+' 个空白动作均已实际按计划完成？确认后带入重量和组次，已填写的数据不会覆盖。'))return;rows.forEach(x=>usePlanRef(x,true));renderItems();stash();}
-function renderPlanMode(){const mode=draft.planMode===true;let bulk=$('fillAllPlanRefs');if(!bulk){bulk=document.createElement('button');bulk.id='fillAllPlanRefs';bulk.type='button';bulk.className='primary full';bulk.textContent='一键带入全部空白动作的计划数据';bulk.onclick=fillAllPlanRefs;$('itemsHeading').after(bulk)}bulk.hidden=mode||!draft.items.some(x=>x.plannedRef);const saved=!mode&&records.some(r=>r.id===draft.id&&r.items.length);$('dateWeekday').textContent=weekday(draft.date);$('feedbackPanel').classList.toggle('hidden',mode);$('itemsFinish').textContent=mode?'去拟保存':'训练反馈 / 保存';$('itemsHelp').textContent=mode?'自由选择和排列动作，拟组次可选填。':'自由调整训练顺序；没做的动作可在保存时确认排除。';$('planSave').textContent=mode?'拟保存训练计划（仅计划）':saved?'复制这次训练':'拟保存训练计划';$('planStartBottom').classList.toggle('hidden',!mode);$('save').classList.toggle('hidden',mode);$('planSaveHint').textContent=mode?'拟重量与拟组次只用于规划。开始实际训练可一键带入，核对后保存。':saved?'复制到新的训练草稿，原历史记录不变。':'提前选动作、设定组次，留到下次实际训练。不计入历史，不推进循环。';const dateLabel=document.querySelector('label[for="date"]');if(dateLabel)dateLabel.textContent=mode?'拟训练日期（可延期）':'训练日期';$('tabSummary').textContent=mode?'汇报卡（实际）':'汇报卡'}
+function planCombinationSeq(step,current,cursor,plans,id){
+ if(!Number.isInteger(step)||step<0||step>=cyclePlans.length)return {error:'请选择训练组合。'};
+ if(validCycle(current)&&current.step===step)return {seq:current.seq};
+ // Use the next occurrence of the chosen combination at/after the actual cursor.
+ const seq=cursor+(step-cursor%cyclePlans.length+cyclePlans.length)%cyclePlans.length;
+ const conflict=plans.find(p=>p.id!==id&&validCycle(p.snapshot.cyclePlan)&&p.snapshot.cyclePlan.seq===seq);
+ if(conflict)return {error:'此轮组合'+(step+1)+'已有 '+conflict.snapshot.date+' 的计划，请先调整那份计划。'};
+ return {seq};
+}
+function renderPlanCombinationEditor(){
+ const wrap=$('planCombinationEdit'),pick=$('planCombinationPick');if(!wrap||!pick)return;
+ wrap.classList.toggle('hidden',draft.planMode!==true);$('planCombinationStatus').textContent='';
+ if(!draft.planMode)return;
+ const step=validCycle(draft.cyclePlan)?draft.cyclePlan.step:-1;
+ pick.innerHTML=(step<0?'<option value="" disabled>请选择训练组合</option>':'')+cyclePlans.map((p,i)=>'<option value="'+i+'">组合'+(i+1)+' · '+esc(p.title)+'</option>').join('');
+ pick.value=step<0?'':String(step);pick.onchange=()=>changePlanCombination(Number(pick.value));
+}
+function changePlanCombination(step){
+ if(!draft.planMode)return false;
+ readFields();
+ const old=draft,existing=activePlans().find(p=>p.id===old.plannedId),result=planCombinationSeq(step,old.cyclePlan,cycleNext(),activePlans(),old.plannedId),status=$('planCombinationStatus');
+ const fail=msg=>{renderPlanCombinationEditor();status.textContent=msg;return false};
+ if(result.error)return fail(result.error);
+ if(validCycle(old.cyclePlan)&&old.cyclePlan.seq===result.seq){status.textContent='';return true}
+ // An already-started workout must keep its original cycle attribution.
+ if(existing&&pendingDrafts.some(d=>!d.planMode&&d.plannedId===existing.id&&!records.some(r=>r.id===d.id)))return fail('已有未保存的实际训练，请先处理该训练。');
+ const cyclePlan={version:1,seq:result.seq,step,advance:false},next={...old,cyclePlan};
+ let previousDraft;
+ try{previousDraft=localStorage.getItem(draftKey);localStorage.setItem(draftKey,JSON.stringify(next))}catch(e){return fail('修改未保存，本次计划保持不变。')}
+ if(existing){
+  const edited={...existing,snapshot:{...existing.snapshot,cyclePlan:{...cyclePlan}}};
+  if(!savePlans(plannedWorkouts.map(p=>p.id===existing.id?edited:p))){
+   try{if(previousDraft===null)localStorage.removeItem(draftKey);else localStorage.setItem(draftKey,previousDraft)}catch(e){}
+   return fail('修改未保存，请检查本地存储空间。');
+  }
+ }
+ draft=next;
+ // Changing the combination never edits exercise data or advances actual training.
+ refreshDraftStatus();renderCycle();renderPlanShelves();renderCalendar();renderPlanCombinationEditor();
+ status.textContent='已改为组合'+(step+1)+(existing?' · 计划已更新':' · 拟保存后计入日历');
+ return true;
+}
+function renderPlanMode(){const mode=draft.planMode===true;renderPlanCombinationEditor();let bulk=$('fillAllPlanRefs');if(!bulk){bulk=document.createElement('button');bulk.id='fillAllPlanRefs';bulk.type='button';bulk.className='primary full';bulk.textContent='一键带入全部空白动作的计划数据';bulk.onclick=fillAllPlanRefs;$('itemsHeading').after(bulk)}bulk.hidden=mode||!draft.items.some(x=>x.plannedRef);const saved=!mode&&records.some(r=>r.id===draft.id&&r.items.length);$('dateWeekday').textContent=weekday(draft.date);$('feedbackPanel').classList.toggle('hidden',mode);$('itemsFinish').textContent=mode?'去拟保存':'训练反馈 / 保存';$('itemsHelp').textContent=mode?'自由选择和排列动作，拟组次可选填。':'自由调整训练顺序；没做的动作可在保存时确认排除。';$('planSave').textContent=mode?'拟保存训练计划（仅计划）':saved?'复制这次训练':'拟保存训练计划';$('planStartBottom').classList.toggle('hidden',!mode);$('save').classList.toggle('hidden',mode);$('planSaveHint').textContent=mode?'拟重量与拟组次只用于规划。开始实际训练可一键带入，核对后保存。':saved?'复制到新的训练草稿，原历史记录不变。':'提前选动作、设定组次，留到下次实际训练。不计入历史，不推进循环。';const dateLabel=document.querySelector('label[for="date"]');if(dateLabel)dateLabel.textContent=mode?'拟训练日期（可延期）':'训练日期';$('tabSummary').textContent=mode?'汇报卡（实际）':'汇报卡'}
 
 
 function weekday(date){if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return '';const d=new Date(date+'T12:00:00');return Number.isFinite(d.getTime())?'周'+'日一二三四五六'[d.getDay()]:''}
