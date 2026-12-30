@@ -165,6 +165,26 @@ body{background:var(--bg);color:var(--text)}
 .seqCard .seqMeta{display:block;color:var(--muted);font-size:11px;font-weight:500;line-height:1.3;margin-top:4px}
 .seqCard.seqReady{border-color:#4e887a;background:#1c342f}.seqCard.seqIncomplete{border-color:#aa805d}.seqCard.seqIncomplete:after{content:none}
 .seqCard .seqOrder{color:var(--accent);font-weight:800;font-size:11px;margin-right:3px}
+/* Edit the overview directly; normal workout cards retain their jump-to-entry interaction. */
+.seqOverviewToolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px;flex-wrap:wrap}
+.seqOverviewToolbar button{font-size:13px;min-height:38px;padding:7px 10px;white-space:nowrap}
+.seqOverviewToolbar #seqEditToggle{margin-left:auto}
+.seqEditHint{color:var(--muted);font-size:12px;line-height:1.4;margin:0 0 9px}
+.seqEditList{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.seqEditCard{display:grid;grid-template-columns:36px 38px minmax(0,1fr) 70px 44px;gap:7px;padding:7px;min-height:65px;position:relative}
+.seqEditCard .seqPhoto{width:38px;height:38px;flex-basis:38px}.seqEditCard .seqName{font-size:13px}
+.seqEditCard .seqGrip,.seqEditCard .seqDelete{height:44px;min-height:44px;padding:0;width:100%;border-radius:9px;display:grid;place-items:center}
+.seqGrip{touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab;background:#253442;color:var(--accent);font-size:23px;line-height:1}
+.seqGrip:active{cursor:grabbing}
+.seqEditCard .seqPosition{width:100%;min-width:0;padding:6px 2px;font-size:13px;min-height:44px;text-align:center}
+.seqEditCard .seqDelete{font-size:19px;background:#202936;color:#ffb7b7}
+.seqDragging{opacity:.55;border-color:var(--accent)!important}
+.seqDropBefore:before,.seqDropAfter:after{content:"";height:4px;position:absolute;left:0;right:0;border-radius:3px;background:var(--accent);pointer-events:none}
+.seqDropBefore:before{top:-7px}.seqDropAfter:after{bottom:-7px}
+.seqUndo{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#263945;border:1px solid #426575;padding:7px 9px;border-radius:10px;margin:0 0 9px;font-size:12px;color:var(--text)}
+.seqUndo span{min-width:0;overflow-wrap:anywhere}.seqUndo button{flex-shrink:0;min-height:36px;padding:6px 12px;color:var(--accent)}
+@media(max-width:375px){.seqEditCard{grid-template-columns:32px 30px minmax(0,1fr) 63px 40px;gap:5px;padding:6px}.seqEditCard .seqPhoto{width:30px;height:30px}.seqEditCard .seqName{font-size:12px}.seqEditCard .seqPosition{font-size:12px}}
+@media(max-width:320px){.seqEditCard{grid-template-columns:32px minmax(0,1fr) 63px 40px}.seqEditCard .seqPhoto{display:none}}
 .focusOverlay{position:fixed;inset:0;z-index:500;overflow-y:auto;overscroll-behavior:contain;background:#0e141c;color:#edf3fa;padding:env(safe-area-inset-top,0px) 14px calc(18px + env(safe-area-inset-bottom,0px));}
 .focusShell{max-width:570px;margin:auto}
 .focusTop{position:sticky;top:0;z-index:2;background:#0e141c;display:flex;justify-content:space-between;align-items:center;padding:12px 0 10px;gap:10px}
@@ -230,7 +250,7 @@ body{background:var(--bg);color:var(--text)}
   <header>
     <div class="pill">TRAINING LOG / 私人训练</div>
     <h1>我的增肌训练</h1>
-    <p class="muted">V6.34 · kg / lbs 重量录入</p>
+    <p class="muted">V6.35 · 训练总览编辑</p>
   </header>
 
   <nav class="tabs">
@@ -1007,7 +1027,68 @@ function choosePhoto(name){const f=document.createElement('input');f.type='file'
 const opts = (arr,val)=> arr.map(x=>`<option${x===val?' selected':''}>${esc(x)}</option>`).join('');
 
 function itemTarget(i){if(!Number.isInteger(i)||i<0||i>=draft.items.length)return;const panel=$('itemsHeading').closest('.panel');togglePanel(panel,true);const el=$('exercises').querySelector('[data-index="'+i+'"]');if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('targetItem');setTimeout(()=>el.classList.remove('targetItem'),1800)}}
-function moveExercise(from,to){if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=draft.items.length||to>=draft.items.length||from===to)return;const item=draft.items.splice(from,1)[0];draft.items.splice(to,0,item);stash();renderItems();itemTarget(to)}
+function moveExercise(from,to,jump=true){
+ if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=draft.items.length||to>=draft.items.length||from===to)return false;
+ const item=draft.items.splice(from,1)[0];draft.items.splice(to,0,item);renderItems();stash();if(jump)itemTarget(to);return true;
+}
+let sequenceEditorDraft=null,sequenceUndo=null;
+function sequenceEditing(){return sequenceEditorDraft===draft}
+function setSequenceEditing(on){sequenceEditorDraft=on?draft:null;if(!on)sequenceUndo=null;sequenceRender();refreshOverview()}
+function removeExercise(i,fromOverview=false,ask=message=>confirm(message)){
+ if(!Number.isInteger(i)||i<0||i>=draft.items.length)return false;
+ const x=draft.items[i];
+ if(!draft.planMode&&hasActualInput(x)&&!ask('该动作已有实际输入，确定删除？'))return false;
+ if(fromOverview)sequenceUndo={draft,item:x,index:i};else sequenceUndo=null;
+ draft.items.splice(i,1);renderItems();renderActionGrid();stash();return true;
+}
+function undoSequenceRemove(){
+ const u=sequenceUndo;if(!u||u.draft!==draft)return false;
+ sequenceUndo=null;
+ if(draft.items.some(x=>x.name===u.item.name)){sequenceRender();return false;}
+ draft.items.splice(Math.min(u.index,draft.items.length),0,u.item);renderItems();renderActionGrid();stash();return true;
+}
+function sequencePositionSelect(x,i){return '<select class="seqPosition" data-seq-position="'+i+'" aria-label="移动 '+esc(x.name)+' 到指定位置" '+(draft.items.length<2?'disabled':'')+'>'+draft.items.map((_,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>第 '+(j+1)+' 位</option>').join('')+'</select>'}
+function sequenceEditorCard(x,i){
+ return '<div class="seqCard seqEditCard '+(!draft.planMode&&overviewReady(x)?'seqReady':'')+'" data-jump="'+i+'"><button type="button" class="seqGrip" data-seq-grip="'+i+'" aria-label="拖动 '+esc(x.name)+'（键盘上下键调整）" '+(draft.items.length<2?'disabled':'')+'>≡</button><div class="seqPhoto">'+mainPhoto(x)+'</div><div style="min-width:0"><span class="seqName"><span class="seqOrder">'+(i+1)+'</span>'+esc(x.name)+'</span><small class="seqMeta">'+esc(overviewMeta(x))+'</small></div>'+sequencePositionSelect(x,i)+'<button type="button" class="seqDelete danger" data-seq-delete="'+i+'" aria-label="删除 '+esc(x.name)+'">×</button></div>';
+}
+function sequenceDropIndex(rows,y){
+ let target=-1,best=Infinity;
+ rows.forEach((row,i)=>{const r=row.getBoundingClientRect(),dist=Math.abs(y-(r.top+r.bottom)/2);if(dist<best){best=dist;target=i}});
+ return target;
+}
+function attachSequenceDrag(grid){
+ if(!grid)return;const rows=Array.from(grid.querySelectorAll('.seqEditCard'));let active=null,raf=0;
+ const hint=$('seqEditHint'),initialHint=hint?.textContent||'按住拖动手柄，或直接选择位置';
+ function clearMarks(){rows.forEach(r=>r.classList.remove('seqDragging','seqDropBefore','seqDropAfter'))}
+ function updateTarget(){
+  if(!active||!active.dragging)return;
+  const to=sequenceDropIndex(rows,active.y);if(to<0)return;active.to=to;clearMarks();rows[active.from].classList.add('seqDragging');
+  if(to!==active.from)rows[to].classList.add(to<active.from?'seqDropBefore':'seqDropAfter');
+  if(hint)hint.textContent='松手移到第 '+(to+1)+' 位';
+ }
+ function tick(){
+  if(!active||!active.dragging)return;
+  if(!grid.isConnected||active.draft!==draft){finish(null,false);return;}
+  const vH=window.innerHeight,tabs=document.querySelector('.tabs'),top=Math.max(0,Math.min(vH*.45,tabs?.getBoundingClientRect().bottom||0)),bounds=grid.getBoundingClientRect(),y=active.y,edge=52;
+  let dy=0;if(y<top+edge&&bounds.top<top)dy=-Math.min(18,Math.max(3,(top+edge-y)*.28));else if(y>vH-edge&&bounds.bottom>vH)dy=Math.min(18,Math.max(3,(y-(vH-edge))*.28));
+  if(dy&&document.scrollingElement)document.scrollingElement.scrollTop+=dy;
+  updateTarget();raf=requestAnimationFrame(tick);
+ }
+ function finish(e,commit){
+  if(!active||(e&&e.pointerId!==active.id))return;
+  const a=active;active=null;if(raf)cancelAnimationFrame(raf);raf=0;clearMarks();if(hint)hint.textContent=initialHint;
+  try{if(a.handle.hasPointerCapture(a.id))a.handle.releasePointerCapture(a.id)}catch(err){}
+  if(commit&&a.dragging&&a.draft===draft&&grid.isConnected&&a.from!==a.to)moveExercise(a.from,a.to,false);
+ }
+ rows.forEach((row,i)=>{
+  const handle=row.querySelector('[data-seq-grip]');
+  handle.onpointerdown=e=>{if(active||e.isPrimary===false||e.button!==0||rows.length<2)return;e.preventDefault();active={draft,id:e.pointerId,from:i,to:i,y:e.clientY,start:e.clientY,dragging:false,handle};try{handle.setPointerCapture(e.pointerId)}catch(err){active=null}};
+  handle.onpointermove=e=>{if(!active||active.id!==e.pointerId)return;active.y=e.clientY;if(!active.dragging&&Math.abs(active.y-active.start)>=5){active.dragging=true;tick()}else if(active.dragging)updateTarget()};
+  handle.onpointerup=e=>{if(active&&active.id===e.pointerId&&active.dragging){active.y=e.clientY;updateTarget()}finish(e,true)};
+  handle.onpointercancel=e=>finish(e,false);handle.onlostpointercapture=e=>finish(e,false);
+  handle.onkeydown=e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();const to=i+(e.key==='ArrowUp'?-1:1);if(moveExercise(i,to,false))$('sequenceTools').querySelector('[data-seq-grip="'+to+'"]')?.focus({preventScroll:true})};
+ });
+}
 function overviewCount(x){
  if(isDetailed(x))return x.setDetails.filter(row=>!rowMissing(x,row).length).length;
  if(!hasActualInput(x)||missingFields(x).length)return 0;
@@ -1022,10 +1103,23 @@ function overviewMeta(x){
 }
 function overviewReady(x){const n=overviewCount(x),goal=focusKnownTarget(x)||plannedSets(x.plannedRef||{});return n>0&&!missingFields(x).length&&(!goal||n>=goal)}
 function sequenceRender(){
- renderTrainingOverlap();const wrap=$('sequenceTools');if(!draft.items.length){wrap.innerHTML='';return;}
+ renderTrainingOverlap();const wrap=$('sequenceTools');
+ if(sequenceEditorDraft!==draft){sequenceEditorDraft=null;sequenceUndo=null}
+ const editing=sequenceEditing(),undo=sequenceUndo&&sequenceUndo.draft===draft;
+ if(!draft.items.length&&!undo){wrap.innerHTML='';return;}
  const actual=draft.items.reduce((n,x)=>n+overviewCount(x),0),planned=draft.items.reduce((n,x)=>n+plannedSets(x),0),saved=records.some(r=>r.id===draft.id);
- wrap.innerHTML='<div class="seqTitle">训练总览 <small id="seqOverviewTotal">'+draft.items.length+'动作 · '+(draft.planMode?'拟安排 '+planned:'已录入 '+actual)+'组</small></div>'+(!draft.planMode?'<button class="quick" type="button" id="seqWarmJump" style="margin-bottom:8px">热身 '+warmDone(draft).length+' / '+warmEntries(draft).length+'项 · 查看</button>':'')+(!draft.planMode&&!saved&&draft.date<=today()?'<div class="seqOverviewStats"><small>逐组记录、自动计时</small><button type="button" class="primary" id="focusStart">开始专注训练</button></div>':'')+'<div class="seqOverviewGrid">'+draft.items.map((x,i)=>'<button type="button" class="seqCard '+(!draft.planMode&&overviewReady(x)?'seqReady':'')+'" data-jump="'+i+'"><div class="seqPhoto">'+mainPhoto(x)+'</div><div style="min-width:0"><span class="seqName"><span class="seqOrder">'+(i+1)+'</span>'+esc(x.name)+'</span><small class="seqMeta">'+esc(overviewMeta(x))+'</small></div></button>').join('')+'</div>';
- wrap.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>itemTarget(Number(b.dataset.jump)));if($('focusStart'))$('focusStart').onclick=()=>openFocusWorkout();if($('seqWarmJump'))$('seqWarmJump').onclick=()=>{togglePanel($('warmPanel'),true);$('warmPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+ const toolbar='<div class="seqOverviewToolbar">'+(!draft.planMode?'<button class="quick" type="button" id="seqWarmJump">热身 '+warmDone(draft).length+' / '+warmEntries(draft).length+'项 · 查看</button>':'')+'<button type="button" id="seqEditToggle" class="'+(editing?'primary':'')+'" aria-pressed="'+editing+'">'+(editing?'完成':'编辑动作')+'</button></div>';
+ const undoHTML=undo?'<div class="seqUndo" role="status"><span>已删除 '+esc(sequenceUndo.item.name)+'</span><button type="button" id="seqUndoRemove">撤销</button></div>':'';
+ const cards=editing?'<p class="seqEditHint" id="seqEditHint">按住 ≡ 拖动动作，或直接选择位置</p><div class="seqEditList">'+draft.items.map(sequenceEditorCard).join('')+'</div>':'<div class="seqOverviewGrid">'+draft.items.map((x,i)=>'<button type="button" class="seqCard '+(!draft.planMode&&overviewReady(x)?'seqReady':'')+'" data-jump="'+i+'"><div class="seqPhoto">'+mainPhoto(x)+'</div><div style="min-width:0"><span class="seqName"><span class="seqOrder">'+(i+1)+'</span>'+esc(x.name)+'</span><small class="seqMeta">'+esc(overviewMeta(x))+'</small></div></button>').join('')+'</div>';
+ wrap.innerHTML='<div class="seqTitle">训练总览 <small id="seqOverviewTotal">'+draft.items.length+'动作 · '+(draft.planMode?'拟安排 '+planned:'已录入 '+actual)+'组</small></div>'+toolbar+undoHTML+(!editing&&!draft.planMode&&!saved&&draft.items.length&&draft.date<=today()?'<div class="seqOverviewStats"><small>逐组记录、自动计时</small><button type="button" class="primary" id="focusStart">开始专注训练</button></div>':'')+cards;
+ $('seqEditToggle').onclick=()=>setSequenceEditing(!editing);
+ if($('seqUndoRemove'))$('seqUndoRemove').onclick=undoSequenceRemove;
+ if(editing){
+  wrap.querySelectorAll('[data-seq-position]').forEach(sel=>sel.onchange=()=>moveExercise(Number(sel.dataset.seqPosition),Number(sel.value),false));
+  wrap.querySelectorAll('[data-seq-delete]').forEach(btn=>btn.onclick=()=>removeExercise(Number(btn.dataset.seqDelete),true));
+  attachSequenceDrag(wrap.querySelector('.seqEditList'));
+ }else wrap.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>itemTarget(Number(b.dataset.jump)));
+ if($('focusStart'))$('focusStart').onclick=()=>openFocusWorkout();if($('seqWarmJump'))$('seqWarmJump').onclick=()=>{togglePanel($('warmPanel'),true);$('warmPanel').scrollIntoView({behavior:'smooth',block:'start'})};
 }
 function refreshOverview(){
  renderTrainingOverlap();const total=$('seqOverviewTotal');if(!total)return;
@@ -1100,7 +1194,7 @@ function renderItems(){
     el.querySelector('.orderUp').onclick=()=>moveExercise(i,i-1);el.querySelector('.orderDown').onclick=()=>moveExercise(i,i+1);el.querySelector('.orderPosition').onchange=e=>moveExercise(i,Number(e.target.value));
     const x=draft.items[i];const prev=previous(x.name);attachEntry(el,x,i);prAttach(el,x);updateDelta(el,x);el.querySelectorAll('[data-k]').forEach(inp=>inp.oninput=()=>{x[inp.dataset.k]=inp.dataset.k==='weight'?weightToKg(inp.value,entryWeightUnit(el,x)):inp.value;prInvalidateEdited(el,x,inp.dataset.k);if(isDetailed(x))syncDetail(x);updateDelta(el,x);refreshEntry(el,x);refreshEntryCheck();stash()});refreshEntry(el,x);if(draft.planMode){el.querySelectorAll('label').forEach(l=>{for(const n of l.childNodes)if(n.nodeType===3)n.textContent=n.textContent.replace('实际重量','拟重量').replace('实际组数','拟组数')});const mark=el.querySelector('.entryState');if(mark){mark.textContent='拟训练';mark.className='entryState'}}const planUse=el.querySelector('.planUse');if(planUse)planUse.onclick=()=>{if(usePlanRef(x)){renderItems();stash()}};el.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{const k=b.dataset.quick;x[k]=b.dataset.value;prInvalidateEdited(el,x,k);el.querySelector('[data-k="'+k+'"]').value=x[k];refreshEntry(el,x);refreshEntryCheck();stash()});const up=el.querySelector('.usePrior'),ua=el.querySelector('.useAll');if(up)up.onclick=()=>{if(isDetailed(x)||isDetailed(prev)){if(usePreviousEntry(x,prev)){renderItems();stash()}}else{x.weight=prev.weight??'';x.mode=prev.mode;prReset(x);renderItems();stash()}};if(ua)ua.onclick=()=>{if(usePreviousEntry(x,prev)){renderItems();stash()}};
     el.querySelectorAll('[data-feel]').forEach(btn=>btn.onclick=()=>{ draft.items[i].feel = btn.dataset.feel; el.querySelectorAll('[data-feel]').forEach(b=>b.classList.toggle('on', b===btn)); stash(); });
-    el.querySelector('.remove').onclick=()=>{ if(!draft.planMode&&hasActualInput(draft.items[i])&&!confirm('该动作已有实际输入，确定删除？'))return;draft.items.splice(i,1); renderItems();renderActionGrid(); stash(); };
+    el.querySelector('.remove').onclick=()=>removeExercise(i);
   });
 }
 function weightText(x){
